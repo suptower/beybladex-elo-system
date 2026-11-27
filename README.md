@@ -15,68 +15,47 @@ Track match results, compute Elo ratings, generate charts, and export leaderboar
 
 ```
 beybladex-elo-system/
-├── src/                    # Core Python modules
-│   ├── beyblade_elo.py         # Elo calculation logic
-│   ├── advanced_stats.py       # Power index and advanced metrics
-│   ├── rpg_stats.py            # RPG-style stats and archetypes
-│   ├── archetype_analytics.py  # Archetype effectiveness analysis
-│   ├── parts_stats.py          # Individual part statistics
-│   ├── upset_analysis.py       # Upset detection and analysis
-│   ├── meta_balance.py         # Meta analysis tools
-│   ├── synergy_heatmaps.py     # Part synergy analysis
-│   ├── matchup_matrix.py       # Matchup matrix generation
-│   ├── matchup_predictor.py    # Match prediction tools
-│   ├── counter_checker.py      # Counter matchup analysis
-│   ├── combo_explorer.py       # Combination explorer data
-│   ├── milestones.py           # Statistical records and achievements
-│   ├── recommended_matches.py  # Match recommendation engine
-│   ├── season_manager.py       # Season management and league tables
-│   ├── season_cup.py           # Season Cup double-elimination system
-│   ├── season_processing.py    # Season data processing pipeline
-│   ├── simulation.py           # Tournament simulation
-│   ├── elo_simulator.py        # Elo simulation tools
-│   ├── gen_plots.py            # Plot generation orchestrator
-│   ├── plot_styles.py          # Plot styling utilities
-│   ├── generate_version.py     # Git-based version generation
-│   ├── sheets_upload.py        # Google Sheets integration
-│   ├── export_leaderboard_pdf.py # PDF export
-│   ├── filter_csv.py           # CSV filtering utility
-│   ├── merge_rounds.py         # Round data merging
-│   ├── offset_matchid.py       # Match ID offset utility
-│   ├── simulation_cl_format.py # Simulation CLI formatting
-│   └── visualization/          # Visualization modules
-│       ├── elo_density_map.py
-│       ├── meta_landscape.py
-│       ├── tier_flow.py
-│       ├── heatmaps.py
-│       ├── advanced_visualizations.py
-│       ├── combined_elo_trends_top5.py
-│       └── interactive_elo_trends.py
-├── docs/                       # GitHub Pages frontend
-│   ├── index.html              # Main page
-│   ├── styles.css              # Stylesheet
-│   ├── *.js                    # JavaScript modules
-│   ├── data/                   # All generated data (CSV/JSON)
-│   │   ├── beys.csv            # Beyblade registry
-│   │   ├── matches.csv         # Match records
-│   │   ├── leaderboard.csv     # Current rankings
-│   │   ├── elo_history.csv     # Historical Elo changes
-│   │   ├── leaderboards/       # Tournament snapshots
-│   │   └── *.json              # Various data files
-│   ├── plots/                  # Generated visualizations
-│   ├── schema/                 # Data schemas
-│   └── tournament-charts/      # Tournament standings
-├── tests/                      # Pytest test suite
-├── config/                     # Configuration files
-├── templates/                  # CSV templates
-├── archive/                    # Archived/backup data
-├── .github/workflows/          # CI/CD workflows
-├── update.py                   # Main update pipeline
-├── requirements.txt            # Python dependencies
-└── README.md                   # This file
+├── src/                          # Python code (run scripts from the repository root)
+│   ├── elo/                      # Elo engine
+│   │   ├── beyblade_elo.py           # Elo v3 calculation, leaderboards, per-match snapshots
+│   │   ├── elo_metrics.py            # Prediction-quality metrics (accuracy, Brier score, log loss)
+│   │   ├── elo_tune.py               # Parameter tuning with temporal hold-out validation
+│   │   ├── elo_simulator.py          # Outcome simulator
+│   │   ├── compute_version_metrics.py        # Metrics for the archived Elo v1/v2
+│   │   ├── generate_version_leaderboards.py  # Leaderboards for the archived Elo v1/v2
+│   │   └── archived/                 # Elo v1 and v2 implementations
+│   ├── analytics/                # Statistics and analysis modules
+│   │   ├── advanced_stats*.py        # Power index and advanced metrics (per arena)
+│   │   ├── rpg_stats.py              # RPG-style stats and archetype detection
+│   │   ├── archetype_analytics.py, bey_type_analytics.py
+│   │   ├── upset_analysis.py, meta_balance.py, counter_checker.py
+│   │   ├── matchup_matrix.py, matchup_predictor.py
+│   │   ├── milestones.py, recommended_matches.py, tournament_brackets.py
+│   │   └── stadium_stats.py, xp_system.py
+│   ├── season/                   # Seasons, league tables, season cup, Challonge fixtures
+│   ├── plots/                    # Static and interactive plots
+│   ├── simulation/               # Tournament simulation
+│   ├── export/                   # PDF export and Google Sheets upload
+│   ├── utils/                    # Version, changelog and CSV helpers
+│   └── config/paths.py           # Central path registry for all inputs and outputs
+├── docs/                         # GitHub Pages site
+│   ├── *.html, *.js, *.css       # Pages and frontend modules
+│   │                             #   (elo-calculator.js mirrors the Python Elo engine)
+│   ├── data/                     # Input and generated data (see "Data Files")
+│   ├── plots/                    # Generated plots
+│   ├── schema/                   # JSON schemas
+│   └── guides/                   # Contributor and season guides
+├── tests/                        # Pytest suite (including Python-vs-JavaScript parity tests)
+├── config/                       # finish_weights.json, tournament_placements.json
+├── templates/                    # CSV templates
+├── archive/                      # Archived raw data and processed sessions
+├── .github/workflows/            # CI (tests, lint, deploy, ...)
+├── update.py                     # Main update pipeline
+├── requirements.txt              # Python dependencies (pinned)
+└── pyproject.toml
 ```
 
-**Note:** All data files are now stored in `./docs/data/` to avoid duplication. All scripts read from and write to this single location.
+**Note:** Input data is tracked in Git. The generated data folders (`elo/`, `leaderboard/`, `leaderboard_snapshots/`, `analytics/`) are created by `update.py`, are listed in `.gitignore`, and are regenerated by the deploy workflow for GitHub Pages.
 
 ## Quick Start
 
@@ -93,10 +72,14 @@ python update.py
 ```
 
 This will:
-1. Generate version information from Git (commit count + hash)
-2. Calculate ELO ratings and advanced statistics
-3. Generate analysis modules (RPG stats, archetypes, upsets, meta balance, synergy, counters, combo explorer, milestones, recommended matches, matchup matrix)
-4. Create visualizations and plots
+1. Generate version information and the changelog from Git
+2. Calculate Elo ratings (v3), per-match leaderboard snapshots, historical Elo v1/v2 leaderboards, and advanced statistics
+3. Run the analysis modules (RPG stats and archetypes, upsets, meta balance, counters, milestones, recommended matches, tournament brackets, matchup matrix, archetype and bey-type analytics, stadium statistics, XP system)
+4. Process the seasons (season processing, Challonge fixtures sync, season statistics, season-vs-global comparison, season meta analytics)
+5. Compute the Elo prediction metrics for the current and the historical Elo versions
+6. Create visualizations and plots (skipped with `--skip-plots` and `--stats-only`)
+
+Optionally it also exports the PDF leaderboard (`--pdf`) and uploads to Google Sheets (`--upload`).
 
 ### Command Line Options
 
@@ -109,66 +92,79 @@ python update.py --pdf              # Include PDF leaderboard generation
 python update.py --upload           # Include Google Sheets upload
 python update.py --verbose          # Show detailed output from each script
 python update.py --all              # Explicitly run complete pipeline (same as default)
+# Short forms: -a (--all), -s (--skip-plots), -u (--upload), -p (--pdf), -v (--verbose)
 ```
 
 ### Simulate Tournaments
 
 ```bash
 # Single elimination tournament with 8 random participants
-python src/simulation.py -n 8 -f single-elimination
+python src/simulation/simulation.py -n 8 -f single-elimination
 
 # Round-robin tournament with specific Beyblades
-python src/simulation.py -f round-robin -b FoxBrush ImpactDrake DranSword
+python src/simulation/simulation.py -f round-robin -b FoxBrush ImpactDrake DranSword
 
 # Append simulated matches to matches.csv
-python src/simulation.py -n 16 -f single-elimination --append
+python src/simulation/simulation.py -n 16 -f single-elimination --append
 ```
+
+## Elo Model (Version 3)
+
+All Beyblades start at 1000 Elo. After every match, each rating moves by `K · (S − E)`, where `E = 1 / (1 + 10^((R_opponent − R) / 400))` is the expected score.
+
+| Component | Rule |
+|-----------|------|
+| K-factor | `K = 12 + 28·exp(−N/15)` with N = matches already played. A new Bey starts at K = 40, after about 40 matches K is ≈ 14. |
+| Form adjustment | `K_eff = K · (1 + 3·\|form\|)`, where `form` is an exponential moving average (window ≈ 14 matches) of `S − E`. Beys on a hot or cold streak move faster. |
+| Margin model | Winner: `S = 1 + 0.18·tanh(2.6·(m − T)/T)`, loser: `1 − S`, with `m` the point difference. A win by exactly `T` points counts as 1.0, a draw as 0.5. |
+| Race target `T` | 4 for regular matches, 7 for finals and relegation matches. It is inferred from the score: a Race-to-4 match ends with at most 6 points, so a winner with 7 or more points was playing Race to 7. |
+
+Because K differs between Beyblades, rating changes are not exactly zero-sum. Arena handling is described under [Arena-Specific ELO Ratings](#arena-specific-elo-ratings). The same maths is implemented in `docs/elo-calculator.js` for the website (Quick Entry, simulator); `tests/test_elo_calculator_js.py` checks that both implementations agree.
 
 ## Data Files
 
-**All data files are stored in `./docs/data/` to serve the GitHub Pages site.**
+All data lives under `docs/data/` so that GitHub Pages can serve it. Input folders are tracked in Git, generated folders are created by `update.py`.
 
-### Input Data (docs/data/)
-
-| File | Description |
-|------|-------------|
-| `beys.csv` | Registry of all Beyblades |
-| `matches.csv` | Match records (winner, loser, scores, timestamp) |
-| `rounds.csv` | Round-level match data |
-
-### Generated Data (docs/data/)
+### Input Data (tracked)
 
 | File | Description |
 |------|-------------|
-| `leaderboard.csv` | Current rankings with stats |
-| `advanced_leaderboard.csv` | Extended metrics |
-| `elo_history.csv` | Chronological Elo changes |
-| `elo_timeseries.csv` | Elo over time per Beyblade |
-| `position_timeseries.csv` | Position rankings over time |
-| `bey_counters.csv` | Counter matchup data |
-| `rpg_stats.csv` | RPG-style stats (CSV format) |
-| `rpg_stats.json` | RPG-style stats and archetypes |
-| `archetype_analytics.json` | Archetype effectiveness metrics |
-| `synergy_data.json` | Part synergy heatmap data |
-| `meta_balance.json` | Meta health analysis |
-| `matchup_matrix.json` | Head-to-head matchup matrix |
-| `combo_data.json` | Combination explorer data |
-| `parts_stats.json` | Individual part statistics |
-| `tournaments.json` | Tournament metadata |
-| `milestones.json` | Statistical records and achievements |
-| `recommended_matches.json` | Match recommendations |
-| `tournament_brackets.json` | **NEW:** Tournament bracket recommendations for low-data beys |
-| `upset_analysis.csv` | Upset match analysis |
-| `upset_matches.csv` | Individual upset records |
-| `matches_with_rounds.json` | Matches with round-level data |
-| `beys_data.json` | Beyblade data in JSON format |
-| `seasons.json` | Season metadata and tier assignments |
-| `season_data.json` | Complete season archives with league tables |
-| `stadium_analytics.json` | **NEW:** Stadium-specific statistics and analytics |
-| `leaderboards/` | Per-tournament leaderboard snapshots |
-| `leaderboard_snapshots/` | **NEW:** Per-match historical leaderboard snapshots (leaderboard_0000.csv to leaderboard_NNNN.csv) |
+| `matches/matches.csv` | Match records (see [Match Data Format](#match-data-format)) |
+| `matches/rounds.csv` | Round-level match data |
+| `beys/beys.csv`, `beys/beys_data.json` | Beyblade registry (CSV and JSON), plus the Bey images |
+| `season/seasons.json` | Season metadata and tier assignments |
+| `tournaments/tournaments.json` | Tournament metadata |
 
-**Note:** All scripts read from and write to `./docs/data/` only. No data is stored in the repository root.
+### Generated Data (not tracked)
+
+| File | Description |
+|------|-------------|
+| `elo/elo_history.csv` | Chronological Elo changes per match |
+| `elo/elo_timeseries.csv` | Elo over time per Beyblade |
+| `elo/elo_metrics.json` | Prediction-quality metrics of the Elo model |
+| `elo/elo_tune_results.csv` | Results of the parameter tuning (`elo_tune.py`) |
+| `leaderboard/leaderboard.csv` | Current rankings with stats (default: Xtreme / season Elo) |
+| `leaderboard/leaderboard_drop_attack.csv`, `leaderboard_double_xtreme.csv`, `leaderboard_combined.csv` | Arena-specific and combined rankings |
+| `leaderboard/leaderboard_all_arenas.csv` | All arena ratings side by side |
+| `leaderboard/advanced_leaderboard*.csv` | Extended metrics (per arena and combined) |
+| `leaderboard_snapshots/leaderboard_NNNN.csv` | Leaderboard after each match (Time Travel Mode) |
+| `analytics/position_timeseries.csv` | Rank positions over time |
+| `analytics/rpg_stats.json`, `rpg_stats.csv` | RPG-style stats and archetypes |
+| `analytics/archetype_analytics.json`, `bey_type_analytics.json` | Archetype and bey-type effectiveness |
+| `analytics/meta_balance.json` | Meta health analysis |
+| `analytics/matchup_matrix.json` | Head-to-head matchup matrix |
+| `analytics/bey_counters.csv` | Counter matchup data |
+| `analytics/upset_analysis.csv`, `upset_matches.csv` | Upset analysis and individual upsets |
+| `analytics/milestones.json` | Statistical records and achievements |
+| `analytics/recommended_matches.json` | Match recommendations |
+| `analytics/stadium_analytics.json` | Stadium-specific statistics |
+| `analytics/xp_leaderboard.json`, `xp_history.json` | XP and level system |
+| `season/season_data.json` | Season archives with league tables |
+| `season/season_statistics.json`, `season_comparison.json` | Season statistics and season-vs-global comparison |
+| `tournaments/tournament_brackets.json` | Bracket recommendations for low-data beys |
+| `changelog.json` | Changelog generated from Git (`docs/version.js` holds the version) |
+
+**Note:** All paths are defined in `src/config/paths.py`. Scripts read from and write to `docs/data/` only; no data is stored in the repository root.
 
 ## Historical Leaderboard Snapshots (Time Travel Mode)
 
@@ -189,12 +185,12 @@ The system now generates **historical leaderboard snapshots** after every single
 
 ### File Format
 
-Snapshots are stored as zero-padded CSV files:
+Snapshots are stored as zero-padded CSV files in `docs/data/leaderboard_snapshots/`:
 - `leaderboard_0000.csv` - Initial state (before any matches)
 - `leaderboard_0001.csv` - After match 1
 - `leaderboard_0002.csv` - After match 2
 - ...
-- `leaderboard_0224.csv` - After match 224 (latest)
+- `leaderboard_NNNN.csv` - After match NNNN (the highest number is the latest state)
 
 ### Usage
 
@@ -205,7 +201,7 @@ Snapshots are stored as zero-padded CSV files:
 
 ### Technical Details
 
-- Snapshots are generated during the ELO pipeline (`beyblade_elo.py`)
+- Snapshots are generated during the ELO pipeline (`src/elo/beyblade_elo.py`)
 - Deltas (position and ELO changes) are calculated relative to the previous match
 - The snapshot generation is deterministic and reproducible
 - Compatible with existing data formats (no breaking changes)
@@ -226,13 +222,13 @@ The system now includes **comprehensive stadium-specific analytics** to analyze 
 ### Data Model
 
 All matches include an `arena` column in `matches.csv`:
-- Currently supported: `Xtreme` (Xtreme Stadium), `Drop Attack` (Drop Attack Beystadium)
+- Currently supported: `Xtreme` (Xtreme Stadium), `Drop Attack` (Drop Attack Beystadium), `Double Xtreme`
 - Default: `Xtreme` for backward compatibility with existing data
 
 ### Generated Data
 
 Stadium analytics are generated automatically as part of the update pipeline:
-- `docs/data/stadium_analytics.json` - Complete stadium-specific statistics
+- `docs/data/analytics/stadium_analytics.json` - Complete stadium-specific statistics
 
 ### Viewing Stadium Statistics
 
@@ -261,7 +257,7 @@ Each Bey maintains multiple parallel ELO ratings:
 
 ### Key Features
 
-- **Separate ELO per Arena**: Each Bey has independent ELO ratings for Xtreme Stadium and Drop Attack Beystadium
+- **Separate ELO per Arena**: Each Bey has independent ELO ratings for Xtreme, Drop Attack and Double Xtreme, plus a `Combined` rating that every match feeds
 - **Season Match Integrity**: All season/competitive matches update Xtreme ELO only, regardless of arena played
 - **Exhibition Match Flexibility**: Non-season matches update the arena-specific ELO where they were played
 - **Backward Compatibility**: Existing matches without arena info are treated as Xtreme Stadium
@@ -277,14 +273,15 @@ Each Bey maintains multiple parallel ELO ratings:
 - Always use and update **Xtreme ELO only**
 - Even if the match was played in another arena
 - Ensures season integrity, stable promotion/relegation logic, and historical consistency
-- Applies to: `season`, `relegation`, and `season_cup` match types
+- Applies to: `season`, `relegation`, and all `season_cup*` match types (e.g. `season_cup_final`)
 
 ### Data Files
 
-The system generates separate leaderboards:
+The system generates separate leaderboards in `docs/data/leaderboard/`:
 - `leaderboard.csv` - Default (Xtreme Stadium / Season ELO)
-- `leaderboard_xtreme.csv` - Xtreme Stadium specific rankings
 - `leaderboard_drop_attack.csv` - Drop Attack Beystadium specific rankings
+- `leaderboard_double_xtreme.csv` - Double Xtreme specific rankings
+- `leaderboard_combined.csv` - Rankings over all matches in all arenas
 - `leaderboard_all_arenas.csv` - Combined view with all arena ELOs
 
 ### UI Integration
@@ -311,7 +308,7 @@ M0003,2025-01-30,BeyE,BeyF,3,4,exhibition,,,,Drop Attack
 
 ### Implementation Details
 
-Arena-specific ELO tracking is implemented in `src/beyblade_elo.py`:
+Arena-specific ELO tracking is implemented in `src/elo/beyblade_elo.py`:
 - `normalize_arena_name()` - Ensures consistent arena naming
 - `update_elo()` - Handles arena-specific and match-type-based ELO updates
 - Independent stats tracking per arena (wins, losses, matches, points)
@@ -331,12 +328,12 @@ The website displays an automatic version number in the footer of every page, ba
 
 ### How It Works
 
-1. **Version Generation**: The `src/generate_version.py` script extracts:
+1. **Version Generation**: The `src/utils/generate_version.py` script extracts:
    - Total commit count (used as version number)
    - Short commit hash (7 characters)
    - Full commit hash and timestamp
 
-2. **JavaScript Integration**: Version info is written to `docs/version.js` and automatically displayed in all page footers via `docs/version-display.js`
+2. **JavaScript Integration**: Version info is written to `docs/version.js` and automatically displayed in all page footers via `docs/footer-loader.js`
 
 3. **Format**: Version strings appear as: `Version [count] · [hash]`
    - Example: `Version 142 · a3f92c1`
@@ -348,7 +345,7 @@ The website displays an automatic version number in the footer of every page, ba
 To regenerate the version file manually:
 
 ```bash
-python src/generate_version.py
+python src/utils/generate_version.py
 ```
 
 This creates/updates `docs/version.js` with current Git state.
@@ -435,13 +432,13 @@ Use the `init_season.py` utility to initialize a new season from the current lea
 
 ```bash
 # Initialize a season (creates tier assignments)
-python src/init_season.py S1
+python src/season/init_season.py S1
 
 # Initialize and generate match schedule templates
-python src/init_season.py S1 --generate-schedule
+python src/season/init_season.py S1 --generate-schedule
 
 # Specify custom paths
-python src/init_season.py S2 --leaderboard ./custom/leaderboard.csv --data-dir ./data
+python src/season/init_season.py S2 --leaderboard ./custom/leaderboard.csv --data-dir ./data
 ```
 
 The utility will:
@@ -461,10 +458,10 @@ Process season data after adding season matches:
 
 ```bash
 # Process all seasons
-python src/season_processing.py
+python src/season/season_processing.py
 
 # Process specific season
-python src/season_processing.py --season S1
+python src/season/season_processing.py --season S1
 ```
 
 Season data is automatically processed as part of the main pipeline:
@@ -525,7 +522,7 @@ All tournament bracket data is saved to `docs/data/tournament_brackets.json`:
 To generate tournament brackets separately:
 
 ```bash
-python src/tournament_brackets.py
+python src/analytics/tournament_brackets.py
 ```
 
 Brackets are automatically generated as part of the main pipeline:
@@ -556,11 +553,15 @@ python update.py  # Includes tournament bracket generation
 python -m pytest tests/ -v
 ```
 
+Some tests compare the Python Elo engine with `docs/elo-calculator.js` and need Node.js; they are skipped if Node.js is not installed. The tests run in CI on every push and pull request to `main`.
+
 ### Linting
 
 ```bash
 python -m flake8 .
 ```
+
+The configuration is in `.flake8` (maximum line length 120). Linting also runs in CI.
 
 ## Contributing
 

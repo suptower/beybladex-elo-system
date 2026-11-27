@@ -10,6 +10,7 @@ import math
 # Add scripts directory to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'elo'))
 
+import pytest
 from collections import defaultdict
 from beyblade_elo import (
     dynamic_k,
@@ -22,6 +23,7 @@ from beyblade_elo import (
     normalize_arena_name,
     _ensure_output_dirs,
     infer_target,
+    is_season_match_type,
     K_MIN,
     K_MAX,
     K_TAU,
@@ -739,3 +741,29 @@ class TestInferTarget:
         elos_inferred = defaultdict(lambda: START_ELO)
         update_elo("BeyA", "BeyB", 7, 0, "2025-01-01", elos_inferred, _new_stats())
         assert elos["BeyA"] > elos_inferred["BeyA"]
+
+
+class TestSeasonMatchTypes:
+    """Season-type matches always rate Xtreme, including the season cup sub-types."""
+
+    @pytest.mark.parametrize('match_type', [
+        'season', 'relegation', 'season_cup', 'season_cup_quarter', 'season_cup_semi', 'season_cup_final'])
+    def test_season_types(self, match_type):
+        assert is_season_match_type(match_type)
+
+    @pytest.mark.parametrize('match_type', [None, '', 'exhibition', 'tournament_final', 'qualification', 'seasonal'])
+    def test_non_season_types(self, match_type):
+        assert not is_season_match_type(match_type)
+
+    @pytest.mark.parametrize('match_type', ['season_cup', 'season_cup_quarter', 'season_cup_semi', 'season_cup_final'])
+    def test_season_cup_in_drop_attack_updates_xtreme_not_drop_attack(self, match_type):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        arena_elos = {a: defaultdict(lambda: START_ELO) for a in (ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_COMBINED)}
+        arena_stats = {a: _new_stats() for a in arena_elos}
+        update_elo('BeyA', 'BeyB', 4, 0, '2025-01-01', elos, stats, arena='Drop Attack',
+                   match_type=match_type, arena_elos=arena_elos, arena_stats=arena_stats)
+
+        assert arena_stats[ARENA_XTREME]['BeyA']['matches'] == 1
+        assert arena_stats[ARENA_DROP_ATTACK]['BeyA']['matches'] == 0
+        assert arena_elos[ARENA_XTREME]['BeyA'] > START_ELO

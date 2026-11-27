@@ -134,6 +134,17 @@ ALL_ARENAS = [ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_DOUBLE_XTREME, ARENA_COMBIN
 # ------------ Arena normalization ------------
 
 
+def is_season_match_type(match_type):
+    """True for competitive match types that always count for the Xtreme rating.
+
+    These are ``season``, ``relegation`` and every season cup match type
+    (``season_cup`` as well as sub-types such as ``season_cup_final``).
+    """
+    if not match_type:
+        return False
+    return match_type in ('season', 'relegation') or match_type.startswith('season_cup')
+
+
 def normalize_arena_name(arena):
     """Normalize arena name to canonical form."""
     if not arena:
@@ -363,7 +374,7 @@ def update_elo(a, b, sa, sb, date, elos, stats, writer=None, match_id=None, aren
 
     # Determine which arena's ELO to update
     # Season matches always use Xtreme ELO regardless of actual arena
-    if match_type == 'season' or match_type == 'relegation' or match_type == 'season_cup':
+    if is_season_match_type(match_type):
         elo_arena = ARENA_XTREME
     else:
         elo_arena = arena
@@ -456,7 +467,8 @@ def generate_match_snapshots(matches_list, input_file, snapshots_dir, pipeline_s
             snapshot_elos[bey] = elo
 
     # Initialize all beys from registry
-    for bey_name in all_bey_blades:
+    # Sorted for a deterministic order: beys with equal ELO keep their insertion order in the ranking
+    for bey_name in sorted(all_bey_blades):
         _ = snapshot_elos[bey_name]
 
     # Track previous positions and ELOs for delta calculations
@@ -498,7 +510,7 @@ def generate_match_snapshots(matches_list, input_file, snapshots_dir, pipeline_s
         match_type = match.get("MatchType", "exhibition")
         arena = match.get("arena", "Xtreme")
         updates_xtreme = (
-            match_type in ("season", "relegation", "season_cup")
+            is_season_match_type(match_type)
             or normalize_arena_name(arena) == ARENA_XTREME
         )
 
@@ -832,7 +844,8 @@ def run_elo_pipeline(pipeline_config):
 
     # Add all beys from beys_data.json that don't have match history yet
     # Use Xtreme arena stats for the main leaderboard
-    for bey_name in all_bey_blades:
+    # Sorted for a deterministic order of beys without match history (ties in the ranking)
+    for bey_name in sorted(all_bey_blades):
         if bey_name not in [row["Name"] for row in tour_rows]:
             xtreme_stats = arena_stats[ARENA_XTREME][bey_name]
             tour_rows.append({
@@ -1131,7 +1144,7 @@ def run_elo_pipeline(pipeline_config):
                     if old_pos != new_pos:
                         affected_beys.add(bey)
 
-            for bey in affected_beys:
+            for bey in sorted(affected_beys):  # sorted: deterministic row order independent of the hash seed
                 old_pos = previous_positions.get(bey)
                 new_pos = current_positions[bey]
 
