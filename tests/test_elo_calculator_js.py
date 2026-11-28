@@ -2,6 +2,8 @@
 Test JavaScript ELO calculator against Python implementation
 This ensures the JS port matches Python behavior exactly
 """
+import csv
+import io
 import subprocess
 import json
 import re
@@ -230,6 +232,59 @@ class TestNoGlobalKFactorShadowing:
     @pytest.mark.parametrize('name', ['quick-entry.html', 'simulator.html'])
     def test_calculator_script_is_loaded(self, name):
         assert 'src="elo-calculator.js"' in (DOCS / name).read_text(encoding='utf-8')
+
+
+TOL = 1e-3
+
+
+class TestFormFromHistoryParity:
+    """Quick-Entry seeds form_ema from elo_history.csv; it must equal the pipeline's final form."""
+
+    # elo_history.csv stores Exp/Act rounded to a few decimals, so exact equality is not expected
+    HEADER = [
+        'MatchID', 'Date', 'BeyA', 'BeyB', 'ScoreA', 'ScoreB',
+        'PreA', 'PreB', 'PostA', 'PostB', 'arena', 'elo_arena_updated',
+        'MatchType', 'SeasonID', 'Tier', 'Matchday',
+        'KBaseA', 'KBaseB', 'KEffA', 'KEffB',
+        'ExpA', 'ExpB', 'ActA', 'ActB',
+        'FormEmaA', 'FormEmaB',
+    ]
+
+    def _history_rows(self, sequence):
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        elos, stats = _py_state()
+        for i, (a, b, sa, sb) in enumerate(sequence):
+            update_elo(a, b, sa, sb, '2025-01-01', elos, stats, writer=writer,
+                       match_id=f'M{i:04d}', arena='Xtreme')
+        rows = list(csv.reader(io.StringIO(buffer.getvalue())))
+        return [dict(zip(self.HEADER, r)) for r in rows], stats
+
+    def test_matches_python_final_form(self):
+        rows, stats = self._history_rows(MATCH_SEQUENCE)
+        assert len(rows) == len(MATCH_SEQUENCE)
+        out = run_js_script(f"""
+            console.log(JSON.stringify(elo.computeFormFromHistory({json.dumps(rows)})));
+        """)
+        for bey in ('A', 'B', 'C'):
+            assert abs(out[bey] - stats[bey]['form_ema']) < TOL, bey
+
+    def test_other_arena_rows_are_ignored(self):
+        rows, stats = self._history_rows(MATCH_SEQUENCE)
+        extra = dict(rows[0], elo_arena_updated='Drop Attack', ActA='1.0', ExpA='0.0', ActB='0.0', ExpB='1.0')
+        out = run_js_script(f"""
+            console.log(JSON.stringify(elo.computeFormFromHistory({json.dumps(rows + [extra])})));
+        """)
+        assert abs(out['A'] - stats['A']['form_ema']) < TOL
+
+    def test_empty_history_gives_no_form(self):
+        assert run_js_script('console.log(JSON.stringify(elo.computeFormFromHistory([])));') == {}
+
+    def test_quick_entry_uses_seeded_form(self):
+        source = (DOCS / 'quick-entry.js').read_text(encoding='utf-8')
+        assert 'computeFormFromHistory' in source
+        # every place that creates live stats goes through the seeding helper
+        assert not re.search(r'liveStats\[[^\]]+\]\s*=\s*\{', source)
 
 
 if __name__ == '__main__':

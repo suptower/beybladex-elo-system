@@ -19,7 +19,9 @@ beybladex-elo-system/
 │   ├── elo/                      # Elo engine
 │   │   ├── beyblade_elo.py           # Elo v3 calculation, leaderboards, per-match snapshots
 │   │   ├── elo_metrics.py            # Prediction-quality metrics (accuracy, Brier score, log loss)
+│   │   ├── eval_stats.py             # Bootstrap confidence intervals and simple baselines
 │   │   ├── elo_tune.py               # Parameter tuning with temporal hold-out validation
+│   │   ├── glicko_rating.py          # Glicko-2 ranking with tiers (second view next to Elo)
 │   │   ├── elo_simulator.py          # Outcome simulator
 │   │   ├── compute_version_metrics.py        # Metrics for the archived Elo v1/v2
 │   │   ├── generate_version_leaderboards.py  # Leaderboards for the archived Elo v1/v2
@@ -121,6 +123,20 @@ All Beyblades start at 1000 Elo. After every match, each rating moves by `K · (
 
 Because K differs between Beyblades, rating changes are not exactly zero-sum. Arena handling is described under [Arena-Specific ELO Ratings](#arena-specific-elo-ratings). The same maths is implemented in `docs/elo-calculator.js` for the website (Quick Entry, simulator); `tests/test_elo_calculator_js.py` checks that both implementations agree.
 
+## Glicko-2 Ranking (second view)
+
+Elo stays the reference rating. In addition, `src/elo/glicko_rating.py` computes a Glicko-2 ranking from the same Xtreme matches (read from `elo/elo_history.csv`, so both systems always see identical matches). It is shown on `glicko-leaderboard.html` and is meant as the motivating, game-like view: sortable table and mobile cards in the style of the Elo leaderboard, a tier ladder with SVG icons (`docs/icons/ranks/`), a rating sparkline per Bey and a Time Travel mode that rebuilds the ranking after any match from `glicko_history.csv` (`docs/glicko-ranking.js`, checked against the Python output by the tests).
+
+| Element | Rule |
+|---------|------|
+| Rating | Glicko-2 with one match per rating period, start 1500, tau 0.5. The initial RD is 100 (the standard 350 is far too large for this data, because single matches are very noisy; with 100 the rating predicts as well as Elo v3). There is no inactivity growth of the RD, it made predictions worse. |
+| Tiers | The Grounds, Prospect (1400), Challenger (1450), Rising Star (1500), Shooting Star (1550), Champion (1600), Grand X (1650). Promotion is immediate, demotion needs 15 points below the tier bound, so tiers do not flicker. |
+| Status | Unranked (< 5 matches, no tier), Provisional (< 15), Established. |
+| Rank range | Best and worst plausible rank using rating ± 1 RD. It shrinks as more matches are played. |
+| Form and trend | Last five results and the rating change over the last five matches (shown, not part of the rating). |
+
+Outputs (not tracked): `glicko/glicko_leaderboard.csv` and `glicko/glicko_history.csv`. The step runs inside `update.py` directly after the Elo calculation.
+
 ## Data Files
 
 All data lives under `docs/data/` so that GitHub Pages can serve it. Input folders are tracked in Git, generated folders are created by `update.py`.
@@ -141,8 +157,9 @@ All data lives under `docs/data/` so that GitHub Pages can serve it. Input folde
 |------|-------------|
 | `elo/elo_history.csv` | Chronological Elo changes per match |
 | `elo/elo_timeseries.csv` | Elo over time per Beyblade |
-| `elo/elo_metrics.json` | Prediction-quality metrics of the Elo model |
+| `elo/elo_metrics.json` | Prediction-quality metrics of the Elo model, with 95 % bootstrap intervals and comparison with a coin flip and the side-A rate |
 | `elo/elo_tune_results.csv` | Results of the parameter tuning (`elo_tune.py`) |
+| `glicko/glicko_leaderboard.csv`, `glicko/glicko_history.csv` | Glicko-2 ranking with tiers, RD and rank range, and per-match history |
 | `leaderboard/leaderboard.csv` | Current rankings with stats (default: Xtreme / season Elo) |
 | `leaderboard/leaderboard_drop_attack.csv`, `leaderboard_double_xtreme.csv`, `leaderboard_combined.csv` | Arena-specific and combined rankings |
 | `leaderboard/leaderboard_all_arenas.csv` | All arena ratings side by side |

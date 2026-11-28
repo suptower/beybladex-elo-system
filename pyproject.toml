@@ -24,9 +24,7 @@ dev = [
     "pytest>=9.2.0",
 ]
 
-[project.scripts]
-beybladex-elo-system = "beybladex_elo_system:main"
-
-[build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
-build-backend = "uv_build"
+# This repository is a collection of scripts that are run from the repository root
+# (python update.py, python src/elo/beyblade_elo.py, ...), not an installable package.
+[tool.uv]
+package = false

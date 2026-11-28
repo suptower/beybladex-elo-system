@@ -369,6 +369,37 @@ function getPositionMap(leaderboard) {
 // EXPORTS
 // ============================================
 
+/**
+ * Rebuild each bey's current form EMA from the rows of elo_history.csv.
+ *
+ * Rows must be in chronological order. Only matches that fed the global (Xtreme)
+ * rating pool are used (elo_arena_updated === 'Xtreme'), the same pool as
+ * leaderboard.csv. The delta per match is ActA - ExpA (and ActB - ExpB for side B),
+ * exactly as in beyblade_elo.py, so a Quick-Entry session starts from the same form
+ * state as the pipeline instead of from null.
+ *
+ * @param {Array<Object>} rows - Parsed rows with ActA, ExpA, ActB, ExpB, BeyA, BeyB, elo_arena_updated
+ * @returns {Object} Map bey name -> form EMA
+ */
+function computeFormFromHistory(rows) {
+    const form = {};
+    const step = (bey, delta) => {
+        const prev = form[bey];
+        form[bey] = (prev === undefined || prev === null)
+            ? FORM_EMA_ALPHA * delta
+            : FORM_EMA_ALPHA * delta + (1 - FORM_EMA_ALPHA) * prev;
+    };
+    for (const row of rows) {
+        if (row.elo_arena_updated !== 'Xtreme') continue;
+        const actA = parseFloat(row.ActA), expA = parseFloat(row.ExpA);
+        const actB = parseFloat(row.ActB), expB = parseFloat(row.ExpB);
+        if ([actA, expA, actB, expB].some(Number.isNaN)) continue;
+        step(row.BeyA, actA - expA);
+        step(row.BeyB, actB - expB);
+    }
+    return form;
+}
+
 // Export functions for use in other modules
 if (typeof module !== 'undefined' && module.exports !== undefined) {
     // Node.js environment (for testing)
@@ -387,6 +418,7 @@ if (typeof module !== 'undefined' && module.exports !== undefined) {
         FINALS_TARGET_POINTS,
         dynamicK,
         kEffective,
+        computeFormFromHistory,
         expected,
         calculateScoreWithMargin,
         calculateScoreWithDominance,

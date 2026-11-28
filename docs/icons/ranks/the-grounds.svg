@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Grounds tier">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9cbb8"/>
+      <stop offset="55%" stop-color="#9a7b55"/>
+      <stop offset="100%" stop-color="#4d3b27"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a7b55"/>
+      <stop offset="100%" stop-color="#4d3b27"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 L57 11 V32 C57 47 46 57 32 62 C18 57 7 47 7 32 V11 Z" fill="url(#body)" stroke="#4d3b27" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 9 L51 15 V32 C51 43 43 51 32 55 C21 51 13 43 13 32 V15 Z" fill="url(#face)" stroke="#d9cbb8" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>
+  <path d="M17 40 H47" stroke="#f4ead9" stroke-width="3" stroke-linecap="round"/><path d="M20 46 H44" stroke="#f4ead9" stroke-width="2" stroke-linecap="round" opacity="0.7"/><path d="M26 40 V30 M38 40 V26" stroke="#f4ead9" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="27" r="3" fill="#f4ead9"/><circle cx="38" cy="23" r="3" fill="#f4ead9"/>
+  <path d="M32 3 L57 11 V20 C46 15 38 13 32 13 C26 13 18 15 7 20 V11 Z" fill="#fff" opacity="0.18"/>
+</svg>

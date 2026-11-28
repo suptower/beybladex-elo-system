@@ -75,6 +75,18 @@ function getPriorMatchesMap() {
 }
 
 /**
+ * Fresh live stats for a bey. form_ema starts from the bey's form at the end of
+ * elo_history.csv (state.priorForm), so live K-factors match the pipeline.
+ */
+function newLiveStats(beyName) {
+    const form = state.priorForm ? state.priorForm[beyName] : undefined;
+    return {
+        matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0,
+        form_ema: form === undefined ? null : form
+    };
+}
+
+/**
  * Base K-factor (ELO v3, smooth) for a bey: prior matches plus matches in this session.
  */
 function previewK(beyName) {
@@ -145,6 +157,7 @@ let state = {
     },
     participants: [],
     beyblades: [],
+    priorForm: {}, // Bey -> form EMA at the end of elo_history.csv
     matchHistory: [], // Historical match data
     roundsHistory: [], // Historical rounds data
     recommendedMatches: [], // Recommended match data
@@ -218,6 +231,9 @@ async function loadBeybladeData() {
             state.baselineElos[bey.name] = bey.elo;
         });
         
+        // Form EMA per bey from the Elo history (so live K-factors match the pipeline)
+        await loadPriorForm();
+
         // Load match history
         await loadMatchHistory();
         
@@ -226,6 +242,26 @@ async function loadBeybladeData() {
     } catch (error) {
         console.error('Error loading beyblade data:', error);
         state.beyblades = [];
+    }
+}
+
+// Load the current form EMA of every bey from elo_history.csv (best effort)
+async function loadPriorForm() {
+    state.priorForm = {};
+    try {
+        const response = await fetch(DATA_PATHS.ELO_HISTORY_CSV);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const lines = (await response.text()).trim().split(/\r?\n/);
+        const headers = lines[0].split(',');
+        const rows = lines.slice(1).map(line => {
+            const values = line.split(',');
+            const row = {};
+            headers.forEach((h, i) => { row[h] = values[i]; });
+            return row;
+        });
+        state.priorForm = computeFormFromHistory(rows);
+    } catch (error) {
+        console.warn('Could not load form history, live form starts empty:', error);
     }
 }
 
@@ -2985,14 +3021,7 @@ function initializeLiveElos(forceReset = false) {
     
     // Initialize stats for all beyblades
     for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
+        state.liveStats[beyName] = newLiveStats(beyName);
     }
     
     // Generate baseline leaderboard to capture initial positions
@@ -3022,14 +3051,7 @@ function resetLiveTournament() {
     
     // Initialize stats
     for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
+        state.liveStats[beyName] = newLiveStats(beyName);
     }
     
     // Generate baseline leaderboard to capture initial positions
@@ -3074,14 +3096,10 @@ function processMatchForLiveElo(match) {
     
     // Ensure both beys have stats
     if (!state.liveStats[match.beyA]) {
-        state.liveStats[match.beyA] = {
-            matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0
-        };
+        state.liveStats[match.beyA] = newLiveStats(match.beyA);
     }
     if (!state.liveStats[match.beyB]) {
-        state.liveStats[match.beyB] = {
-            matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0
-        };
+        state.liveStats[match.beyB] = newLiveStats(match.beyB);
     }
     
     // Use the elo-calculator.js functions
@@ -3117,14 +3135,7 @@ function recalculateAllLiveElos() {
     
     // Initialize stats for all beyblades
     for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
+        state.liveStats[beyName] = newLiveStats(beyName);
     }
     
     // Process all completed matches in order

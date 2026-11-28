@@ -492,7 +492,7 @@
             <div class="metrics-kpi-card">
                 <div class="kpi-label">Prediction accuracy</div>
                 <div class="kpi-value" id="kpi-accuracy">—</div>
-                <div class="kpi-note">% of matches where the pre-match favourite won</div>
+                <div class="kpi-note">% of matches where the pre-match favourite won<span id="kpi-accuracy-ci"></span></div>
             </div>
             <div class="metrics-kpi-card">
                 <div class="kpi-label">Brier Score</div>
@@ -502,7 +502,8 @@
             <div class="metrics-kpi-card">
                 <div class="kpi-label">Log Loss</div>
                 <div class="kpi-value" id="kpi-logloss">—</div>
-                <div class="kpi-note">Lower is better · uninformed baseline: 0.693</div>
+                <div class="kpi-note">Lower is better · uninformed baseline: 0.693<span id="kpi-logloss-ci"></span></div>
+                <div class="kpi-note" id="kpi-baseline-note"></div>
             </div>
             <div class="metrics-kpi-card">
                 <div class="kpi-label">Brier Skill Score</div>
@@ -813,6 +814,31 @@ document.addEventListener('DOMContentLoaded', function () {
                 data.accuracy !== null ? (data.accuracy * 100).toFixed(1) + ' %' : '—';
             document.getElementById('kpi-brier').textContent    = data.brier_score.toFixed(4);
             document.getElementById('kpi-logloss').textContent  = data.log_loss.toFixed(4);
+
+            // 95 % confidence intervals and comparison with a coin flip (added by elo_metrics.py)
+            if (data.ci) {
+                const pct = x => (x * 100).toFixed(1) + ' %';
+                if (data.ci.accuracy) {
+                    document.getElementById('kpi-accuracy-ci').textContent =
+                        ' · 95 % CI ' + pct(data.ci.accuracy.ci_low) + ' to ' + pct(data.ci.accuracy.ci_high);
+                }
+                if (data.ci.log_loss) {
+                    document.getElementById('kpi-logloss-ci').textContent =
+                        ' · 95 % CI ' + data.ci.log_loss.ci_low.toFixed(4) + ' to ' + data.ci.log_loss.ci_high.toFixed(4);
+                }
+                const coin = data.baselines && data.baselines.constant_0_5;
+                if (coin) {
+                    const labels = {
+                        better: 'Significantly better than a coin flip.',
+                        worse: 'Significantly worse than a coin flip.',
+                        indistinguishable: 'Not distinguishable from a coin flip with the current amount of data.'
+                    };
+                    document.getElementById('kpi-baseline-note').textContent =
+                        labels[coin.verdict] + ' (Δ log loss ' + (coin.log_loss_diff.value >= 0 ? '+' : '') +
+                        coin.log_loss_diff.value.toFixed(4) + ', CI ' + coin.log_loss_diff.ci_low.toFixed(4) +
+                        ' to ' + coin.log_loss_diff.ci_high.toFixed(4) + ')';
+                }
+            }
 
             const skillPct = (data.brier_skill * 100).toFixed(2);
             const skillEl  = document.getElementById('kpi-skill');

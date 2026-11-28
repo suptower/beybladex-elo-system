@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Champion tier">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffc6c6"/>
+      <stop offset="55%" stop-color="#d63a3a"/>
+      <stop offset="100%" stop-color="#650f0f"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d63a3a"/>
+      <stop offset="100%" stop-color="#650f0f"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 L57 11 V32 C57 47 46 57 32 62 C18 57 7 47 7 32 V11 Z" fill="url(#body)" stroke="#650f0f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 9 L51 15 V32 C51 43 43 51 32 55 C21 51 13 43 13 32 V15 Z" fill="url(#face)" stroke="#ffc6c6" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>
+  <path d="M17 40 L19 22 L26 31 L32 19 L38 31 L45 22 L47 40 Z" fill="#fff0f0"/><rect x="17" y="42" width="30" height="4" rx="1.5" fill="#fff0f0"/><circle cx="19" cy="20" r="2.2" fill="#fff0f0"/><circle cx="32" cy="17" r="2.2" fill="#fff0f0"/><circle cx="45" cy="20" r="2.2" fill="#fff0f0"/>
+  <path d="M32 3 L57 11 V20 C46 15 38 13 32 13 C26 13 18 15 7 20 V11 Z" fill="#fff" opacity="0.18"/>
+</svg>

@@ -47,6 +47,10 @@ if _root not in sys.path:
 del _os, _root
 from src.config.paths import ELO_HISTORY_CSV, ELO_TUNE_RESULTS_CSV  # noqa: E402
 from src.elo.beyblade_elo import infer_target  # noqa: E402
+from src.elo.eval_stats import (  # noqa: E402
+    bootstrap_mean_ci, constant_baseline, log_losses, paired_difference_ci,
+    side_rate_baseline, verdict,
+)
 
 # ── File paths ──────────────────────────────────────────────────────────────
 ELO_HISTORY_FILE = ELO_HISTORY_CSV
@@ -208,6 +212,46 @@ def compute_brier(preds: list) -> float:
     return sum((p - o) ** 2 for p, o in preds) / len(preds)
 
 
+def reference_models(matches: list, holdout_start: int) -> dict:
+    """Simple reference models, each as a list of P(A wins) on the hold-out window.
+
+    Used to judge whether the full model (and any tuned variant) is better than
+    something much simpler: a coin flip, the side-A rate, a plain fixed-K Elo, and
+    the current model without form adjustment and margin.
+    """
+    outcomes = [1 if int(m["ScoreA"]) > int(m["ScoreB"]) else 0 for m in matches]
+    side = side_rate_baseline(outcomes)[holdout_start:]
+    out = {
+        "always 50 %": constant_baseline(len(matches) - holdout_start),
+        "side-A win rate": side,
+    }
+    for k in (16, 24):
+        params = dict(DEFAULTS, k_max=k, k_min=k, form_alpha=0.0, margin_a=0.0)
+        out[f"plain Elo, fixed K={k}"] = [p for p, _ in replay_elo(matches, holdout_start, params)]
+    params = dict(DEFAULTS, form_alpha=0.0, margin_a=0.0)
+    out["v3 without form + margin"] = [p for p, _ in replay_elo(matches, holdout_start, params)]
+    return out
+
+
+def compare_to_references(preds: list, matches: list, holdout_start: int) -> list:
+    """Hold-out log loss of preds against each reference model, with paired 95 % CIs.
+
+    Returns rows (name, log_loss, diff, lo, hi, verdict); diff is preds minus the
+    reference, so a negative value means preds is better. Match days are resampled.
+    """
+    outcomes = [o for _, o in preds]
+    probs = [p for p, _ in preds]
+    dates = [m["Date"] for m in matches[holdout_start:]]
+    clusters = dates if all(dates) else None
+    own = log_losses(probs, outcomes)
+    rows = []
+    for name, ref_probs in reference_models(matches, holdout_start).items():
+        ref = log_losses(ref_probs, outcomes)
+        diff, lo, hi = paired_difference_ci(own, ref, clusters=clusters)
+        rows.append((name, sum(ref) / len(ref), diff, lo, hi, verdict(lo, hi)))
+    return rows
+
+
 # ────────────────────────────────────────────────────────────────────────────
 #  Main
 # ────────────────────────────────────────────────────────────────────────────
@@ -259,7 +303,17 @@ def main():
     baseline_ll = compute_log_loss(baseline_preds)
     baseline_bs = compute_brier(baseline_preds)
     print(f"  Default Log Loss  : {baseline_ll:.4f}")
-    print(f"  Default Brier     : {baseline_bs:.4f}\n")
+    print(f"  Default Brier     : {baseline_bs:.4f}")
+    dates = [m["Date"] for m in matches[holdout_start:]]
+    own = log_losses([p for p, _ in baseline_preds], [o for _, o in baseline_preds])
+    _, ll_lo, ll_hi = bootstrap_mean_ci(own, dates if all(dates) else None)
+    print(f"  Default Log Loss 95% CI : [{ll_lo:.4f}, {ll_hi:.4f}]  (coin flip = 0.6931)\n")
+
+    print(f"{YELLOW}Reference models on the hold-out (current default vs. simpler models):{RESET}")
+    for name, ref_ll, diff, lo, hi, v in compare_to_references(baseline_preds, matches, holdout_start):
+        print(f"  {name:<26} log loss {ref_ll:.4f}   default minus it: {diff:+.4f} "
+              f"[{lo:+.4f}, {hi:+.4f}]  {v}")
+    print()
 
     # ── Grid search ─────────────────────────────────────────────────────────
     keys = list(SEARCH_GRID.keys())
@@ -316,6 +370,13 @@ def main():
           f"Δ {best['log_loss'] - baseline_ll:+.4f})")
     print(f"  {'Brier Score':<14} : {best['brier']:.4f}  (default: {baseline_bs:.4f}  "
           f"Δ {best['brier'] - baseline_bs:+.4f})")
+
+    best_preds = replay_elo(matches, holdout_start, {k: best[k] for k in DEFAULTS})
+    best_losses = log_losses([p for p, _ in best_preds], [o for _, o in best_preds])
+    d, d_lo, d_hi = paired_difference_ci(best_losses, own, clusters=dates if all(dates) else None)
+    print(f"  Best minus default log loss: {d:+.4f}  95% CI [{d_lo:+.4f}, {d_hi:+.4f}]  → {verdict(d_lo, d_hi)}")
+    print(f"  {YELLOW}(the best of {len(results)} combinations is selected on this same window, so even a \"better\" "
+          f"verdict is optimistic){RESET}")
 
     if best["log_loss"] >= baseline_ll:
         print(f"\n  {YELLOW}⚠  No combination beats the default on this hold-out window.{RESET}")
