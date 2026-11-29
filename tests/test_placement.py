@@ -274,41 +274,22 @@ class TestQuickEntryIntegration:
         assert not re.search(r"\.(?:inner|outer)HTML\s*\+?=", script)
         assert "insertAdjacentHTML" not in script
 
-    def test_standalone_page_points_to_quick_entry(self):
-        assert "quick-entry.html" in self._read("placement.html")
 
+class TestRemovedStandalonePage:
+    """The placement runs only inside Quick Entry; nothing may point to the old standalone page."""
 
-class TestWebsiteAssets:
-    def test_page_references_existing_files(self):
-        html = (DOCS / "placement.html").read_text(encoding="utf-8")
-        local = {"version.js", "x.svg"}  # generated or shared files that may be missing in a fresh checkout
-        for ref in re.findall(r'(?:src|href)="([^"#:]+\.(?:js|css|svg))"', html):
-            if ref not in local:
-                assert (DOCS / ref).exists(), ref
+    def test_no_references_left(self):
+        names = ("navigation-menu.html", "quick-entry.html", "quick-entry.js",
+                 "quick-entry-placement.js", "placement.js")
+        for name in names:
+            text = (DOCS / name).read_text(encoding="utf-8")
+            assert "placement.html" not in text and "placement-page" not in text, name
 
-    def test_page_ids_used_by_script_exist(self):
-        html = (DOCS / "placement.html").read_text(encoding="utf-8")
-        script = (DOCS / "placement-page.js").read_text(encoding="utf-8")
-        for ident in set(re.findall(r'\$\("([A-Za-z]+)"\)', script)):
-            assert f'id="{ident}"' in html, ident
+    def test_logic_does_not_use_inner_html(self):
+        source = (DOCS / "placement.js").read_text(encoding="utf-8")
+        assert not re.search(r"\.(?:inner|outer)HTML\s*\+?=", source)
+        assert "insertAdjacentHTML" not in source
 
-    def test_navigation_links_to_page(self):
-        assert "placement.html" in (DOCS / "navigation-menu.html").read_text(encoding="utf-8")
-
-    def test_page_does_not_use_inner_html(self):
-        for name in ("placement-page.js", "placement.js"):
-            source = (DOCS / name).read_text(encoding="utf-8")
-            assert not re.search(r"\.(?:inner|outer)HTML\s*\+?=", source), name
-            assert "insertAdjacentHTML" not in source, name
-
-    def test_bey_choice_is_a_dropdown_fed_by_the_registry(self):
-        html = (DOCS / "placement.html").read_text(encoding="utf-8")
-        script = (DOCS / "placement-page.js").read_text(encoding="utf-8")
-        assert re.search(r'<select[^>]*id="beySelect"', html)
-        assert 'type="text"' not in html
-        assert "BEYS_CSV" in script
-        assert "BEYS_CSV" in (DOCS / "data-paths.js").read_text(encoding="utf-8")
-
-    def test_page_reads_glicko_data_paths(self):
-        script = (DOCS / "placement-page.js").read_text(encoding="utf-8")
-        assert "GLICKO_LEADERBOARD_CSV" in script and "GLICKO_HISTORY_CSV" in script
+    def test_quick_entry_reads_glicko_data_paths(self):
+        script = (DOCS / "quick-entry-placement.js").read_text(encoding="utf-8")
+        assert "GLICKO_LEADERBOARD_CSV" in script and "GLICKO_HISTORY_CSV" in script and "BEYS_CSV" in script
