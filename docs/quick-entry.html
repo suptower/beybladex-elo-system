@@ -7,6 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="quick-entry.css">
+    <link rel="stylesheet" href="placement.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -337,7 +338,54 @@
             </button>
         </div>
     </section>
+
+    <!-- Placement of new beys (opponent draw and estimate, results come from the match table) -->
+    <section class="pairing-section" id="placementSection">
+        <h3>🎯 Platzierung neuer Beys</h3>
+        <p class="pairing-description">Neue Beys (unter 10 Xtreme-Matches) bekommen etablierte Gegner zugelost. Das Match landet direkt in der Tabelle oben, das Ergebnis trägst du dort ein, die Einschätzung aktualisiert sich von selbst. <a href="placement.html">Mehr dazu</a></p>
+
+        <div class="placement-qe-setup">
+            <select id="placementBeySelect" class="control-select" aria-label="Neuen Bey wählen">
+                <option value="">Bey wählen…</option>
+            </select>
+            <button class="action-btn action-btn-primary" id="placementStartBtn" type="button">
+                <span class="btn-icon">🎯</span> Platzierung starten
+            </button>
+        </div>
+        <p class="placement-note" id="placementMessage" role="status"></p>
+
+        <div id="placementRun" hidden>
+            <div class="placement-progress-head">
+                <strong id="placementHeading">-</strong>
+                <span class="placement-progress-text" id="placementProgressText">0 / 10</span>
+            </div>
+            <div class="placement-progress" aria-hidden="true"><div class="placement-progress-bar" id="placementProgressBar"></div></div>
+
+            <div class="opponent-box" id="placementOpponentBox">
+                <div class="opponent-label" id="placementOpponentLabel">Nächster Gegner</div>
+                <div class="opponent-main">
+                    <img class="opponent-icon" id="placementOpponentIcon" alt="">
+                    <div>
+                        <div class="opponent-name" id="placementOpponentName">-</div>
+                        <div class="opponent-meta" id="placementOpponentMeta">-</div>
+                    </div>
+                </div>
+                <div class="pairing-actions" id="placementOpponentActions">
+                    <button class="action-btn action-btn-primary" id="placementAddBtn" type="button">➕ Match zur Runde hinzufügen</button>
+                    <button class="action-btn action-btn-secondary" id="placementRerollBtn" type="button">🎲 Anderen Gegner</button>
+                </div>
+            </div>
+
+            <p class="placement-summary" id="placementSummary"></p>
+            <div class="bucket-row" id="placementBuckets"></div>
+            <div class="tier-bars" id="placementTierBars"></div>
+            <div class="pairing-actions">
+                <button class="action-btn action-btn-secondary" id="placementStopBtn" type="button">Platzierung beenden</button>
+            </div>
+        </div>
+    </section>
 </main>
+
 
 <!-- Footer loaded dynamically from footer.html -->
 <div id="site-footer"></div>
@@ -348,7 +396,9 @@
 </div>
 
 <script defer src="footer-loader.js"></script>
+<script src="placement.js"></script>
 <script src="quick-entry.js"></script>
+<script src="quick-entry-placement.js"></script>
 
 </body>
 </html>

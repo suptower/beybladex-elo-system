@@ -22,6 +22,7 @@ beybladex-elo-system/
 │   │   ├── eval_stats.py             # Bootstrap confidence intervals and simple baselines
 │   │   ├── elo_tune.py               # Parameter tuning with temporal hold-out validation
 │   │   ├── glicko_rating.py          # Glicko-2 ranking with tiers (second view next to Elo)
+│   │   ├── placement.py              # Placement of new beys (reference for docs/placement.js, plus simulation)
 │   │   ├── elo_simulator.py          # Outcome simulator
 │   │   ├── compute_version_metrics.py        # Metrics for the archived Elo v1/v2
 │   │   ├── generate_version_leaderboards.py  # Leaderboards for the archived Elo v1/v2
@@ -136,6 +137,12 @@ Elo stays the reference rating. In addition, `src/elo/glicko_rating.py` computes
 | Form and trend | Last five results and the rating change over the last five matches (shown, not part of the rating). |
 
 Outputs (not tracked): `glicko/glicko_leaderboard.csv` and `glicko/glicko_history.csv`. The step runs inside `update.py` directly after the Elo calculation.
+
+### Placement of new Beys
+
+`placement.html` places a new Bey (fewer than 10 Xtreme matches) quickly. It draws established opponents one at a time: the first three come from different buckets (Unten: The Grounds to Challenger, Mitte: Rising Star and Shooting Star, Oben: Champion and Grand X), the rest at random among the five opponents closest to the current estimate. No opponent twice, at most three from one tier. After every result a Bayesian grid posterior (normal prior around the pool mean, Glicko-2 win probability of each result, RD of the opponent included) gives the expected rating and a probability per tier and bucket. Matches the Bey already played count towards the 10. `placement.html` is the standalone trial version and stores nothing. In practice the placement runs inside `quick-entry.html` (section "Platzierung neuer Beys", `docs/quick-entry-placement.js`): the drawn opponent is added as a match to the normal match table with one click, the result is entered there like any other match, and the estimate updates by itself from the finished matches of the table (Xtreme only), so there is no switching between modes. The logic lives in `docs/placement.js` and is checked against `src/elo/placement.py` by the tests.
+
+Ten matches only narrow the rating down roughly. `python src/elo/placement.py --sims 400` simulates placements on the current leaderboard: on the data of 2026-11-28 the right bucket is found in about 55 % of cases (35 % without any match), the exact tier in about 27 %, within one tier in about 64 %, and the 90 % interval holds in about 93 %.
 
 ## Data Files
 

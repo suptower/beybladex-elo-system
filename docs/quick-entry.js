@@ -468,6 +468,7 @@ function loadFromStorage() {
 
 // Save state to localStorage
 function saveToStorage() {
+    if (typeof updatePlacementPanel === 'function') updatePlacementPanel();
     try {
         localStorage.setItem(STORAGE_KEYS.MATCHES, JSON.stringify(state.matches));
         localStorage.setItem(STORAGE_KEYS.TOURNAMENT, JSON.stringify(state.tournament));
@@ -2441,6 +2442,7 @@ function renderWinnerIndicator(match) {
 // STATUS BAR
 // ============================================
 function updateStatusBar() {
+    if (typeof updatePlacementPanel === 'function') updatePlacementPanel();
     const total = state.matches.length;
     const completed = state.matches.filter(m => m.winner && m.beyA && m.beyB).length;
     const incomplete = total - completed;
