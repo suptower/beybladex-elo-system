@@ -81,6 +81,7 @@ SCRIPT_GENERATE_VERSION = "./src/utils/generate_version.py"
 SCRIPT_GENERATE_CHANGELOG = "./src/utils/generate_changelog.py"
 
 # Core data generation
+SCRIPT_VALIDATE_DATA = "./src/utils/validate_data.py"
 SCRIPT_BLADE_ELO = "./src/elo/beyblade_elo.py"
 SCRIPT_ADVANCED_STATS = "./src/analytics/advanced_stats.py"
 
@@ -370,6 +371,14 @@ def run_core_stats(verbose=False):
     """Run core statistics generation (ELO + Advanced Stats)."""
     log_step("Core Statistics", "section")
     results = []
+
+    # Step 0: Sanity checks on the raw match data (errors fail the step)
+    success, duration = run_script(
+        SCRIPT_VALIDATE_DATA,
+        "Data Validation",
+        verbose=verbose
+    )
+    results.append(("Data Validation", success, duration))
 
     # Step 1: ELO Calculations
     success, duration = run_script(
