@@ -185,7 +185,9 @@ def _run_js_snapshot(history, n):
         f"console.log(JSON.stringify(g.snapshotFromHistory({json.dumps(history)}, {n})));"
     )
     try:
-        res = subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=20, encoding="utf-8")
+        # code goes through stdin: on Windows the history JSON exceeds the ~32k command-line limit,
+        # which Python reports as FileNotFoundError and would look like "Node.js not available"
+        res = subprocess.run(["node", "-"], input=code, capture_output=True, text=True, timeout=20, encoding="utf-8")
     except FileNotFoundError:
         pytest.skip("Node.js not available")
     assert res.returncode == 0, res.stderr
