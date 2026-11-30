@@ -36,7 +36,6 @@ import csv
 import itertools
 import math
 import os
-from typing import Optional
 
 import sys
 import os as _os
@@ -46,7 +45,10 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
 from src.config.paths import ELO_HISTORY_CSV, ELO_TUNE_RESULTS_CSV  # noqa: E402
-from src.elo.beyblade_elo import infer_target  # noqa: E402
+from src.elo import elo_core as core  # noqa: E402
+from src.elo.beyblade_elo import (  # noqa: E402
+    FORM_ALPHA, FORM_WINDOW, K_MAX, K_MIN, K_TAU, MARGIN_A, MARGIN_B, infer_target,
+)
 from src.elo.eval_stats import (  # noqa: E402
     bootstrap_mean_ci, constant_baseline, log_losses, paired_difference_ci,
     side_rate_baseline, verdict,
@@ -72,14 +74,15 @@ CYAN = "\033[36m"
 RED = "\033[31m"
 
 # ── Default / current parameter values ─────────────────────────────────────
+# Taken from the production module so the tuner can never start from stale values.
 DEFAULTS = dict(
-    k_max=40,
-    k_min=12,
-    k_tau=15,
-    form_alpha=3.0,
-    form_win=14,
-    margin_a=0.18,
-    margin_b=2.6,
+    k_max=K_MAX,
+    k_min=K_MIN,
+    k_tau=K_TAU,
+    form_alpha=FORM_ALPHA,
+    form_win=FORM_WINDOW,
+    margin_a=MARGIN_A,
+    margin_b=MARGIN_B,
 )
 
 # ── Search grid ─────────────────────────────────────────────────────────────
@@ -96,36 +99,8 @@ SEARCH_GRID = dict(
 
 
 # ────────────────────────────────────────────────────────────────────────────
-#  Core ELO functions (parametrised versions, no global state)
+#  Core ELO functions: shared with production (src/elo/elo_core.py)
 # ────────────────────────────────────────────────────────────────────────────
-
-def dynamic_k(matches: int, k_max: float, k_min: float, k_tau: float) -> float:
-    return k_min + (k_max - k_min) * math.exp(-matches / k_tau)
-
-
-def k_effective(k_base: float, form_ema: Optional[float], form_alpha: float) -> float:
-    if form_ema is None:
-        return k_base
-    return k_base * (1.0 + form_alpha * abs(form_ema))
-
-
-def expected_score(r_a: float, r_b: float) -> float:
-    return 1.0 / (1.0 + 10.0 ** (-(r_a - r_b) / 400.0))
-
-
-def score_with_margin(sa: int, sb: int, margin_a: float, margin_b: float,
-                      target: int = TARGET_POINTS):
-    if sa > sb:
-        m = sa - sb
-        s_w = 1.0 + margin_a * math.tanh(margin_b * (m - target) / target)
-        return s_w, 1.0 - s_w
-    elif sb > sa:
-        m = sb - sa
-        s_w = 1.0 + margin_a * math.tanh(margin_b * (m - target) / target)
-        return 1.0 - s_w, s_w
-    else:
-        return 0.5, 0.5
-
 
 # ────────────────────────────────────────────────────────────────────────────
 #  Replay ELO and collect (expected_prob, binary_outcome) for eval matches
@@ -133,17 +108,10 @@ def score_with_margin(sa: int, sb: int, margin_a: float, margin_b: float,
 
 def replay_elo(matches: list, holdout_start_idx: int, params: dict) -> list:
     """
-    Replay the ELO sequence with the given params.  Return a list of
-    (exp_a, outcome) tuples for matches whose index >= holdout_start_idx.
+    Replay the ELO sequence with the given params (same formulas as production, via elo_core).
+    Return a list of (exp_a, outcome) tuples for matches whose index >= holdout_start_idx.
     """
-    k_max = params["k_max"]
-    k_min = params["k_min"]
-    k_tau = params["k_tau"]
-    form_alpha = params["form_alpha"]
-    form_win = params["form_win"]
-    margin_a = params["margin_a"]
-    margin_b = params["margin_b"]
-    ema_alpha = 2.0 / (form_win + 1)
+    p = core.EloParams(**params)
 
     elos: dict = {}
     match_cnt: dict = {}
@@ -156,42 +124,20 @@ def replay_elo(matches: list, holdout_start_idx: int, params: dict) -> list:
         sa = int(row["ScoreA"])
         sb = int(row["ScoreB"])
 
-        r_a = elos.get(bey_a, START_ELO)
-        r_b = elos.get(bey_b, START_ELO)
-        n_a = match_cnt.get(bey_a, 0)
-        n_b = match_cnt.get(bey_b, 0)
-
-        kb_a = dynamic_k(n_a, k_max, k_min, k_tau)
-        kb_b = dynamic_k(n_b, k_max, k_min, k_tau)
-        ke_a = k_effective(kb_a, form_emas.get(bey_a), form_alpha)
-        ke_b = k_effective(kb_b, form_emas.get(bey_b), form_alpha)
-
-        e_a = expected_score(r_a, r_b)
-        e_b = 1.0 - e_a
-
-        s_a, s_b = score_with_margin(sa, sb, margin_a, margin_b, target=infer_target(sa, sb))
+        s_a, s_b = core.score_with_margin(sa, sb, infer_target(sa, sb), p)
+        step = core.rating_step(
+            elos.get(bey_a, START_ELO), elos.get(bey_b, START_ELO),
+            match_cnt.get(bey_a, 0), match_cnt.get(bey_b, 0),
+            form_emas.get(bey_a), form_emas.get(bey_b), s_a, s_b, p)
 
         # Record prediction for eval window
         if idx >= holdout_start_idx:
-            outcome = 1 if sa > sb else 0
-            results.append((e_a, outcome))
+            results.append((step["e_a"], 1 if sa > sb else 0))
 
-        # Update state
-        delta_a = s_a - e_a
-        delta_b = s_b - e_b
-
-        elos[bey_a] = r_a + ke_a * delta_a
-        elos[bey_b] = r_b + ke_b * delta_b
-        match_cnt[bey_a] = n_a + 1
-        match_cnt[bey_b] = n_b + 1
-
-        # Update EMA
-        old_ema_a = form_emas.get(bey_a)
-        old_ema_b = form_emas.get(bey_b)
-        form_emas[bey_a] = (ema_alpha * delta_a if old_ema_a is None
-                            else ema_alpha * delta_a + (1 - ema_alpha) * old_ema_a)
-        form_emas[bey_b] = (ema_alpha * delta_b if old_ema_b is None
-                            else ema_alpha * delta_b + (1 - ema_alpha) * old_ema_b)
+        elos[bey_a], elos[bey_b] = step["new_a"], step["new_b"]
+        match_cnt[bey_a] = match_cnt.get(bey_a, 0) + 1
+        match_cnt[bey_b] = match_cnt.get(bey_b, 0) + 1
+        form_emas[bey_a], form_emas[bey_b] = step["form_a"], step["form_b"]
 
     return results
 

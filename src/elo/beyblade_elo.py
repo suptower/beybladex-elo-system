@@ -57,7 +57,6 @@ Usage:
 import csv
 import argparse
 import datetime
-import math
 from collections import defaultdict, namedtuple
 import os
 import pandas as pd
@@ -70,6 +69,7 @@ _root = _os.path.dirname(
 if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
+from src.elo import elo_core as core  # noqa: E402
 from src.config.paths import (  # noqa: E402
     BEYS_DATA_JSON,
     MATCHES_CSV,
@@ -169,6 +169,11 @@ def normalize_arena_name(arena):
     return arena_map.get(arena, arena)
 
 
+def _params():
+    """Current Elo v3 parameters of this module as core.EloParams (read at call time)."""
+    return core.EloParams(K_MAX, K_MIN, K_TAU, FORM_ALPHA, FORM_WINDOW, MARGIN_A, MARGIN_B)
+
+
 # ------------ K-factor rules ------------
 
 
@@ -180,7 +185,7 @@ def dynamic_k(matches):
     New participants receive high volatility (K close to K_MAX).
     Experienced participants receive stable ratings (K approaching K_MIN).
     """
-    return K_MIN + (K_MAX - K_MIN) * math.exp(-matches / K_TAU)
+    return core.dynamic_k(matches, _params())
 
 
 # ------------ Form-based effective K-factor ------------
@@ -200,15 +205,13 @@ def k_effective(k_base_val, form_ema):
     Returns:
         Effective K-factor
     """
-    if form_ema is None:
-        return k_base_val
-    return k_base_val * (1 + FORM_ALPHA * abs(form_ema))
+    return core.k_effective(k_base_val, form_ema, _params())
 
 # ------------ Elo expected score ------------
 
 
 def expected(a, b):
-    return 1 / (1 + 10 ** ((b - a) / 400))
+    return core.expected_score(a, b)
 
 # ------------ Margin-based scoring (tanh model) ------------
 
@@ -239,17 +242,7 @@ def calculate_score_with_margin(sa, sb, target=TARGET_POINTS):
     Returns:
         Tuple (score_a, score_b)
     """
-    if sa == sb:
-        return 0.5, 0.5
-
-    if sa > sb:
-        m = sa - sb
-        s_winner = 1 + MARGIN_A * math.tanh(MARGIN_B * (m - target) / target)
-        return s_winner, 1.0 - s_winner
-    else:
-        m = sb - sa
-        s_winner = 1 + MARGIN_A * math.tanh(MARGIN_B * (m - target) / target)
-        return 1.0 - s_winner, s_winner
+    return core.score_with_margin(sa, sb, target, _params())
 
 
 def infer_target(sa, sb):
@@ -278,11 +271,7 @@ _RatingUpdate = namedtuple(
 
 def _update_form_ema(stats_entry, delta):
     """Update the exponentially weighted form EMA of (S_i - E_i) in place."""
-    prev = stats_entry["form_ema"]
-    if prev is None:
-        stats_entry["form_ema"] = FORM_EMA_ALPHA * delta
-    else:
-        stats_entry["form_ema"] = FORM_EMA_ALPHA * delta + (1 - FORM_EMA_ALPHA) * prev
+    stats_entry["form_ema"] = core.ema_update(stats_entry["form_ema"], delta, FORM_EMA_ALPHA)
 
 
 def _apply_rating_update(elos, stats, a, b, s_a, s_b):
@@ -299,21 +288,13 @@ def _apply_rating_update(elos, stats, a, b, s_a, s_b):
     pre_form_b = stats[b]["form_ema"]
 
     ra, rb = elos[a], elos[b]
-    ea, eb = expected(ra, rb), expected(rb, ra)
+    step = core.rating_step(ra, rb, stats[a]["matches"], stats[b]["matches"], pre_form_a, pre_form_b,
+                            s_a, s_b, _params())
+    elos[a], elos[b] = step["new_a"], step["new_b"]
+    stats[a]["form_ema"], stats[b]["form_ema"] = step["form_a"], step["form_b"]
 
-    ka_base = dynamic_k(stats[a]["matches"])
-    kb_base = dynamic_k(stats[b]["matches"])
-    ka = k_effective(ka_base, pre_form_a)
-    kb = k_effective(kb_base, pre_form_b)
-
-    new_a = ra + ka * (s_a - ea)
-    new_b = rb + kb * (s_b - eb)
-    elos[a], elos[b] = new_a, new_b
-
-    _update_form_ema(stats[a], s_a - ea)
-    _update_form_ema(stats[b], s_b - eb)
-
-    return _RatingUpdate(ra, rb, ea, eb, ka_base, kb_base, ka, kb, new_a, new_b, pre_form_a, pre_form_b)
+    return _RatingUpdate(ra, rb, step["e_a"], step["e_b"], step["kb_a"], step["kb_b"], step["k_a"], step["k_b"],
+                         step["new_a"], step["new_b"], pre_form_a, pre_form_b)
 
 
 def _record_result(stats, a, b, sa, sb):

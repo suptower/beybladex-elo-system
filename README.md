@@ -18,9 +18,10 @@ beybladex-elo-system/
 ├── src/                          # Python code (run scripts from the repository root)
 │   ├── elo/                      # Elo engine
 │   │   ├── beyblade_elo.py           # Elo v3 calculation, leaderboards, per-match snapshots
+│   │   ├── elo_core.py               # Pure Elo v3 formulas shared by the pipeline and the tuner
 │   │   ├── elo_metrics.py            # Prediction-quality metrics (accuracy, Brier score, log loss)
 │   │   ├── eval_stats.py             # Bootstrap confidence intervals and simple baselines
-│   │   ├── elo_tune.py               # Parameter tuning with temporal hold-out validation
+│   │   ├── elo_tune.py               # Parameter tuning with temporal hold-out validation (replays the production formulas)
 │   │   ├── glicko_rating.py          # Glicko-2 ranking with tiers (second view next to Elo)
 │   │   ├── placement.py              # Placement of new beys (reference for docs/placement.js, plus simulation)
 │   │   ├── elo_simulator.py          # Outcome simulator
