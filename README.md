@@ -144,6 +144,10 @@ The section "Platzierung neuer Beys" in `quick-entry.html` places a new Bey (few
 
 Ten matches only narrow the rating down roughly. `python src/elo/placement.py --sims 400` simulates placements on the current leaderboard: on the data of 2026-11-28 the right bucket is found in about 55 % of cases (35 % without any match), the exact tier in about 27 %, within one tier in about 64 %, and the 90 % interval holds in about 93 %.
 
+### Bey Images
+
+The Bey images in `docs/data/beys/` are WebP files, at most 800 px on the longest side (about 80 KB each instead of several MB). When you add a new Bey image as PNG, run `python src/utils/optimize_bey_images.py`: it converts all PNGs to WebP, deletes the PNGs and points the `image` fields of `beys_data.json` at the WebP files. `tests/test_bey_images.py` fails if a PNG is left, an image is larger than 400 KB or an `image` path does not exist.
+
 ## Data Files
 
 All data lives under `docs/data/` so that GitHub Pages can serve it. Input folders are tracked in Git, generated folders are created by `update.py`.

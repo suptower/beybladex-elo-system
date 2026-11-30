@@ -3889,8 +3889,8 @@ function enterFullscreenMatch(matchIndex) {
                 <label class="fullscreen-bey-label">Player A</label>
                 <button class="fullscreen-bey-picker-btn" onclick="openBeyPicker(${matchIndex}, 'A')">
                     ${match.beyA ? `
-                        <img src="./data/beys/${match.beyA}.png" 
-                             alt="${escapeHtml(match.beyA)}" 
+                        <img src="./data/beys/${match.beyA}.webp"
+                             alt="${escapeHtml(match.beyA)}"
                              class="fullscreen-bey-picker-img"
                              onerror="this.style.display='none'">
                         <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyA)}</span>
@@ -3915,8 +3915,8 @@ function enterFullscreenMatch(matchIndex) {
                 <label class="fullscreen-bey-label">Player B</label>
                 <button class="fullscreen-bey-picker-btn" onclick="openBeyPicker(${matchIndex}, 'B')">
                     ${match.beyB ? `
-                        <img src="./data/beys/${match.beyB}.png" 
-                             alt="${escapeHtml(match.beyB)}" 
+                        <img src="./data/beys/${match.beyB}.webp"
+                             alt="${escapeHtml(match.beyB)}"
                              class="fullscreen-bey-picker-img"
                              onerror="this.style.display='none'">
                         <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyB)}</span>
@@ -4109,7 +4109,7 @@ function openBeyPicker(matchIndex, player) {
             </div>
             <div class="bey-picker-grid" id="beyPickerGrid">
                 ${sortedBeys.map(bey => {
-                    const imagePath = `./data/beys/${bey.name}.png`;
+                    const imagePath = `./data/beys/${bey.name}.webp`;
                     const isSelected = currentSelection === bey.name;
                     const escapedName = escapeHtml(bey.name);
                     return `
