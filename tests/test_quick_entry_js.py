@@ -5,7 +5,11 @@ and match participant lookup via Node.js.
 """
 import subprocess
 import json
+import re
+
 import pytest
+
+from tests.quick_entry_sources import DOCS, module_names, quick_entry_source
 
 
 def run_node_code(js_code: str):
@@ -185,3 +189,32 @@ class TestQuickEntrySeason4:
         assert grpA['BeyD']['pointDiff'] == 2
         assert grpA['BeyC']['seasonPoints'] == 0
         assert grpA['BeyC']['losses'] == 1
+
+
+class TestModuleSplit:
+    """quick-entry.js is split into classic scripts that share one global scope."""
+
+    def test_modules_exist(self):
+        assert len(module_names()) >= 6
+
+    def test_every_module_is_loaded_by_the_page_after_the_core(self):
+        html = (DOCS / "quick-entry.html").read_text(encoding="utf-8")
+        core = html.index('src="quick-entry.js"')
+        for name in module_names():
+            tag = f'src="{name}"'
+            assert html.count(tag) == 1, name
+            assert html.index(tag) > core, name
+
+    def test_no_function_is_defined_twice(self):
+        names = re.findall(r"^(?:async\s+)?function\s+(\w+)\s*\(", quick_entry_source(), re.M)
+        dupes = sorted({n for n in names if names.count(n) > 1})
+        assert dupes == []
+
+    @pytest.mark.parametrize("name", module_names())
+    def test_module_has_only_declarations_at_top_level(self, name):
+        """Modules run before the DOM is wired up, so they may only declare things."""
+        text = (DOCS / name).read_text(encoding="utf-8")
+        for line in text.split("\n"):
+            if not line or line[0] in " \t}/*":
+                continue
+            assert re.match(r"(?:async\s+)?function\s|const\s|let\s", line), f"{name}: {line}"

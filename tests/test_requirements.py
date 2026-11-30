@@ -21,7 +21,7 @@ DIST_NAMES = {
 
 
 def _local_module_names():
-    names = {'src', 'update'}
+    names = {'src', 'tests', 'update'}
     for base in (ROOT / 'src', ROOT / 'tests'):
         for path in base.rglob('*'):
             if path.suffix == '.py':

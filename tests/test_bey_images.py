@@ -8,6 +8,7 @@ import pytest
 from PIL import Image
 
 from src.utils import optimize_bey_images as opt
+from tests.quick_entry_sources import quick_entry_source
 
 REPO = Path(__file__).resolve().parent.parent
 BEYS_DIR = REPO / "docs" / "data" / "beys"
@@ -88,6 +89,6 @@ class TestRepositoryImages:
         assert missing == []
 
     def test_quick_entry_uses_webp(self):
-        source = (REPO / "docs" / "quick-entry.js").read_text(encoding="utf-8")
+        source = quick_entry_source()
         assert "data/beys/${match.beyA}.webp" in source and "data/beys/${bey.name}.webp" in source
         assert "data/beys/${match.beyA}.png" not in source

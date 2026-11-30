@@ -10,6 +10,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 import pytest
+from tests.quick_entry_sources import quick_entry_source
 from src.elo.beyblade_elo import dynamic_k, expected, calculate_score_with_dominance, infer_target, update_elo
 
 DOCS = Path(__file__).resolve().parent.parent / 'docs'
@@ -224,7 +225,7 @@ class TestNoGlobalKFactorShadowing:
 
     @pytest.mark.parametrize('name', ['quick-entry.js', 'simulator.html'])
     def test_consumer_does_not_redefine_dynamic_k(self, name):
-        source = (DOCS / name).read_text(encoding='utf-8')
+        source = quick_entry_source() if name == 'quick-entry.js' else (DOCS / name).read_text(encoding='utf-8')
         assert not re.search(r'function\s+dynamicK\s*\(', source), f'{name} redefines dynamicK'
         assert not re.search(r'\b(?:const|let|var)\s+dynamicK\b', source), f'{name} redefines dynamicK'
         assert not re.search(r'\bK_(?:LEARNING|INTERMEDIATE|EXPERIENCED)\b', source), f'{name} has stale v2 K constants'
@@ -281,7 +282,7 @@ class TestFormFromHistoryParity:
         assert run_js_script('console.log(JSON.stringify(elo.computeFormFromHistory([])));') == {}
 
     def test_quick_entry_uses_seeded_form(self):
-        source = (DOCS / 'quick-entry.js').read_text(encoding='utf-8')
+        source = quick_entry_source()
         assert 'computeFormFromHistory' in source
         # every place that creates live stats goes through the seeding helper
         assert not re.search(r'liveStats\[[^\]]+\]\s*=\s*\{', source)
