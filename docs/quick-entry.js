@@ -1550,19 +1550,19 @@ function renderQuickAddButtons(matchIndex, match) {
         <div class="quick-add-rounds">
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyAName} wins:</span>
-                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)">🔄</button>
-                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)">💥</button>
-                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)">🎯</button>
-                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)">🥏</button>
-                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)">⚡</button>
+                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)"></button>
+                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)"></button>
+                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)"></button>
+                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)"></button>
+                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)"></button>
             </div>
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyBName} wins:</span>
-                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)">🔄</button>
-                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)">💥</button>
-                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)">🎯</button>
-                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)">🥏</button>
-                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)">⚡</button>
+                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)"></button>
+                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)"></button>
+                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)"></button>
+                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)"></button>
+                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)"></button>
             </div>
         </div>
     `;
@@ -1670,7 +1670,7 @@ function renderSeasonFields(matchIndex, match) {
     return `
         <div class="match-season-fields">
             <div class="season-field-group">
-                <label class="season-field-label">🏆 Match Type</label>
+                <label class="season-field-label">Match Type</label>
                 <select class="season-field-select" onchange="updateMatchType(${matchIndex}, this.value)" data-match="${matchIndex}">
                     <option value="exhibition" ${matchType === 'exhibition' ? 'selected' : ''}>Exhibition</option>
                     <option value="season" ${matchType === 'season' ? 'selected' : ''}>Season League</option>
@@ -1682,7 +1682,7 @@ function renderSeasonFields(matchIndex, match) {
                 </select>
             </div>
             <div class="season-field-group">
-                <label class="season-field-label">🏟️ Arena</label>
+                <label class="season-field-label">Arena</label>
                 <select class="season-field-select" onchange="updateArena(${matchIndex}, this.value)" data-match="${matchIndex}">
                     <option value="Xtreme" ${arena === 'Xtreme' ? 'selected' : ''}>⚡ Xtreme Stadium</option>
                     <option value="DropAttack" ${arena === 'DropAttack' ? 'selected' : ''}>🎯 Drop Attack Beystadium</option>
@@ -1690,7 +1690,7 @@ function renderSeasonFields(matchIndex, match) {
                 </select>
             </div>
             <div class="season-field-group ${needsSeasonId ? '' : 'field-disabled'}">
-                <label class="season-field-label">📅 Season ID</label>
+                <label class="season-field-label">Season ID</label>
                 <select class="season-field-select" onchange="updateSeasonId(${matchIndex}, this.value)" ${needsSeasonId ? '' : 'disabled'}>
                     ${seasonOptions}
                 </select>
@@ -1758,8 +1758,8 @@ function renderMatchTable() {
                         <button class="row-action-btn rounds-btn ${hasRounds ? 'has-rounds' : ''}" onclick="toggleRoundsPanel(${index})" title="Rounds (${match.rounds?.length || 0})">
                             <span class="rounds-count">⚔️${match.rounds?.length || 0}</span>
                         </button>
-                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen">⛶</button>
-                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete">🗑️</button>
+                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen"></button>
+                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete"></button>
                     </div>
                 </td>
             </tr>
@@ -1824,7 +1824,7 @@ function renderMatchCards() {
                     <span class="match-card-number">Match ${match.matchNumber}</span>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
                         <button class="match-card-fullscreen-btn" onclick="enterFullscreenMatch(${index})" title="Open in fullscreen">
-                            ⛶ Fullscreen
+                            Fullscreen
                         </button>
                         <span class="match-card-winner">${renderWinnerIndicator(match)}</span>
                     </div>
@@ -1855,7 +1855,7 @@ function renderMatchCards() {
                     </div>
                 </div>
                 <div class="match-card-actions">
-                    <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})">🗑️ Delete</button>
+                    <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})">Delete</button>
                 </div>
             </div>
         `;

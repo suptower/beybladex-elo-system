@@ -6,6 +6,8 @@
     <title>Season Statistics - BeybladeX ELO System</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -597,7 +599,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dark">
 
 <!-- Lightbox -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
@@ -613,13 +615,7 @@
         <h1>Season Statistics</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -632,7 +628,7 @@
 <main id="main-content">
     <div class="stats-container">
         <div class="header-section">
-            <h1>📊 Season Statistics</h1>
+            <h1>Season Statistics</h1>
             <p class="subtitle">Round-Level Performance Analytics & Awards</p>
         </div>
 
@@ -667,8 +663,7 @@
 
         <!-- Advanced Statistics & Plots Section -->
         <details class="profile-section-details" id="advancedPlotsSection" style="display: none;">
-            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">
-                📈 Advanced Statistics &amp; Plots
+            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">Advanced Statistics &amp; Plots
             </summary>
             <div style="margin-top:16px;">
                 <p style="font-size:14px;opacity:0.75;margin:0 0 12px 0;">
@@ -685,8 +680,7 @@
 
         <!-- Advanced Season Meta Analytics Section -->
         <details class="profile-section-details" id="advancedMetaSection" style="display: none;">
-            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">
-                🔬 Advanced Season Meta Analytics
+            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">Advanced Season Meta Analytics
             </summary>
             <div style="margin-top:8px;margin-bottom:12px;">
                 <p style="font-size:14px;opacity:0.75;margin:0 0 12px 0;">
@@ -706,8 +700,7 @@
 
         <!-- Season vs Global Comparison Section -->
         <details class="profile-section-details" id="comparisonPlotsSection" style="display: none;">
-            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">
-                🆚 Season vs Global Performance
+            <summary class="section-summary" style="font-size:20px;font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px;">Season vs Global Performance
             </summary>
             <div style="margin-top:8px;margin-bottom:12px;">
                 <p style="font-size:14px;opacity:0.75;margin:0 0 12px 0;">
@@ -887,8 +880,7 @@
         const leaderboards = statsData.leaderboards;
 
         const tabs = Object.keys(leaderboards).map((key, index) => `
-            <button class="leaderboard-tab ${index === 0 ? 'active' : ''}" data-leaderboard="${key}">
-                ${leaderboardNames[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+            <button class="leaderboard-tab ${index === 0 ? 'active' : ''}" data-leaderboard="${key}">${leaderboardNames[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
             </button>
         `).join('');
 
@@ -1085,7 +1077,7 @@
             const allTabs = tiers.map((t, i) => `
                 <button class="tier-tab ${i === 0 ? 'active' : ''}" data-tier="${t}">Tier ${t}</button>
             `).join('') + (plotsManifest.combined
-                ? `<button class="tier-tab" data-tier="combined">🌐 All Tiers</button>`
+                ? `<button class="tier-tab" data-tier="combined">All Tiers</button>`
                 : '');
             tierSelector.innerHTML = allTabs;
 
@@ -1367,7 +1359,7 @@
                     <div style="margin-bottom:32px;">
                         <h4 style="font-size:16px;font-weight:700;margin:0 0 16px 0;
                                    padding-bottom:8px;border-bottom:2px solid var(--border-color);
-                                   color:var(--accent-color);">📈 Visualisations</h4>
+                                   color:var(--accent-color);">Visualisations</h4>
                         ${plotsHtml}
                     </div>`;
             }

@@ -18,7 +18,7 @@ function displayPromotionRelegation(data) {
     if (data.automatic_promotion && data.automatic_promotion.length > 0) {
         html += `
             <div class="pr-section promotion-section">
-                <h4>⬆️ Automatic Promotions</h4>
+                <h4>Automatic Promotions</h4>
                 <ul>
                     ${data.automatic_promotion.map(p => {
                         const beyLink = `<a href="bey.html?name=${encodeURIComponent(p.bey)}" class="bey-link">${addSoftHyphens(p.bey)}</a>`;
@@ -35,7 +35,7 @@ function displayPromotionRelegation(data) {
     if (data.automatic_relegation && data.automatic_relegation.length > 0) {
         html += `
             <div class="pr-section relegation-section">
-                <h4>⬇️ Automatic Relegations</h4>
+                <h4>Automatic Relegations</h4>
                 <ul>
                     ${data.automatic_relegation.map(r => {
                         const beyLink = `<a href="bey.html?name=${encodeURIComponent(r.bey)}" class="bey-link">${addSoftHyphens(r.bey)}</a>`;
@@ -141,7 +141,7 @@ function displayChallengeLeague(challengeLeague) {
                 </p>
             </div>
 
-            <h3 style="margin: 1.5rem 0 1rem 0; color: var(--text);">⚔️ Phase 1: Group Stage (4 Groups of 6)</h3>
+            <h3 style="margin: 1.5rem 0 1rem 0; color: var(--text);">Phase 1: Group Stage (4 Groups of 6)</h3>
             <div class="cl-groups-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
     `;
     
@@ -228,7 +228,7 @@ function displayChallengeLeague(challengeLeague) {
     
     // Phase 2: Final Swiss Stage
     html += `
-        <h3 style="margin: 2rem 0 1rem 0; color: var(--text);">🏅 Phase 2: Final Swiss Stage (8 Qualifiers)</h3>
+        <h3 style="margin: 2rem 0 1rem 0; color: var(--text);">Phase 2: Final Swiss Stage (8 Qualifiers)</h3>
     `;
     
     if (finalStandings && finalStandings.length > 0) {
@@ -379,7 +379,7 @@ function displaySeasonCup(cupData) {
         const winnerLink = `<a href="bey.html?name=${encodeURIComponent(winner)}" class="bey-link">${addSoftHyphens(winner)}</a>`;
         html += `
             <div class="cup-winner-banner">
-                <h3>🏆 Season Cup Champion: ${winnerLink}</h3>
+                <h3>Season Cup Champion: ${winnerLink}</h3>
             </div>
         `;
     }

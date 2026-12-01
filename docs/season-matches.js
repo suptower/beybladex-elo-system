@@ -55,7 +55,7 @@ function displayTierTables(leagueTables) {
                         <div class="tier-table-column">
                             <div class="table-header-with-nav">
                                 <h4 class="tier-subsection-header">
-                                    📊 Table
+                                    Table
                                     <span id="tier-${tier}-sim-live">${simLive ? buildSimLiveBadge() : ''}</span>
                                 </h4>
                                 ${hasSnapshots ? `
@@ -106,7 +106,7 @@ function displayTierTables(leagueTables) {
                         </div>
                         <div class="tier-matches-column">
                             <div class="tier-matches-header">
-                                <h4 class="tier-subsection-header">📅 Matches</h4>
+                                <h4 class="tier-subsection-header">Matches</h4>
                                 ${hasUpcomingFixtures ? `
                                     <div class="tier-matches-actions">
                                         <label class="tier-sim-toggle" title="Enable score simulation for upcoming fixtures">

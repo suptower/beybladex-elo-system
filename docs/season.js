@@ -428,17 +428,17 @@ function displayOverview(season, seasonId) {
     container.innerHTML = `
         <div class="season-overview-grid">
             <div class="overview-card champion-card">
-                <h3>🏆 League Champion</h3>
+                <h3>League Champion</h3>
                 <p class="champion-name">${championHtml}</p>
                 <p class="champion-note">Most consistent performer of the season</p>
             </div>
             <div class="overview-card cup-card">
-                <h3>🏅 Season Cup Winner</h3>
+                <h3>Season Cup Winner</h3>
                 <p class="champion-name">${cupWinnerHtml}</p>
                 <p class="champion-note">Post-season tournament champion</p>
             </div>
             <div class="overview-card stats-card">
-                <h3>📊 Match Statistics</h3>
+                <h3>Match Statistics</h3>
                 <div class="stats-grid">
                     <div class="stat-item">
                         <span class="stat-label">Total Matches</span>
@@ -466,7 +466,7 @@ function displayOverview(season, seasonId) {
                     </div>
                 </div>
                 <a href="season-stats.html?season=${seasonId}" class="view-stats-button">
-                    <span class="button-icon">📈</span> View Advanced Statistics
+                    View Advanced Statistics
                 </a>
             </div>
         </div>

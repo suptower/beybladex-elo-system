@@ -6,6 +6,8 @@
     <title>Recommended Matches - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Recommended Matches</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -40,7 +36,7 @@
 
 <main class="recommended-matches-page" id="main-content">
     <section class="hero">
-        <h2>🎯 Recommended Matches</h2>
+        <h2>Recommended Matches</h2>
         <p class="description">
             Data-driven match suggestions to improve ranking quality, meta balance, and data coverage.
             These recommendations are <strong>advisory</strong> and aim to maximize information gain per match.
@@ -49,7 +45,7 @@
 
     <!-- Summary Section -->
     <section class="summary-section">
-        <h3>📊 Recommendation Summary</h3>
+        <h3>Recommendation Summary</h3>
         <div class="summary-cards" id="summaryCards">
             <!-- Dynamically populated -->
         </div>
@@ -57,7 +53,7 @@
 
     <!-- Top Recommendations -->
     <section class="top-recommendations-section">
-        <h3>⭐ Top Recommendations</h3>
+        <h3>Top Recommendations</h3>
         <p class="section-description">
             These are the highest-value matchups based on information gain scoring.
         </p>
@@ -68,12 +64,12 @@
 
     <!-- Category Sections -->
     <section class="categories-section">
-        <h3>📂 Recommendations by Category</h3>
+        <h3>Recommendations by Category</h3>
         
         <!-- Low Data Exploration -->
         <div class="category-card">
             <div class="category-header" onclick="toggleCategory('lowData')">
-                <h4>🧪 Low-Data Beys (Exploration)</h4>
+                <h4>Low-Data Beys (Exploration)</h4>
                 <span class="toggle-icon" id="lowDataToggle">▼</span>
             </div>
             <p class="category-description">
@@ -89,7 +85,7 @@
         <!-- ELO Clarity -->
         <div class="category-card">
             <div class="category-header" onclick="toggleCategory('eloClarity')">
-                <h4>⚖️ ELO Clarity / Leaderboard Stabilization</h4>
+                <h4>ELO Clarity / Leaderboard Stabilization</h4>
                 <span class="toggle-icon" id="eloClarityToggle">▼</span>
             </div>
             <p class="category-description">
@@ -105,7 +101,7 @@
         <!-- High Uncertainty -->
         <div class="category-card">
             <div class="category-header" onclick="toggleCategory('highUncertainty')">
-                <h4>📊 High-Uncertainty Matchups</h4>
+                <h4>High-Uncertainty Matchups</h4>
                 <span class="toggle-icon" id="highUncertaintyToggle">▼</span>
             </div>
             <p class="category-description">
@@ -121,7 +117,7 @@
         <!-- Meta Balance -->
         <div class="category-card">
             <div class="category-header" onclick="toggleCategory('metaBalance')">
-                <h4>🔄 Meta-Balance Matches</h4>
+                <h4>Meta-Balance Matches</h4>
                 <span class="toggle-icon" id="metaBalanceToggle">▼</span>
             </div>
             <p class="category-description">
@@ -137,7 +133,7 @@
         <!-- Upset Testing -->
         <div class="category-card">
             <div class="category-header" onclick="toggleCategory('upsetTesting')">
-                <h4>🎲 Upset & Hypothesis Testing</h4>
+                <h4>Upset & Hypothesis Testing</h4>
                 <span class="toggle-icon" id="upsetTestingToggle">▼</span>
             </div>
             <p class="category-description">

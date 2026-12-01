@@ -6,8 +6,10 @@
     <title>Quick Entry - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="quick-entry.css">
     <link rel="stylesheet" href="placement.css">
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -16,7 +18,7 @@
     <script defer src="navigation.js"></script>
     <script src="elo-calculator.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -25,13 +27,7 @@
         <h1>Quick Entry</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -44,7 +40,7 @@
 <main class="quick-entry-page" id="main-content">
     <!-- Hero Section -->
     <section class="quick-entry-hero">
-        <h2>⚡ Fast Round Entry System</h2>
+        <h2>Fast Round Entry System</h2>
         <p class="quick-entry-description">
             Rapidly enter match results during tournaments. Optimized for touch and keyboard with auto-save.
         </p>
@@ -76,7 +72,7 @@
                 </select>
             </div>
             <div class="control-group">
-                <label for="arenaSelect">🏟️ Arena</label>
+                <label for="arenaSelect">Arena</label>
                 <select id="arenaSelect" class="control-select">
                     <option value="Xtreme" selected>Xtreme Stadium</option>
                     <option value="Drop Attack">Drop Attack Beystadium</option>
@@ -85,7 +81,7 @@
                 </select>
             </div>
             <div class="control-group">
-                <label for="seasonTemplateSelect">🏆 Season Template</label>
+                <label for="seasonTemplateSelect">Season Template</label>
                 <select id="seasonTemplateSelect" class="control-select">
                     <option value="">Custom / None</option>
                     <optgroup label="Season 4 Regular Tiers">
@@ -108,20 +104,15 @@
         </div>
         
         <div class="controls-row controls-actions">
-            <button class="action-btn action-btn-primary" id="generateMatchesBtn">
-                <span class="btn-icon">🎲</span> Generate Matches
+            <button class="action-btn action-btn-primary" id="generateMatchesBtn">Generate Matches
             </button>
-            <button class="action-btn action-btn-secondary" id="addMatchBtn">
-                <span class="btn-icon">➕</span> Add Match
+            <button class="action-btn action-btn-secondary" id="addMatchBtn">Add Match
             </button>
-            <button class="action-btn action-btn-warning" id="resetRoundBtn">
-                <span class="btn-icon">🔄</span> Reset Round
+            <button class="action-btn action-btn-warning" id="resetRoundBtn">Reset Round
             </button>
-            <button class="action-btn action-btn-warning" id="deleteEmptyBtn">
-                <span class="btn-icon">🧹</span> Delete Empty
+            <button class="action-btn action-btn-warning" id="deleteEmptyBtn">Delete Empty
             </button>
-            <button class="action-btn action-btn-danger" id="clearAllBtn">
-                <span class="btn-icon">🗑️</span> Clear All
+            <button class="action-btn action-btn-danger" id="clearAllBtn">Clear All
             </button>
         </div>
     </section>
@@ -141,13 +132,12 @@
             <span class="status-value status-warning" id="incompleteMatchesCount">0</span>
         </div>
         <div class="status-item status-autosave">
-            <span class="status-icon" id="autoSaveIcon">💾</span>
+            <span class="status-icon" id="autoSaveIcon"></span>
             <span class="status-text" id="autoSaveStatus">Auto-saved</span>
         </div>
         <div class="status-item status-live-mode">
-            <span class="status-icon">📊</span>
-            <label class="live-mode-toggle">
-                <input type="checkbox" id="liveModeToggle" checked>
+            <span class="status-icon"></span>
+            <label class="live-mode-toggle"><input type="checkbox" id="liveModeToggle" checked>
                 <span class="status-text">Live Updates</span>
             </label>
         </div>
@@ -156,7 +146,7 @@
     <!-- Live Leaderboard Panel -->
     <section class="live-leaderboard-panel collapsed" id="liveLeaderboardPanel">
         <div class="leaderboard-header" id="leaderboardHeader">
-            <span class="leaderboard-title">🏆 Live Tournament Leaderboard</span>
+            <span class="leaderboard-title"> Live Tournament Leaderboard</span>
             <span class="leaderboard-subtitle" id="leaderboardSubtitle">Updates in real-time as matches are entered</span>
             <button class="leaderboard-toggle" id="leaderboardToggleBtn">▼</button>
         </div>
@@ -187,13 +177,13 @@
     <!-- Season Tier Leaderboard Panel -->
     <section class="season-tier-leaderboard-panel collapsed" id="seasonTierLeaderboardPanel">
         <div class="leaderboard-header" id="seasonLeaderboardHeader">
-            <span class="leaderboard-title">🏅 Live Season Tier Preview</span>
+            <span class="leaderboard-title"> Live Season Tier Preview</span>
             <span class="leaderboard-subtitle">Preview only – Final standings calculated after pipeline run</span>
             <button class="leaderboard-toggle" id="seasonLeaderboardToggleBtn">▼</button>
         </div>
         <div class="leaderboard-content" id="seasonLeaderboardContent">
             <div class="season-disclaimer">
-                ⚠️ This is a live preview using simplified rules and does not replace official Python calculations.
+                 This is a live preview using simplified rules and does not replace official Python calculations.
             </div>
             <div id="seasonTiersContainer">
                 <!-- Tier leaderboards will be generated here -->
@@ -207,7 +197,7 @@
     <!-- Keyboard Shortcuts Legend -->
     <section class="shortcuts-legend collapsed" id="shortcutsLegend">
         <div class="shortcuts-header" id="shortcutsHeader">
-            <span class="shortcuts-title">⌨️ Keyboard Shortcuts</span>
+            <span class="shortcuts-title"> Keyboard Shortcuts</span>
             <button class="shortcuts-toggle" id="shortcutsToggle">▼</button>
         </div>
         <div class="shortcuts-content" id="shortcutsContent">
@@ -243,8 +233,7 @@
         
         <!-- Add Match Button (Desktop) -->
         <div class="bottom-add-match-wrapper">
-            <button class="action-btn action-btn-secondary" id="addMatchBtnBottom">
-                <span class="btn-icon">➕</span> Add Match
+            <button class="action-btn action-btn-secondary" id="addMatchBtnBottom">Add Match
             </button>
         </div>
 
@@ -255,30 +244,25 @@
         
         <!-- Add Match Button (Mobile) -->
         <div class="bottom-add-match-wrapper bottom-add-match-mobile">
-            <button class="action-btn action-btn-secondary" id="addMatchBtnBottomMobile">
-                <span class="btn-icon">➕</span> Add Match
+            <button class="action-btn action-btn-secondary" id="addMatchBtnBottomMobile">Add Match
             </button>
         </div>
     </section>
 
     <!-- Export/Import Section -->
     <section class="export-import-section">
-        <h3>📦 Data Management</h3>
+        <h3>Data Management</h3>
         <div class="export-import-controls">
             <div class="export-group">
-                <button class="action-btn action-btn-export" id="exportJsonBtn">
-                    <span class="btn-icon">📄</span> Export JSON
+                <button class="action-btn action-btn-export" id="exportJsonBtn">Export JSON
                 </button>
-                <button class="action-btn action-btn-export" id="exportCsvBtn">
-                    <span class="btn-icon">📊</span> Export CSV
+                <button class="action-btn action-btn-export" id="exportCsvBtn">Export CSV
                 </button>
-                <button class="action-btn action-btn-export" id="exportRoundsCsvBtn">
-                    <span class="btn-icon">📋</span> Export Rounds CSV
+                <button class="action-btn action-btn-export" id="exportRoundsCsvBtn">Export Rounds CSV
                 </button>
             </div>
             <div class="import-group">
-                <label class="action-btn action-btn-import" for="importFile">
-                    <span class="btn-icon">📥</span> Import Data
+                <label class="action-btn action-btn-import" for="importFile">Import Data
                     <input type="file" id="importFile" accept=".json,.csv" hidden>
                 </label>
             </div>
@@ -287,12 +271,12 @@
 
     <!-- Swiss Pairing Section -->
     <section class="pairing-section" id="pairingSection">
-        <h3>🔀 Swiss Pairing Generator</h3>
+        <h3>Swiss Pairing Generator</h3>
         <p class="pairing-description">Select participants to generate Swiss pairings based on standings.</p>
         
         <div class="pairing-controls">
             <div class="preset-load-row">
-                <label for="pairingPresetSelect">⚡ Preset Participants</label>
+                <label for="pairingPresetSelect">Preset Participants</label>
                 <div class="preset-load-group">
                     <select id="pairingPresetSelect" class="control-select">
                         <option value="">— Select Tier or Group —</option>
@@ -309,8 +293,7 @@
                             <option value="finals">Challenge Finalists (8 Beys)</option>
                         </optgroup>
                     </select>
-                    <button class="action-btn action-btn-secondary" id="loadPresetBtn" type="button">
-                        <span class="btn-icon">📥</span> Load
+                    <button class="action-btn action-btn-secondary" id="loadPresetBtn" type="button">Load
                     </button>
                 </div>
             </div>
@@ -327,29 +310,25 @@
         </div>
         
         <div class="pairing-actions">
-            <button class="action-btn action-btn-primary" id="generatePairingsBtn">
-                <span class="btn-icon">🔀</span> Generate Swiss Pairings
+            <button class="action-btn action-btn-primary" id="generatePairingsBtn">Generate Swiss Pairings
             </button>
-            <button class="action-btn action-btn-secondary" id="randomPairingsBtn">
-                <span class="btn-icon">🎲</span> Random Pairings
+            <button class="action-btn action-btn-secondary" id="randomPairingsBtn">Random Pairings
             </button>
-            <button class="action-btn action-btn-recommended" id="recommendedPairingsBtn">
-                <span class="btn-icon">🎯</span> Recommended Pairings
+            <button class="action-btn action-btn-recommended" id="recommendedPairingsBtn">Recommended Pairings
             </button>
         </div>
     </section>
 
     <!-- Placement of new beys (opponent draw and estimate, results come from the match table) -->
     <section class="pairing-section" id="placementSection">
-        <h3>🎯 Platzierung neuer Beys</h3>
+        <h3>Platzierung neuer Beys</h3>
         <p class="pairing-description">Neue Beys (unter 10 Xtreme-Matches) bekommen etablierte Gegner zugelost. Das Match landet direkt in der Tabelle oben, das Ergebnis trägst du dort ein, die Einschätzung aktualisiert sich von selbst.</p>
 
         <div class="placement-qe-setup">
             <select id="placementBeySelect" class="control-select" aria-label="Neuen Bey wählen">
                 <option value="">Bey wählen…</option>
             </select>
-            <button class="action-btn action-btn-primary" id="placementStartBtn" type="button">
-                <span class="btn-icon">🎯</span> Platzierung starten
+            <button class="action-btn action-btn-primary" id="placementStartBtn" type="button">Platzierung starten
             </button>
         </div>
         <p class="placement-note" id="placementMessage" role="status"></p>
@@ -371,8 +350,8 @@
                     </div>
                 </div>
                 <div class="pairing-actions" id="placementOpponentActions">
-                    <button class="action-btn action-btn-primary" id="placementAddBtn" type="button">➕ Match zur Runde hinzufügen</button>
-                    <button class="action-btn action-btn-secondary" id="placementRerollBtn" type="button">🎲 Anderen Gegner</button>
+                    <button class="action-btn action-btn-primary" id="placementAddBtn" type="button">Match zur Runde hinzufügen</button>
+                    <button class="action-btn action-btn-secondary" id="placementRerollBtn" type="button">Anderen Gegner</button>
                 </div>
             </div>
 

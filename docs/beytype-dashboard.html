@@ -6,6 +6,8 @@
     <title>Native Bey Type Dashboard - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Native Bey Type Dashboard</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="archetype-dashboard-page" id="main-content">
     <section class="archetype-hero">
-        <h2>🧭 Native Bey Type Effectiveness Dashboard</h2>
+        <h2>Native Bey Type Effectiveness Dashboard</h2>
         <p class="archetype-description">
             Compare built-in Beyblade types (Attack, Defense, Stamina, Balance) to see which native styles
             dominate the competitive meta and how they interact with each other.
@@ -50,7 +46,7 @@
 
     <!-- Meta Insights Section -->
     <section class="meta-insights-section">
-        <h3>🎯 Key Meta Insights</h3>
+        <h3>Key Meta Insights</h3>
         <div class="insights-grid" id="insightsGrid">
             <div class="loading-placeholder">Loading insights...</div>
         </div>
@@ -58,7 +54,7 @@
 
     <!-- Type Statistics Table -->
     <section class="archetype-stats-section">
-        <h3>📊 Native Type Statistics</h3>
+        <h3>Native Type Statistics</h3>
         <div class="help-text">
             <span class="tooltip-icon">ℹ️</span>
             <span>Statistics aggregated from all Beyblades classified under each native type.
@@ -112,7 +108,7 @@
 
     <!-- Matchup Matrix Heatmap -->
     <section class="matchup-matrix-section">
-        <h3>⚔️ Type vs Type Matchup Matrix</h3>
+        <h3>Type vs Type Matchup Matrix</h3>
         <div class="help-text">
             <span class="tooltip-icon">ℹ️</span>
             <span>Winrate percentages show how often the row type wins against the column type.
@@ -125,7 +121,7 @@
 
     <!-- Detailed Type Breakdown -->
     <section class="archetype-details-section">
-        <h3>📋 Detailed Type Breakdown</h3>
+        <h3>Detailed Type Breakdown</h3>
         <div id="typeDetailsContainer" class="archetype-details-grid">
             <div class="loading-placeholder">Loading type details...</div>
         </div>

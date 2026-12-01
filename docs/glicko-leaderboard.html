@@ -6,7 +6,9 @@
     <title>Glicko-2 Ranking – suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="glicko-leaderboard.css">
+    <link rel="stylesheet" href="design.css">
     <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -17,7 +19,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -26,13 +28,7 @@
         <h1>Glicko-2 Ranking</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -60,13 +56,13 @@
 
         <div class="controls-row">
             <div class="arena-selector-container">
-                <label for="tierFilter" class="arena-label">🏅 Stufe:</label>
+                <label for="tierFilter" class="arena-label">Stufe:</label>
                 <select id="tierFilter" class="arena-select">
                     <option value="">Alle Stufen</option>
                 </select>
             </div>
             <div class="arena-selector-container">
-                <label for="statusFilter" class="arena-label">📋 Status:</label>
+                <label for="statusFilter" class="arena-label">Status:</label>
                 <select id="statusFilter" class="arena-select">
                     <option value="">Alle</option>
                     <option value="Established">Established (ab 15 Matches)</option>
@@ -80,9 +76,8 @@
     <!-- Historical Match Index Selector (same look as the ELO leaderboard) -->
     <div class="match-index-controls">
         <div class="match-index-header">
-            <span class="match-index-title">📅 Historical View</span>
-            <label class="match-index-toggle-label">
-                <input type="checkbox" id="historicalToggle">
+            <span class="match-index-title"> Historical View</span>
+            <label class="match-index-toggle-label"><input type="checkbox" id="historicalToggle">
                 <span class="toggle-text-small">Time Travel Mode</span>
             </label>
         </div>
@@ -116,7 +111,7 @@
                 <button class="match-index-btn" id="prevMatchBtn" title="Previous Match">◀ Prev</button>
                 <input type="number" id="matchIndexInput" class="match-index-input" min="0" max="0" value="0" placeholder="Jump to...">
                 <button class="match-index-btn" id="nextMatchBtn" title="Next Match">Next ▶</button>
-                <button class="match-index-btn match-index-reset" id="resetMatchBtn" title="Reset to Latest">🔄 Latest</button>
+                <button class="match-index-btn match-index-reset" id="resetMatchBtn" title="Reset to Latest">Latest</button>
             </div>
         </div>
     </div>
@@ -142,7 +137,7 @@
 
     <div class="legend glicko-legend">
         <div class="legend-header">
-            <span class="legend-title">📖 So funktioniert das Ranking</span>
+            <span class="legend-title"> So funktioniert das Ranking</span>
         </div>
         <div class="legend-content expanded">
             <div class="legend-item"><span class="legend-abbr">Rating</span><span class="legend-desc">Glicko-2-Stärke, Start bei 1500. Gewinne gegen stärkere Gegner zählen mehr.</span></div>

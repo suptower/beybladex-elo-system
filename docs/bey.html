@@ -6,6 +6,8 @@
     <title>suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1 id="pageTitle">Bey Profile</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -72,7 +68,7 @@
                         <!-- Parts will be dynamically added -->
                     </div>
                     <a id="compareBeyBtn" href="#" class="compare-bey-btn" title="Compare this Bey">
-                        ⚔️ Compare
+                         Compare
                     </a>
                 </div>
             </div>
@@ -80,7 +76,7 @@
             <!-- Arena Selector for Plots (moved higher for better visibility) -->
             <div class="profile-section" id="arenaPlotSelector" style="display: none;">
                 <div class="arena-plot-selector-container">
-                    <label for="arenaPlotSelect" class="arena-plot-label">🏟️ View Stats & Plots for Arena:</label>
+                    <label for="arenaPlotSelect" class="arena-plot-label">View Stats & Plots for Arena:</label>
                     <select id="arenaPlotSelect" class="arena-plot-select">
                         <option value="xtreme" selected>Xtreme Stadium (Season/Global)</option>
                         <option value="drop_attack">Drop Attack Beystadium</option>
@@ -106,7 +102,7 @@
             
             <!-- RPG Stats Section -->
             <details class="profile-section-details" id="rpgStatsSection" style="display: none;" open>
-                <summary class="section-summary">⚔️ Skill Bars</summary>
+                <summary class="section-summary">Skill Bars</summary>
                 <div id="rpgStatsContainer" class="rpg-stats-container">
                     <!-- RPG stat bars will be dynamically added -->
                 </div>
@@ -114,7 +110,7 @@
             
             <!-- Stats Section (collapsible) -->
             <details class="profile-section-details">
-                <summary class="section-summary">📊 Statistics</summary>
+                <summary class="section-summary">Statistics</summary>
                 <div id="statsGrid" class="stats-grid">
                     <!-- Stats will be dynamically added -->
                 </div>
@@ -122,7 +118,7 @@
             
             <!-- Advanced Stats Section (collapsible) -->
             <details class="profile-section-details" id="advancedStatsSection" style="display: none;">
-                <summary class="section-summary">📈 Advanced Statistics & Plots</summary>
+                <summary class="section-summary">Advanced Statistics & Plots</summary>
                 <div id="advancedStatsGrid" class="stats-grid">
                     <!-- Advanced stats will be dynamically added -->
                 </div>
@@ -130,7 +126,7 @@
             
             <!-- ELO History Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="plotSection" style="display: none;">
-                <summary class="section-summary">📈 ELO History</summary>
+                <summary class="section-summary">ELO History</summary>
                 <div class="profile-plot-container" id="eloPlotContainer">
                     <!-- Interactive plot will be embedded here, or fallback to static image -->
                     <iframe id="eloPlotFrame" src="" style="width: 100%; height: 550px; border: none; display: none;"></iframe>
@@ -140,7 +136,7 @@
             
             <!-- Position History Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="positionPlotSection" style="display: none;">
-                <summary class="section-summary">📊 Position History</summary>
+                <summary class="section-summary">Position History</summary>
                 <div class="profile-plot-container" id="positionPlotContainer">
                     <!-- Interactive plot will be embedded here, or fallback to static image -->
                     <iframe id="positionPlotFrame" src="" style="width: 100%; height: 550px; border: none; display: none;"></iframe>
@@ -150,7 +146,7 @@
 
             <!-- K-Factor / Form-EMA Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="kfactorPlotSection" style="display: none;">
-                <summary class="section-summary">⚡ K-Factor / Form-EMA</summary>
+                <summary class="section-summary">K-Factor / Form-EMA</summary>
                 <div class="profile-plot-container" id="kfactorPlotContainer">
                     <img id="kfactorPlot" src="" alt="K-Factor / Form-EMA History" class="profile-plot" style="display: none;">
                 </div>
@@ -158,7 +154,7 @@
 
             <!-- Score Distribution Section (collapsible) -->
             <details class="profile-section-details" id="scoreDistSection" style="display: none;">
-                <summary class="section-summary">🎯 Score Distribution</summary>
+                <summary class="section-summary">Score Distribution</summary>
                 <div id="scoreDistContent">
                     <div class="score-dist-bey-layout">
                         <div class="score-dist-bey-chart-container">
@@ -173,7 +169,7 @@
 
             <!-- Finish Type Distribution Section (collapsible) -->
             <details class="profile-section-details" id="finishTypeDistSection" style="display: none;">
-                <summary class="section-summary">🏁 Finish Type Distribution</summary>
+                <summary class="section-summary">Finish Type Distribution</summary>
                 <div id="finishTypeDistContent">
                     <div class="score-dist-bey-layout">
                         <div class="score-dist-bey-chart-container">
@@ -188,7 +184,7 @@
             
             <!-- History/Timeline Section -->
             <div class="profile-section" id="historySection" style="display: none;">
-                <h3 class="section-title">📜 History & Timeline</h3>
+                <h3 class="section-title">History & Timeline</h3>
                 
                 <!-- Performance Trends -->
                 <div class="history-trends">
@@ -231,7 +227,7 @@
                 
                 <!-- Milestones Section -->
                 <div class="milestones-section">
-                    <h4 class="subsection-title">🏅 Milestones</h4>
+                    <h4 class="subsection-title">Milestones</h4>
                     <div id="milestonesContainer" class="milestones-grid">
                         <!-- Milestones will be dynamically added -->
                     </div>
@@ -239,7 +235,7 @@
                 
                 <!-- Timeline (collapsible) -->
                 <details class="timeline-details">
-                    <summary class="timeline-summary">📅 Full Match Timeline</summary>
+                    <summary class="timeline-summary">Full Match Timeline</summary>
                     <div id="timelineContainer" class="timeline-container">
                         <!-- Timeline entries will be dynamically added -->
                     </div>
@@ -248,12 +244,12 @@
             
             <!-- Counters & Matchups Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="countersSection" style="display: none;">
-                <summary class="section-summary">🛡️ Counters & Matchups</summary>
+                <summary class="section-summary">Counters & Matchups</summary>
                 
                 <div class="counters-matchups-container">
                     <!-- Best Counter (who beats this bey) -->
                     <div class="matchup-category" id="bestCounterSection">
-                        <h4 class="matchup-category-title">⚠️ Hardest Matchup</h4>
+                        <h4 class="matchup-category-title">Hardest Matchup</h4>
                         <p class="matchup-description">This bey struggles against:</p>
                         <div id="bestCounterCard" class="matchup-card-container">
                             <!-- Best counter card -->
@@ -262,7 +258,7 @@
                     
                     <!-- Easiest Matchups (beys this one counters) -->
                     <div class="matchup-category" id="easiestMatchupsSection">
-                        <h4 class="matchup-category-title">✅ Easiest Matchups</h4>
+                        <h4 class="matchup-category-title">Easiest Matchups</h4>
                         <p class="matchup-description">This bey performs well against:</p>
                         <div id="easiestMatchupsList" class="matchup-cards-grid">
                             <!-- Easiest matchup cards -->
@@ -277,7 +273,7 @@
             
             <!-- Season History Section (collapsible) -->
             <details class="profile-section-details" id="seasonSection" style="display: none;">
-                <summary class="section-summary">🏅 Season History</summary>
+                <summary class="section-summary">Season History</summary>
                 <div id="seasonContainer">
                     <!-- Season data will be dynamically added -->
                 </div>
@@ -285,12 +281,12 @@
             
             <!-- Related Beys Section -->
             <div class="profile-section" id="relatedBeysSection" style="display: none;">
-                <h3 class="section-title">🔗 Related Beys</h3>
+                <h3 class="section-title">Related Beys</h3>
                 
                 <div class="related-beys-container">
                     <!-- Bey Family -->
                     <div class="related-category" id="beyFamilySection">
-                        <h4 class="related-category-title">👨‍👩‍👧‍👦 Bey Family</h4>
+                        <h4 class="related-category-title">Bey Family</h4>
                         <div id="beyFamilyBeys" class="related-beys-grid">
                             <!-- Related beys from same family -->
                         </div>
@@ -298,7 +294,7 @@
                     
                     <!-- Similar Parts -->
                     <div class="related-category" id="samePartsSection">
-                        <h4 class="related-category-title">🔧 Same Parts</h4>
+                        <h4 class="related-category-title">Same Parts</h4>
                         <div id="samePartsBeys" class="related-beys-grid">
                             <!-- Related beys with same parts -->
                         </div>
@@ -306,7 +302,7 @@
                     
                     <!-- Frequent Opponents -->
                     <div class="related-category" id="frequentOpponentsSection">
-                        <h4 class="related-category-title">⚔️ Frequent Opponents</h4>
+                        <h4 class="related-category-title">Frequent Opponents</h4>
                         <div id="frequentOpponentsBeys" class="related-beys-list">
                             <!-- Frequent opponents -->
                         </div>
@@ -314,7 +310,7 @@
                     
                     <!-- Similar Performance -->
                     <div class="related-category" id="similarPerformanceSection">
-                        <h4 class="related-category-title">📊 Similar ELO</h4>
+                        <h4 class="related-category-title">Similar ELO</h4>
                         <div id="similarPerformanceBeys" class="related-beys-grid">
                             <!-- Similar performance beys -->
                         </div>
@@ -1139,7 +1135,7 @@ function renderXpHistorySection() {
     section.className = 'profile-section-details';
     section.id = 'xpHistorySection';
     section.innerHTML = `
-        <summary class="section-summary">🎮 XP History</summary>
+        <summary class="section-summary">XP History</summary>
         <div class="profile-section-content" style="padding: 12px 16px;">
             <div class="xp-history-calc-legend">
                 <span><b>🎮</b> Base</span>

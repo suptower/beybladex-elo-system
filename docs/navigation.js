@@ -74,7 +74,7 @@
         // Create breadcrumb HTML
         const breadcrumbHTML = `
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="index.html">🏠 Home</a>
+                <a href="index.html">Home</a>
                 <span class="breadcrumb-separator">›</span>
                 ${info.category ? `<span class="breadcrumb-current">${info.category}</span>
                 <span class="breadcrumb-separator">›</span>` : ''}

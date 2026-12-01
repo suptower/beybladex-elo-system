@@ -242,19 +242,19 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
             <div class="analysis-content" style="display: none;">
                 <div class="analysis-tabs">
                     <button class="analysis-tab active" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'overview')">
-                        📊 Overview
+                        Overview
                     </button>
                     ${showHistoryTab ? `
                         <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'history')">
-                            📜 History
+                            History
                         </button>
                     ` : ''}
                     <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'whatif')">
-                        🔮 What-If
+                        What-If
                     </button>
                     ${showRecommendationTab ? `
                         <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'recommendation')">
-                            🎯 Recommended
+                            Recommended
                         </button>
                     ` : ''}
                 </div>

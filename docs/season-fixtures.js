@@ -570,7 +570,7 @@ function displayFixtures(fixturesData) {
 
     container.innerHTML = `
         <div class="fixtures-header">
-            <h2 class="section-header">📅 Upcoming Fixtures</h2>
+            <h2 class="section-header">Upcoming Fixtures</h2>
             <div class="fixtures-actions">
                 <button class="fixtures-reset-btn" id="fixtures-reset-btn" onclick="resetFixtureSimulations()">Reset Simulations</button>
             </div>

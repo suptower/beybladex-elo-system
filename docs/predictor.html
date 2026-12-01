@@ -6,6 +6,8 @@
     <title>Matchup Predictor - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Matchup Predictor</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="predictor-page" id="main-content">
     <section class="predictor-hero">
-        <h2>🎯 Matchup Predictor</h2>
+        <h2>Matchup Predictor</h2>
         <p class="predictor-description">
             Predict the outcome of any Beyblade matchup using our probabilistic model. 
             Select two Beys to see win probabilities, outcome breakdowns, and upset potential.
@@ -52,7 +48,7 @@
         <!-- Left Panel: Inputs -->
         <section class="predictor-inputs">
             <div class="input-panel">
-                <h3>⚙️ Select Matchup</h3>
+                <h3>Select Matchup</h3>
                 
                 <!-- Bey A Selection -->
                 <div class="bey-input-group bey-a-group">
@@ -82,11 +78,9 @@
 
                 <!-- Quick Actions -->
                 <div class="quick-actions">
-                    <button class="swap-btn" id="swapBtn" title="Swap Beys">
-                        🔄 Swap
+                    <button class="swap-btn" id="swapBtn" title="Swap Beys">Swap
                     </button>
-                    <button class="random-btn" id="randomBtn" title="Random Matchup">
-                        🎲 Random
+                    <button class="random-btn" id="randomBtn" title="Random Matchup">Random
                     </button>
                 </div>
             </div>
@@ -96,7 +90,7 @@
         <section class="predictor-results">
             <!-- Win Probability Card -->
             <div class="result-card win-probability-card">
-                <h3>🏆 Win Probability</h3>
+                <h3>Win Probability</h3>
                 <div class="win-prob-display">
                     <div class="win-prob-bar-container">
                         <div class="win-prob-bar win-prob-bar-a" id="winProbBarA" style="width: 50%">
@@ -121,7 +115,7 @@
 
             <!-- Outcome Breakdown Card -->
             <div class="result-card outcome-breakdown-card">
-                <h3>📊 Outcome Breakdown</h3>
+                <h3>Outcome Breakdown</h3>
                 <p class="outcome-description">Probability of each finish type for the winner</p>
                 
                 <div class="outcome-chart-container">
@@ -154,7 +148,7 @@
 
             <!-- Stat Comparison Card -->
             <div class="result-card stat-comparison-card">
-                <h3>⚔️ Stat Comparison</h3>
+                <h3>Stat Comparison</h3>
                 <div class="stat-bars-container" id="statBarsContainer">
                     <!-- Populated by JavaScript -->
                 </div>
@@ -162,10 +156,10 @@
 
             <!-- Upset Likelihood Card -->
             <div class="result-card upset-card">
-                <h3>🎲 Upset Potential</h3>
+                <h3>Upset Potential</h3>
                 <div class="upset-display" id="upsetDisplay">
                     <div class="upset-indicator" id="upsetIndicator">
-                        <span class="upset-icon">⚠️</span>
+                        <span class="upset-icon"></span>
                         <span class="upset-text" id="upsetText">Select Beys to analyze</span>
                     </div>
                     <div class="upset-details" id="upsetDetails">
@@ -176,7 +170,7 @@
 
             <!-- Model Details Toggle -->
             <details class="model-details">
-                <summary>📖 Model Assumptions & Details</summary>
+                <summary>Model Assumptions & Details</summary>
                 <div class="model-details-content">
                     <p><strong>Prediction Model:</strong> Combines ELO-based probability (50%) with stat-based adjustments (50%).</p>
                     <p><strong>Stat Weights:</strong></p>
@@ -201,7 +195,7 @@
 
     <!-- Share Section -->
     <section class="share-section">
-        <button class="share-btn" id="shareBtn">🔗 Copy Shareable Link</button>
+        <button class="share-btn" id="shareBtn">Copy Shareable Link</button>
         <span class="share-status" id="shareStatus"></span>
     </section>
 </main>

@@ -29,7 +29,7 @@ function enterFullscreenMatch(matchIndex) {
         <div class="fullscreen-header">
             <span class="fullscreen-title">Match ${match.matchNumber}</span>
             <button class="fullscreen-close-btn" onclick="exitFullscreenMatch()">
-                ✕ Exit
+                Exit
             </button>
         </div>
         
@@ -97,7 +97,7 @@ function enterFullscreenMatch(matchIndex) {
             <!-- Actions -->
             <div class="fullscreen-actions">
                 <button class="fullscreen-action-btn btn-delete" onclick="deleteMatch(${matchIndex}); exitFullscreenMatch();">
-                    🗑️ Delete Match
+                    Delete Match
                 </button>
             </div>
         </div>
@@ -246,7 +246,7 @@ function openBeyPicker(matchIndex, player) {
         <div class="bey-picker-modal">
             <div class="bey-picker-header">
                 <h3 class="bey-picker-title">Select Bey for Player ${player}</h3>
-                <button class="bey-picker-close" onclick="closeBeyPicker()">✕</button>
+                <button class="bey-picker-close" onclick="closeBeyPicker()"></button>
             </div>
             <div class="bey-picker-search">
                 <input 

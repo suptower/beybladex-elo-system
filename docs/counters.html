@@ -6,6 +6,8 @@
     <title>suptower Beyblade X - Best Counters</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Best Counters</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -39,7 +35,7 @@
 </header>
 
 <main id="main-content">
-    <h2>🛡️ Best Beyblade Counters</h2>
+    <h2>Best Beyblade Counters</h2>
     
     <p class="page-description">
         Discover the most effective counters for each Beyblade. This page shows which Beys perform well against others 
@@ -79,33 +75,33 @@
     <!-- Legend -->
     <div class="legend">
         <div class="legend-header">
-            <span class="legend-title">📖 Understanding Counter Data</span>
+            <span class="legend-title"> Understanding Counter Data</span>
             <button class="legend-toggle" id="legendToggle">▼</button>
         </div>
         <div class="legend-content expanded" id="legendContent">
             <div class="legend-item">
-                <span class="legend-abbr">🎯 Counter</span>
+                <span class="legend-abbr"> Counter</span>
                 <div class="legend-desc">
                     <span class="legend-short">Best Counter</span>
                     <span class="legend-long">The Beyblade that has the best record against the target Bey</span>
                 </div>
             </div>
             <div class="legend-item">
-                <span class="legend-abbr">⚔️ Games</span>
+                <span class="legend-abbr"> Games</span>
                 <div class="legend-desc">
                     <span class="legend-short">Games vs Counter</span>
                     <span class="legend-long">Number of matches between the Bey and its counter</span>
                 </div>
             </div>
             <div class="legend-item">
-                <span class="legend-abbr">📊 Score</span>
+                <span class="legend-abbr"> Score</span>
                 <div class="legend-desc">
                     <span class="legend-short">Score Differential</span>
                     <span class="legend-long">Points scored for vs against when facing the counter</span>
                 </div>
             </div>
             <div class="legend-item">
-                <span class="legend-abbr">🔥 Effectiveness</span>
+                <span class="legend-abbr"> Effectiveness</span>
                 <div class="legend-desc">
                     <span class="legend-short">Counter Effectiveness</span>
                     <span class="legend-long">Visual indicator based on win rate and score differential</span>
