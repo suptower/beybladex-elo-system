@@ -23,13 +23,10 @@ const COLUMN_DEFINITIONS = [
     { key: 'tier', label: 'Tier', abbrev: 'Tier', sortable: true },
     { key: 'matchday', label: 'Matchday', abbrev: 'MD', sortable: true },
     { key: 'beyA', label: 'Bey A', abbrev: 'Bey A', sortable: true },
-    { key: 'preEloA', label: 'Pre ELO A', abbrev: 'Pre A', sortable: true },
-    { key: 'scoreA', label: 'Score A', abbrev: 'Sc A', sortable: true },
-    { key: 'scoreB', label: 'Score B', abbrev: 'Sc B', sortable: true },
-    { key: 'preEloB', label: 'Pre ELO B', abbrev: 'Pre B', sortable: true },
+    { key: 'scoreA', label: 'Score A', abbrev: 'Score A', sortable: true },
+    { key: 'scoreB', label: 'Score B', abbrev: 'Score B', sortable: true },
     { key: 'beyB', label: 'Bey B', abbrev: 'Bey B', sortable: true },
-    { key: 'winner', label: 'Winner', abbrev: 'Winner', sortable: true },
-    { key: 'eloDiff', label: 'ELO Diff', abbrev: 'Diff', sortable: true }
+    { key: 'winner', label: 'Winner', abbrev: 'Winner', sortable: true }
 ];
 
 // Column descriptions for legend
@@ -42,13 +39,10 @@ const COLUMN_DESCRIPTIONS = {
     'Tier': { short: 'Tier', long: 'Tier number (I-IV) - only for season and relegation matches' },
     'MD': { short: 'Matchday', long: 'Matchday number - groups matches into logical rounds within a season' },
     'Bey A': { short: 'Beyblade A', long: 'Name of the first Beyblade in the match (with ELO change shown inline)' },
-    'Pre A': { short: 'Pre-Match ELO A', long: 'ELO rating of Bey A before the match' },
-    'Sc A': { short: 'Score A', long: 'Points scored by Bey A in the match' },
-    'Sc B': { short: 'Score B', long: 'Points scored by Bey B in the match' },
-    'Pre B': { short: 'Pre-Match ELO B', long: 'ELO rating of Bey B before the match' },
+    'Score A': { short: 'Score A', long: 'Points scored by Bey A in the match' },
+    'Score B': { short: 'Score B', long: 'Points scored by Bey B in the match' },
     'Bey B': { short: 'Beyblade B', long: 'Name of the second Beyblade in the match (with ELO change shown inline)' },
     'Winner': { short: 'Match Winner', long: 'The Beyblade that won the match' },
-    'Diff': { short: 'ELO Difference', long: 'Absolute ELO difference between the two Beys before the match' }
 };
 
 const ROUND_AWARE_MATCH_TYPES = new Set(['season_cup', 'tournament']);
@@ -294,7 +288,7 @@ async function loadMatches() {
     } catch (error) {
         console.error('Error loading matches:', error);
         document.getElementById('matchesBody').innerHTML = 
-            '<tr><td colspan="11">Error loading matches data</td></tr>';
+            '<tr><td colspan="13">Error loading matches data</td></tr>';
     }
 }
 
@@ -657,7 +651,7 @@ function displayMatches() {
     const matchesToShow = getCurrentPageMatches();
     
     if (filteredMatches.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11">No matches found</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13">No matches found</td></tr>';
         cardsContainer.innerHTML = '<div class="no-results">No matches found</div>';
         return;
     }
@@ -765,11 +759,6 @@ function displayMatches() {
         tdBeyA.appendChild(createDeltaBadgeElement(match.eloChangeA));
         row.appendChild(tdBeyA);
         
-        // Pre ELO A
-        const tdPreA = document.createElement('td');
-        tdPreA.textContent = match.preEloA;
-        row.appendChild(tdPreA);
-        
         // Score A
         const tdScoreA = document.createElement('td');
         tdScoreA.textContent = match.scoreA;
@@ -781,11 +770,6 @@ function displayMatches() {
         tdScoreB.textContent = match.scoreB;
         tdScoreB.className = match.winner === match.beyB ? 'score-winner' : '';
         row.appendChild(tdScoreB);
-        
-        // Pre ELO B
-        const tdPreB = document.createElement('td');
-        tdPreB.textContent = match.preEloB;
-        row.appendChild(tdPreB);
         
         // Bey B (with inline ELO delta badge)
         const tdBeyB = document.createElement('td');
@@ -808,11 +792,6 @@ function displayMatches() {
         linkWinner.textContent = match.winner;
         tdWinner.appendChild(linkWinner);
         row.appendChild(tdWinner);
-        
-        // ELO Difference
-        const tdDiff = document.createElement('td');
-        tdDiff.textContent = match.eloDiff;
-        row.appendChild(tdDiff);
         
         // Rounds expand button
         const tdRounds = document.createElement('td');

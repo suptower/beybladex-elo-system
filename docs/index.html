@@ -703,9 +703,9 @@ function getArchetypeEmoji(archetype) {
     const emojiMap = {
         'Meta Anchor': '',
         'Adaptive Fighter': '',
-        'Tempo Controller': '⏱️',
+        'Tempo Controller': '',
         'Iron Wall': '',
-        'Endurance Core': '⏳',
+        'Endurance Core': '',
         'Precision Striker': '',
         'Glass Cannon': '',
         'Versatile All-Rounder': '',
@@ -811,6 +811,7 @@ async function loadFeaturedBey() {
         container.innerHTML = `
             <div class="featured-bey-card">
                 <div class="featured-bey-header">
+                    <img class="featured-bey-image" src="data/beys/${encodeURIComponent(bey.Name)}.webp" alt="${bey.Name}" width="132" height="132" loading="lazy" onerror="this.remove()">
                     <div class="featured-bey-title-section">
                         <h3 class="featured-bey-name">${bey.Name}</h3>
                         <div class="featured-bey-meta">
@@ -864,7 +865,7 @@ async function loadFeaturedBey() {
                             <span class="rpg-stat-value">${defense.toFixed(1)}</span>
                         </div>
                         <div class="rpg-stat-bar">
-                            <span class="rpg-stat-label">⏳ Stamina</span>
+                            <span class="rpg-stat-label">Stamina</span>
                             <div class="rpg-stat-fill-container">
                                 <div class="rpg-stat-fill" style="width: ${(stamina / MAX_STAT_VALUE) * 100}%"></div>
                             </div>

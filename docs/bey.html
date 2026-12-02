@@ -1146,7 +1146,7 @@ function renderKeyStats() {
         xpCard.className = 'key-stat-card';
         xpCard.innerHTML = `
             <div class="key-stat-label">Level</div>
-            <div class="key-stat-value"><img style="width:56px;height:56px;vertical-align:middle;" src="icons/badges/level/lv${lvl}.svg" alt="Level ${lvl}">${prestigeStars}</div>
+            <div class="key-stat-value"><span class="lvl-badge big l${lvl}" role="img" aria-label="Level ${lvl}"><b>${lvl}</b></span>${prestigeStars}</div>
             <div class="key-stat-desc">
                 <div style="margin-bottom:4px;">${Math.round(xpIn)} / ${Math.round(xpNeeded)} XP</div>
                 <div style="background:var(--bg-light,#e0e0e0);border-radius:4px;height:6px;overflow:hidden;">

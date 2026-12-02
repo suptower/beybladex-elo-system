@@ -1903,16 +1903,18 @@ body.adv-open { overflow: hidden; }
 }
 #matchesTable th .sort-icon, #matchesTable th .sort-arrow { margin-left: 0.2rem; }
 #matchesTable td:nth-child(8),
-#matchesTable td:nth-child(13) { font-weight: 700; }
+#matchesTable td:nth-child(11) { font-weight: 700; }
 #matchesTable .match-type-badge, #matchesTable [class*="type-badge"] { padding: 0.15rem 0.45rem; font-size: 0.78rem; }
 main:has(#matchesTable) { width: min(1640px, 100% - 2rem); }
 #matchesTable th, #matchesTable td { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
 #matchesTable th { letter-spacing: 0; }
 #matchesTable th { min-width: 0 !important; }
-#matchesTable th:nth-child(n+5):nth-child(-n+7),
-#matchesTable th:nth-child(n+9):nth-child(-n+12),
-#matchesTable th:nth-child(15),
-#matchesTable th:nth-child(16) { width: 56px !important; }
+#matchesTable th:nth-child(n+5):nth-child(-n+7) { width: 3.2rem !important; text-align: center; }
+#matchesTable td:nth-child(n+5):nth-child(-n+7) { text-align: center; color: var(--muted); }
+#matchesTable th:nth-child(4), #matchesTable td:nth-child(4) { width: 7.5rem; }
+#matchesTable th:nth-child(9), #matchesTable th:nth-child(10),
+#matchesTable td:nth-child(9), #matchesTable td:nth-child(10) { width: 4rem !important; text-align: center; }
+#matchesTable td:nth-child(9), #matchesTable td:nth-child(10) { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
 #matchesTable { table-layout: auto; width: 100%; min-width: 0; }
 #matchesTable th.sortable { width: auto !important; min-width: 0 !important; }
 #matchesTable td { min-width: 0 !important; }
@@ -1946,3 +1948,262 @@ main:has(#matchesTable) { width: min(1640px, 100% - 2rem); }
 .league-table th, .league-table td { padding: 0.55rem 0.5rem; }
 .league-table .bey-name { min-width: 8rem; }
 body.dark .stats-grid .stat-value, body.dark .stats-grid .stat-label { text-align: left; display: block; }
+
+/* ---- Saisontabelle: Zonen-Farbcodierung (Aufstieg/Playoff/Abstieg/Quali) ---- */
+.league-table tr.promotion-zone,
+.league-table tr.playoff-zone,
+.league-table tr.relegation-zone,
+.league-table tr.qualification-zone {
+    background: none;
+    border-left: 0;
+}
+.league-table tr.promotion-zone td { background: rgba(60, 220, 120, 0.09); }
+.league-table tr.playoff-zone td { background: rgba(255, 200, 61, 0.09); }
+.league-table tr.relegation-zone td { background: rgba(255, 82, 102, 0.10); }
+.league-table tr.qualification-zone td { background: rgba(255, 138, 61, 0.09); }
+.league-table tr.promotion-zone td:first-child { box-shadow: inset 4px 0 0 var(--win); }
+.league-table tr.playoff-zone td:first-child { box-shadow: inset 4px 0 0 var(--draw); }
+.league-table tr.relegation-zone td:first-child { box-shadow: inset 4px 0 0 var(--loss); }
+.league-table tr.qualification-zone td:first-child { box-shadow: inset 4px 0 0 #ff8a3d; }
+.position-legend-indicator { border-radius: 0; }
+.position-legend-indicator.promotion { background: var(--win); }
+.position-legend-indicator.playoff { background: var(--draw); }
+.position-legend-indicator.relegation { background: var(--loss); }
+.position-legend-indicator.qualification { background: #ff8a3d; }
+
+/* Kopf der Saisontabelle: Titel, Matchday-Navigator und Umschalter in einer Zeile */
+.table-header-with-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.75rem;
+}
+.table-header-with-nav .tier-subsection-header { margin: 0; flex: none; }
+.table-header-with-nav .tier-subsection-header::after { content: none; }
+.table-snapshot-navigator { position: static; margin: 0; flex: none; }
+.table-header-with-nav .table-adv-toggle { margin-left: auto; }
+
+/* Advanced stats: M/W/L gehören zu den erweiterten Spalten */
+.league-table:not(.show-adv) .adv-col { display: none; }
+
+/* All-Time Standings: Beyname schmal, Zahlen bekommen Platz */
+#alltime-table { table-layout: auto; width: auto; min-width: min(100%, 760px); }
+#alltime-table th, #alltime-table td { padding: 0.55rem 0.75rem; white-space: nowrap; }
+#alltime-table th:nth-child(2), #alltime-table td:nth-child(2) { width: 14rem; text-align: left; }
+#alltime-table th:nth-child(n+3), #alltime-table td:nth-child(n+3) { min-width: 4rem; text-align: right; }
+
+/* ---- Links vs. Zahlen: Beynamen weiss mit Neon-Unterstreichung, Neon bleibt Zahlen/Status ---- */
+a.bey-link,
+.league-table .bey-name strong,
+.league-table .bey-name a,
+#alltime-table a,
+.lb-card-name {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(166, 255, 0, 0.55);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.12s, text-decoration-color 0.12s;
+}
+a.bey-link:hover,
+.league-table .bey-name a:hover,
+#alltime-table a:hover,
+.lb-card-name:hover {
+    color: var(--neon);
+    text-decoration-color: var(--neon);
+}
+
+/* Bey of the Day: Bild links, Titel daneben */
+.featured-bey-header { align-items: center; gap: 1.25rem; }
+.featured-bey-image {
+    width: 132px;
+    height: 132px;
+    flex: none;
+    object-fit: contain;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-bottom: 3px solid var(--neon);
+}
+.featured-bey-title-section { min-width: 0; }
+.featured-bey-archetype-badge:has(.archetype-emoji:empty) .archetype-emoji { display: none; }
+@media (max-width: 600px) {
+    .featured-bey-image { width: 96px; height: 96px; }
+}
+
+/* Level-Badges: flache, kantige Platte; Farbe pro Level aus der bisherigen Stufenfolge */
+.lvl-badge{--c:#a6ff00;--s:44px;position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--s);height:calc(var(--s)*1.1);flex:none;background:var(--c);clip-path:polygon(0 0,calc(100% - 25%) 0,100% 18%,100% 70%,50% 100%,0 70%);vertical-align:middle}
+.lvl-badge::before{content:"";position:absolute;inset:3px;background:var(--void);clip-path:inherit}
+.lvl-badge>b{position:relative;font-family:var(--font-display);font-weight:800;font-size:calc(var(--s)*.46);line-height:1;color:var(--c);margin-top:-2px;letter-spacing:0}
+.lvl-badge.big{--s:56px}
+.lvl-badge.l1{--c:#ffc060}
+.lvl-badge.l2{--c:#fbc066}
+.lvl-badge.l3{--c:#f7c16d}
+.lvl-badge.l4{--c:#f3c274}
+.lvl-badge.l5{--c:#efc37b}
+.lvl-badge.l6{--c:#ebc482}
+.lvl-badge.l7{--c:#e7c489}
+.lvl-badge.l8{--c:#e3c590}
+.lvl-badge.l9{--c:#dfc697}
+.lvl-badge.l10{--c:#b0d0e8}
+.lvl-badge.l11{--c:#b3d0e1}
+.lvl-badge.l12{--c:#b7d1da}
+.lvl-badge.l13{--c:#bbd2d3}
+.lvl-badge.l14{--c:#bfd3cc}
+.lvl-badge.l15{--c:#c3d4c5}
+.lvl-badge.l16{--c:#c7d4be}
+.lvl-badge.l17{--c:#cbd5b7}
+.lvl-badge.l18{--c:#cfd6b0}
+.lvl-badge.l19{--c:#d3d7aa}
+.lvl-badge.l20{--c:#ffe060}
+.lvl-badge.l21{--c:#f9df67}
+.lvl-badge.l22{--c:#f3de6f}
+.lvl-badge.l23{--c:#eedd77}
+.lvl-badge.l24{--c:#e8dc7e}
+.lvl-badge.l25{--c:#e2db86}
+.lvl-badge.l26{--c:#dddb8e}
+.lvl-badge.l27{--c:#d7da95}
+.lvl-badge.l28{--c:#d2d99d}
+.lvl-badge.l29{--c:#ccd8a5}
+.lvl-badge.l30{--c:#90d0f8}
+.lvl-badge.l31{--c:#95ccf2}
+.lvl-badge.l32{--c:#9bc9ed}
+.lvl-badge.l33{--c:#a0c6e8}
+.lvl-badge.l34{--c:#a6c3e2}
+.lvl-badge.l35{--c:#acbfdd}
+.lvl-badge.l36{--c:#b1bcd8}
+.lvl-badge.l37{--c:#b7b9d3}
+.lvl-badge.l38{--c:#bcb6cd}
+.lvl-badge.l39{--c:#c2b2c8}
+.lvl-badge.l40{--c:#ff9090}
+.lvl-badge.l41{--c:#ff8c8d}
+.lvl-badge.l42{--c:#fe898b}
+.lvl-badge.l43{--c:#ff8688}
+.lvl-badge.l44{--c:#ff8386}
+.lvl-badge.l45{--c:#ff7f83}
+.lvl-badge.l46{--c:#ff7c81}
+.lvl-badge.l47{--c:#ff797e}
+.lvl-badge.l48{--c:#ff767c}
+.lvl-badge.l49{--c:#ff727a}
+
+/* Random Draw: Primaerbutton im Dark-Mode war durch body.dark .btn-primary (Verlauf, schwarzer Text) grau/matt */
+body.dark .btn-primary,
+body.dark .btn-primary:hover {
+    background: var(--neon);
+    color: var(--on-neon);
+    box-shadow: none;
+}
+body.dark .btn-primary:hover { background: var(--accent-hover); }
+
+/* Newsfeed: Pinned-Eintrag ueber die volle Breite der Kachel */
+.news-item-pinned .news-item-content,
+.news-item:first-child .news-item-content {
+    max-width: none;
+    width: 100%;
+}
+.news-item-pinned .news-item-header,
+.news-item-pinned .news-item-title {
+    width: 100%;
+    max-width: none;
+}
+.newsfeed-list .news-item-pinned {
+    grid-column: 1 / -1;
+}
+
+/* ===== Patch 19: Bey-Profil & Wiki ======================================= */
+:root { --surface-2: #142019; --surface-3: #1a2a21; }
+
+/* Skill Bars + Statistics als abgesetzte Panels mit hellerem Hintergrund */
+#rpgStatsSection, #statsSection {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--neon);
+    padding: 1.5rem clamp(1rem, 3vw, 2rem) 1.75rem;
+    margin-top: 1.5rem;
+}
+#rpgStatsSection > h3, #statsSection > h3, #rpgStatsSection > h2, #statsSection > h2 {
+    text-align: left; margin: 0 0 1.1rem; font-size: 1.5rem;
+}
+
+/* Statistik-Kacheln: eigene Flaeche, Akzentstreifen, klare Trennung */
+#statsGrid, #advancedStatsGrid, .adv-body .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: .75rem;
+}
+.stat-card {
+    background: var(--surface-3);
+    border: 1px solid #2a3d32;
+    border-left: 3px solid var(--neon);
+    padding: .85rem 1rem;
+    display: flex; flex-direction: column; gap: .2rem;
+    text-align: left; align-items: flex-start;
+}
+.stat-card:nth-child(4n+2) { border-left-color: #34d6c4; }
+.stat-card:nth-child(4n+3) { border-left-color: var(--draw); }
+.stat-card:nth-child(4n+4) { border-left-color: #8fa8ff; }
+.stat-card .stat-icon:empty { display: none; }
+.stat-card .stat-value { font-size: 1.9rem; line-height: 1; }
+.stat-card .stat-label {
+    color: #c3d3c9; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* Arena-Auswahl: eigene Werkzeugleiste direkt unter dem Profil-Kopf */
+#arenaPlotSelector { margin: 1.25rem 0 0; }
+#arenaPlotSelector .arena-plot-selector-container {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+    background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--neon);
+    padding: .7rem 1rem; box-shadow: none; margin: 0; max-width: none;
+}
+#arenaPlotSelector .arena-plot-label { margin: 0; font-weight: 700; color: var(--muted); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+#arenaPlotSelector .arena-plot-select { min-width: 17rem; flex: 0 1 22rem; }
+
+/* Advanced-Details-Drawer: mehr Luft, Karten je Bereich */
+.adv-body { padding: 1.25rem 1.5rem 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.adv-panel > * { max-width: 100%; }
+.adv-panel section, .adv-panel .profile-section, .adv-body .profile-section {
+    background: var(--surface-2); border: 1px solid var(--line); padding: 1.1rem 1.25rem; margin: 0 0 1rem;
+}
+.adv-panel h3, .adv-panel h4, .adv-body h3 { margin: 0 0 .9rem; text-align: left; font-size: 1.2rem; }
+.adv-body .stats-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.adv-body table td, .adv-body table th { padding: .55rem .75rem; }
+
+/* Wiki: Gewinner-Filter als Chips in einer Zeile mit den Dropdown-Filtern */
+.tournament-filter-container {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; padding: 0; background: none; border: 0;
+}
+.tournament-filter-label {
+    display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+    padding: .4rem .85rem; font-size: .85rem; font-weight: 600; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; margin: 0; box-shadow: none;
+}
+.tournament-filter-label input { position: absolute; opacity: 0; pointer-events: none; }
+.tournament-filter-label:has(input:checked) { background: var(--neon); color: var(--on-neon); border-color: var(--neon); }
+.tournament-filter-label:has(input:focus-visible) { outline: 2px solid var(--neon); outline-offset: 2px; }
+.tournament-filter-text { margin: 0; padding: 0; }
+
+/* Patch 19: Spezifitaet gegen aeltere body.dark-Regeln */
+body.dark .stat-card {
+    background: var(--surface-3) !important;
+    border: 1px solid #2a3d32 !important;
+    border-left: 3px solid var(--neon) !important;
+    border-radius: 0 !important;
+    padding: .85rem 1rem !important;
+    box-shadow: none !important;
+}
+body.dark .stat-card:nth-child(4n+2) { border-left-color: #34d6c4 !important; }
+body.dark .stat-card:nth-child(4n+3) { border-left-color: var(--draw) !important; }
+body.dark .stat-card:nth-child(4n+4) { border-left-color: #8fa8ff !important; }
+body.dark #arenaPlotSelector .arena-plot-selector-container {
+    background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--neon);
+    padding: .7rem 1rem;
+}
+body.dark .tournament-filter-label, .tournament-filter-label {
+    display: inline-flex !important; align-items: center; padding: .4rem .95rem !important;
+    background: var(--surface) !important; border: 1px solid #2a3d32 !important; border-radius: 999px !important;
+    color: var(--text); box-shadow: none !important; width: auto !important;
+}
+body.dark .tournament-filter-label:has(input:checked) { background: var(--neon) !important; color: var(--on-neon) !important; border-color: var(--neon) !important; }
+body.dark .tournament-filter-container { display: flex !important; justify-content: flex-start !important; padding: 0 !important; background: none !important; border: 0 !important; }
+#arenaPlotSelector { margin-bottom: 1.25rem; }
