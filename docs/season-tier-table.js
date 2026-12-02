@@ -343,6 +343,17 @@ function getEloTrendClass(value, stats) {
  * Create table row with position indicators.
  * tierSize is the number of entries in the tier (used to pick S1 vs S2+ rules).
  */
+// Advanced league-table columns (RPW, RPL, RW, RL, PPR, PPW) are hidden unless toggled on
+// (state tableAdvancedVisible lives in season.js).
+function toggleTableAdvanced() {
+    tableAdvancedVisible = !tableAdvancedVisible;
+    document.querySelectorAll('table.league-table').forEach(t => t.classList.toggle('show-adv', tableAdvancedVisible));
+    document.querySelectorAll('.table-adv-toggle').forEach(b => {
+        b.classList.toggle('is-on', tableAdvancedVisible);
+        b.setAttribute('aria-pressed', String(tableAdvancedVisible));
+    });
+}
+
 function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, tierStats = null) {
     let positionClass = '';
     let positionIndicator = '';
@@ -471,13 +482,13 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
             <td>${entry.wins}</td>
             <td>${entry.losses}</td>
             <td class="${seasonPointsClass}"><strong>${entry.season_points}</strong></td>
-            <td>${entry.points_for}</td>
-            <td>${entry.points_against}</td>
+            <td class="adv-col">${entry.points_for}</td>
+            <td class="adv-col">${entry.points_against}</td>
             <td class="${pointDiffClass}">${entry.point_diff > 0 ? '+' : ''}${entry.point_diff}</td>
-            <td>${entry.rw ?? 0}</td>
-            <td>${entry.rl ?? 0}</td>
-            <td>${entry.ppr != null && (entry.rw + entry.rl) > 0 ? entry.ppr.toFixed(2) : '—'}</td>
-            <td>${entry.ppw != null && entry.rw > 0 ? entry.ppw.toFixed(2) : '—'}</td>
+            <td class="adv-col">${entry.rw ?? 0}</td>
+            <td class="adv-col">${entry.rl ?? 0}</td>
+            <td class="adv-col">${entry.ppr != null && (entry.rw + entry.rl) > 0 ? entry.ppr.toFixed(2) : '—'}</td>
+            <td class="adv-col">${entry.ppw != null && entry.rw > 0 ? entry.ppw.toFixed(2) : '—'}</td>
             <td class="${eloTrendClass}">${Math.round(displayElo)}</td>
         </tr>
     `;

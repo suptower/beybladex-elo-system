@@ -48,7 +48,7 @@ function displayTierTables(leagueTables) {
             <div class="tier-section-new">
                 <h3 class="collapsible-header" onclick="toggleSection('${sectionId}')" data-section-id="${sectionId}">
                     <span class="section-toggle-icon">▼</span>
-                    <span>🏆 Tier ${tierNames[tier-1]}</span>
+                    <span>Tier ${tierNames[tier-1]}</span>
                 </h3>
                 <div id="${sectionId}" class="collapsible-content">
                     <div class="tier-content-grid">
@@ -69,9 +69,10 @@ function displayTierTables(leagueTables) {
                                         </button>
                                     </div>
                                 ` : ''}
+                                <button type="button" class="table-adv-toggle${tableAdvancedVisible ? ' is-on' : ''}" onclick="toggleTableAdvanced()" aria-pressed="${tableAdvancedVisible}">Advanced stats</button>
                             </div>
                             <div class="table-responsive">
-                                <table class="league-table">
+                                <table class="league-table${tableAdvancedVisible ? ' show-adv' : ''}">
                                     <thead>
                                         <tr>
                                             <th>Pos</th>
@@ -81,13 +82,13 @@ function displayTierTables(leagueTables) {
                                             <th class="sortable${tableSortStates[tier]?.col === 'wins' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'wins')" title="Wins">W</th>
                                             <th class="sortable${tableSortStates[tier]?.col === 'losses' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'losses')" title="Losses">L</th>
                                             <th class="sortable${(tableSortStates[tier]?.col ?? TABLE_DEFAULT_SORT_COL) === 'season_points' ? (' ' + ((tableSortStates[tier]?.dir ?? TABLE_DEFAULT_SORT_DIR) === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'season_points')" title="Season Points">SP</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'points_for' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_for')" title="Round Points Won">RPW</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'points_against' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_against')" title="Round Points Lost">RPL</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'points_for' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_for')" title="Round Points Won">RPW</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'points_against' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_against')" title="Round Points Lost">RPL</th>
                                             <th class="sortable${tableSortStates[tier]?.col === 'point_diff' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'point_diff')" title="Round Points Difference">RPD</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'rw' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'rw')" title="Rounds Won">RW</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'rl' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'rl')" title="Rounds Lost">RL</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'ppr' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'ppr')" title="Round Points per Round Played">PPR</th>
-                                            <th class="sortable${tableSortStates[tier]?.col === 'ppw' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'ppw')" title="Round Points per Round Won">PPW</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'rw' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'rw')" title="Rounds Won">RW</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'rl' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'rl')" title="Rounds Lost">RL</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'ppr' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'ppr')" title="Round Points per Round Played">PPR</th>
+                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'ppw' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'ppw')" title="Round Points per Round Won">PPW</th>
                                             <th class="sortable${tableSortStates[tier]?.col === 'elo' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'elo')" title="ELO Rating">ELO</th>
                                         </tr>
                                     </thead>

@@ -291,7 +291,7 @@ function createSeasonCard(seasonId, season) {
             
             <div class="season-highlights">
                 <div class="highlight">
-                    <span class="highlight-label">🏆 League Champion</span>
+                    <span class="highlight-label">League Champion</span>
                     <span class="highlight-value">${champion}</span>
                 </div>
                 <div class="highlight">

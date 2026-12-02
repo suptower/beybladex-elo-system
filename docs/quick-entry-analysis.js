@@ -45,7 +45,7 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
             <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
                 <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
                     <span class="analysis-toggle-icon">▶</span>
-                    <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
+                    <span class="analysis-toggle-text">Pre-Match Analysis</span>
                     <span class="analysis-toggle-hint">Select both Beys to see predictions</span>
                 </div>
             </div>
@@ -60,7 +60,7 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
             <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
                 <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
                     <span class="analysis-toggle-icon">▶</span>
-                    <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
+                    <span class="analysis-toggle-text">Pre-Match Analysis</span>
                     <span class="analysis-toggle-hint">ELO data not available</span>
                 </div>
             </div>
@@ -151,12 +151,6 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
     }
     
     // Build finish type predictions
-    const finishIcons = {
-        spin: '🔄',
-        burst: '💥',
-        pocket: '🎯',
-        extreme: '⚡'
-    };
     
     let finishDisplay = '';
     if (finishStatsA.total > 0 || finishStatsB.total > 0) {
@@ -167,14 +161,14 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
                     ${finishStatsA.total > 0 ? `
                         <div class="finish-type-item">
                             <span class="finish-bey">${escapeHtml(match.beyA)}</span>
-                            <span class="finish-icon">${finishIcons[finishA]} ${finishA.charAt(0).toUpperCase() + finishA.slice(1)}</span>
+                            <span class="finish-icon">${finishIcon(finishA)} ${finishA.charAt(0).toUpperCase() + finishA.slice(1)}</span>
                             <span class="finish-percent">${((finishStatsA[finishA] / finishStatsA.total) * 100).toFixed(0)}%</span>
                         </div>
                     ` : ''}
                     ${finishStatsB.total > 0 ? `
                         <div class="finish-type-item">
                             <span class="finish-bey">${escapeHtml(match.beyB)}</span>
-                            <span class="finish-icon">${finishIcons[finishB]} ${finishB.charAt(0).toUpperCase() + finishB.slice(1)}</span>
+                            <span class="finish-icon">${finishIcon(finishB)} ${finishB.charAt(0).toUpperCase() + finishB.slice(1)}</span>
                             <span class="finish-percent">${((finishStatsB[finishB] / finishStatsB.total) * 100).toFixed(0)}%</span>
                         </div>
                     ` : ''}
@@ -186,13 +180,6 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
     // Build recommendation display if this match is recommended
     let recommendationDisplay = '';
     if (recommendationInfo) {
-        const categoryIcons = {
-            'meta_balance': '⚖️',
-            'high_uncertainty': '🎲',
-            'elo_clarity': '🔍',
-            'low_data_exploration': '📊',
-            'upset_testing': '⚡'
-        };
         const categoryLabels = {
             'meta_balance': 'Meta Balance',
             'high_uncertainty': 'High Uncertainty',
@@ -201,14 +188,13 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
             'upset_testing': 'Upset Testing'
         };
         
-        const categoryIcon = categoryIcons[recommendationInfo.category] || '🎯';
         const categoryLabel = categoryLabels[recommendationInfo.category] || recommendationInfo.category;
         const infoValue = recommendationInfo.info_value || recommendationInfo.infoValue || 0;
         
         recommendationDisplay = `
             <div class="analysis-section recommendation-info">
                 <div class="recommendation-badge">
-                    ${categoryIcon} <strong>Recommended Match</strong>
+                    <strong>Recommended Match</strong>
                 </div>
                 <div class="recommendation-details">
                     <div class="recommendation-category">
@@ -235,7 +221,7 @@ function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
         <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
             <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
                 <span class="analysis-toggle-icon">▶</span>
-                <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
+                <span class="analysis-toggle-text">Pre-Match Analysis</span>
                 ${favoredText}
             </div>
             

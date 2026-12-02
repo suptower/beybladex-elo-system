@@ -1,17 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prospect tier">
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c9f5c0"/>
-      <stop offset="55%" stop-color="#3fae4a"/>
-      <stop offset="100%" stop-color="#1a5a24"/>
-    </linearGradient>
-    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3fae4a"/>
-      <stop offset="100%" stop-color="#1a5a24"/>
-    </linearGradient>
-  </defs>
-  <path d="M32 3 L57 11 V32 C57 47 46 57 32 62 C18 57 7 47 7 32 V11 Z" fill="url(#body)" stroke="#1a5a24" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M32 9 L51 15 V32 C51 43 43 51 32 55 C21 51 13 43 13 32 V15 Z" fill="url(#face)" stroke="#c9f5c0" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>
-  <path d="M32 46 V30" stroke="#f0ffee" stroke-width="3" stroke-linecap="round"/><path d="M32 34 C22 34 19 26 20 20 C28 20 32 26 32 34 Z" fill="#f0ffee"/><path d="M32 30 C42 30 45 22 44 16 C36 16 32 22 32 30 Z" fill="#f0ffee"/><path d="M22 46 H42" stroke="#f0ffee" stroke-width="3" stroke-linecap="round"/>
-  <path d="M32 3 L57 11 V20 C46 15 38 13 32 13 C26 13 18 15 7 20 V11 Z" fill="#fff" opacity="0.18"/>
+<path d="M10 4H46L54 12V44L32 60L10 44Z" fill="#c98a5a"/>
+<path d="M14 8H44.5L50 13.5V42.5L32 55L14 42.5Z" fill="none" stroke="#050807" stroke-opacity="0.35" stroke-width="1.5"/>
+<path d="M20 37L32 25L44 37" fill="none" stroke="#050807" stroke-width="6"/>
 </svg>

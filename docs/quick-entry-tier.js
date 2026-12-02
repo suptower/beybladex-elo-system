@@ -50,7 +50,7 @@ function renderSeasonTierLeaderboard() {
     let html = '';
     
     // 1. Regular Tiers
-    html += `<div class="season-section-title" style="margin: 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">🏆 Regular League Tiers (${escapeHtml(currentSeasonId)})</div>`;
+    html += `<div class="season-section-title" style="margin: 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">Regular League Tiers (${escapeHtml(currentSeasonId)})</div>`;
     
     tiers.forEach(tier => {
         const standings = sortTierStandings(tierStandings[tier]);
@@ -148,7 +148,7 @@ function renderSeasonTierLeaderboard() {
     
     // 2. Challenge League (Groups A, B, C, D)
     if (isS4 && groupKeys.length > 0) {
-        html += `<div class="season-section-title" style="margin: 1.5rem 0 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">⚡ Challenge League (Groups A–D)</div>`;
+        html += `<div class="season-section-title" style="margin: 1.5rem 0 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">Challenge League (Groups A–D)</div>`;
         
         groupKeys.forEach(groupKey => {
             const standings = sortTierStandings(clGroups[groupKey]);

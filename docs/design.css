@@ -710,9 +710,9 @@ button,
     color: var(--on-neon);
 }
 
-.featured-bey-btn.secondary,
-.featured-bey-btn.secondary * {
-    color: var(--neon);
+.featured-bey-btn.secondary:not(:hover),
+.featured-bey-btn.secondary:not(:hover) * {
+    color: var(--neon) !important; /* :is()-Liste enthält eine ID-Regel (1,2,0) */
     background: transparent;
 }
 
@@ -1039,16 +1039,22 @@ a.hero-board-link-row:hover .hero-name-text {
 }
 
 .news-item-content {
+    max-width: 72ch;
+    flex: 1;
+    white-space: pre-line;
+}
+
+/* Clamp nur auf der Startseite (.newsfeed-section); die News-Seite zeigt alles. */
+.newsfeed-section .news-item-content {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
     line-clamp: 4;
     overflow: hidden;
-    max-width: 72ch;
-    flex: 1;
+    white-space: normal;
 }
 
-.news-item:first-child .news-item-content {
+.newsfeed-section .news-item:first-child .news-item-content {
     -webkit-line-clamp: 3;
     line-clamp: 3;
 }
@@ -1081,7 +1087,9 @@ a.hero-board-link-row:hover .hero-name-text {
     justify-content: center;
 }
 
-[class*="icon"]:empty {
+span[class*="icon"]:empty,
+div[class*="icon"]:empty,
+i[class*="icon"]:empty {
     display: none;
 }
 
@@ -1387,3 +1395,554 @@ footer a:hover {
         font-size: 16px; /* avoids the iOS focus zoom */
     }
 }
+
+/* ---- Abstand Explore Tools -> Footer ------------------------------------ */
+.features-section {
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+main + footer,
+#footer-placeholder,
+#footer {
+    margin-top: 0;
+}
+
+.breadcrumb-separator {
+    color: var(--muted);
+}
+
+/* Matrix-Seite: Inline-Styles nutzen helle Fallbacks -> dunkle Tokens */
+.counter-matchup { color: var(--text); }
+.counter-stats { color: var(--muted); }
+.matrix-cell.no-data { color: var(--muted); }
+
+:root {
+    --input-bg: var(--surface);
+    --border-color: var(--line);
+    --text-secondary: var(--muted);
+    --text-muted: var(--muted);
+}
+body.dark .matrix-cell.no-data,
+body.dark .matrix-cell.self-matchup {
+    background: #0f1713;
+    color: #7e9387;
+}
+
+/* ---- Weitere Neon-Flächen: dunkler Text (aus Kontrast-Scan) ------------- */
+:is(
+    .elo-version-tab.active,
+    .direction-btn.active,
+    .match-elo-diff,
+    .simulate-btn,
+    .tier-badge,
+    .action-btn-export:hover,
+    .action-btn-import:hover,
+    .score-display-large.score-winner,
+    .row-action-btn:hover,
+    .fullscreen-btn:hover,
+    .match-card-scores .score-a.score-winner,
+    .match-card-scores .score-b.score-winner,
+    .participant-option.selected,
+    .action-btn-recommended,
+    .action-btn-recommended:hover,
+    .fullscreen-score-value.score-winner,
+    .fullscreen-quick-add-btn:active,
+    .bey-picker-item.selected
+),
+:is(
+    .elo-version-tab.active,
+    .direction-btn.active,
+    .simulate-btn,
+    .action-btn-export:hover,
+    .action-btn-import:hover,
+    .row-action-btn:hover,
+    .fullscreen-btn:hover,
+    .participant-option.selected,
+    .action-btn-recommended,
+    .bey-picker-item.selected
+) * {
+    color: var(--on-neon) !important;
+}
+
+/* =========================================================================
+   Icon-System (docs/icons/ui/*.svg als Maske -> erbt currentColor)
+   ========================================================================= */
+.ic {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    vertical-align: -0.2em;
+    background-color: currentColor;
+    -webkit-mask: var(--ic) center / contain no-repeat;
+    mask: var(--ic) center / contain no-repeat;
+}
+.ic-spin { --ic: url(icons/ui/spin.svg); }
+.ic-burst { --ic: url(icons/ui/burst.svg); }
+.ic-pocket { --ic: url(icons/ui/pocket.svg); }
+.ic-stadium-exit { --ic: url(icons/ui/stadium-exit.svg); }
+.ic-extreme { --ic: url(icons/ui/extreme.svg); }
+.ic-fullscreen { --ic: url(icons/ui/fullscreen.svg); }
+.ic-delete { --ic: url(icons/ui/delete.svg); }
+.ic-close { --ic: url(icons/ui/close.svg); }
+.ic-plus { --ic: url(icons/ui/plus.svg); }
+.ic-reset { --ic: url(icons/ui/reset.svg); }
+.ic-eraser { --ic: url(icons/ui/eraser.svg); }
+.ic-generate { --ic: url(icons/ui/generate.svg); }
+.ic-export { --ic: url(icons/ui/export.svg); }
+.ic-import { --ic: url(icons/ui/import.svg); }
+.ic-recommend { --ic: url(icons/ui/recommend.svg); }
+.ic-rounds { --ic: url(icons/ui/rounds.svg); }
+.ic-check { --ic: url(icons/ui/check.svg); }
+.ic-save { --ic: url(icons/ui/save.svg); }
+.ic-shuffle { --ic: url(icons/ui/shuffle.svg); }
+
+/* Aktions-Buttons: Icon vor dem Text (per ID, Markup bleibt unveraendert) */
+.action-btn::before {
+    content: "";
+    width: 1.15em;
+    height: 1.15em;
+    background-color: currentColor;
+    -webkit-mask: var(--ic) center / contain no-repeat;
+    mask: var(--ic) center / contain no-repeat;
+}
+.action-btn:not([id])::before,
+#placementStartBtn::before,
+#placementAddBtn::before,
+#placementRerollBtn::before,
+#placementStopBtn::before { content: none; }
+#generateMatchesBtn, #generatePairingsBtn { --ic: url(icons/ui/generate.svg); }
+#addMatchBtn, #addMatchBtnBottom, #addMatchBtnBottomMobile { --ic: url(icons/ui/plus.svg); }
+#resetRoundBtn { --ic: url(icons/ui/reset.svg); }
+#deleteEmptyBtn { --ic: url(icons/ui/eraser.svg); }
+#clearAllBtn { --ic: url(icons/ui/delete.svg); }
+#exportJsonBtn, #exportCsvBtn, #exportRoundsCsvBtn { --ic: url(icons/ui/export.svg); }
+#loadPresetBtn { --ic: url(icons/ui/import.svg); }
+#randomPairingsBtn { --ic: url(icons/ui/shuffle.svg); }
+#recommendedPairingsBtn { --ic: url(icons/ui/recommend.svg); }
+
+/* Button-Hierarchie: Primaer = Neon, Sekundaer = Kontur, Warnung/Gefahr = farbige Kontur */
+.action-btn-warning,
+.action-btn-danger,
+.action-btn-export,
+.action-btn-import,
+.action-btn-recommended {
+    background: transparent;
+    clip-path: none;
+    border: 1px solid currentColor;
+}
+.action-btn-warning { color: var(--draw); }
+.action-btn-danger { color: var(--loss); }
+.action-btn-export, .action-btn-import { color: var(--text); border-color: var(--border-dark); }
+.action-btn-recommended { color: var(--neon); }
+.action-btn-warning:hover { background: var(--draw); }
+.action-btn-danger:hover { background: var(--loss); }
+.action-btn-export:hover, .action-btn-import:hover { background: var(--neon); border-color: var(--neon); }
+.action-btn-recommended:hover { background: var(--neon); }
+.action-btn-warning:hover, .action-btn-danger:hover { color: var(--on-neon) !important; }
+.action-btn-warning:not(:hover), .action-btn-danger:not(:hover),
+.action-btn-recommended:not(:hover) { color: inherit; }
+.action-btn-warning:not(:hover) { color: var(--draw) !important; }
+.action-btn-danger:not(:hover) { color: var(--loss) !important; }
+.action-btn-recommended:not(:hover) { color: var(--neon) !important; }
+.action-btn-export:not(:hover), .action-btn-import:not(:hover) { color: var(--text) !important; }
+
+/* Finish-Buttons (Spin/Burst/Pocket/Stadium Exit/Extreme): Icon + Name + Punkte */
+.quick-add-btn {
+    width: auto;
+    min-width: 64px;
+    height: auto;
+    min-height: 44px;
+    padding: 0.3rem 0.6rem;
+    flex-direction: column;
+    gap: 0.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.7rem;
+    line-height: 1.1;
+}
+.quick-add-btn .ic { font-size: 1.15rem; }
+.quick-add-btn .qa-name { font-weight: 600; white-space: nowrap; }
+.quick-add-btn .qa-pts { color: var(--neon); font-weight: 700; font-family: var(--font-display); font-size: 0.85rem; }
+.quick-add-btn:hover { transform: none; background: var(--neon); border-color: var(--neon); color: var(--on-neon); }
+.quick-add-btn:hover .qa-pts { color: var(--on-neon); }
+.quick-add-group { flex-wrap: wrap; }
+.card-rounds-panel .quick-add-group { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+.card-rounds-panel .quick-add-btn { height: auto; }
+.finish-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* Zeilenaktionen + Schliessen-Buttons */
+.row-action-btn, .round-remove-btn, .bey-picker-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+.row-action-btn.delete-btn { color: var(--loss); }
+.row-action-btn.delete-btn:hover { background: var(--loss); }
+.status-icon .ic { color: var(--neon); }
+
+.rounds-btn .rounds-count { background: none; color: inherit; display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* =========================================================================
+   Wiki-Karten + Abzeichen im neuen Stil (flach, kantig, kein Glow)
+   ========================================================================= */
+body.dark .wiki-card-code,
+body.dark .wiki-card-code.basic-line,
+body.dark .wiki-card-code.unique-line,
+body.dark .wiki-card-code.custom-line,
+body.dark .wiki-card:hover .wiki-card-code {
+    background: none;
+    border: 0;
+    border-left: 3px solid var(--neon);
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--muted);
+    padding: 0 0 0 0.6rem;
+    margin: 0.25rem 0 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-align: left;
+}
+body.dark .wiki-card-code.unique-line { border-left-color: var(--draw); }
+body.dark .wiki-card-code.custom-line { border-left-color: #5aa9ff; }
+
+body.dark .wiki-card-rank,
+body.dark .wiki-card-rank.rank-gold,
+body.dark .wiki-card-rank.rank-silver,
+body.dark .wiki-card-rank.rank-bronze {
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    animation: none;
+}
+body.dark .wiki-card-rank::after { content: none; }
+body.dark .wiki-card-rank.rank-gold { background: var(--draw); border-color: var(--draw); color: var(--on-neon); }
+body.dark .wiki-card-rank.rank-silver { background: #b9c6bf; border-color: #b9c6bf; color: var(--on-neon); }
+body.dark .wiki-card-rank.rank-bronze { background: #c98a5a; border-color: #c98a5a; color: var(--on-neon); }
+
+body.dark .wiki-card-archetype {
+    background: none;
+    border: 0;
+    border-left: 3px solid var(--arch, var(--border-dark));
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.15rem 0 0.15rem 0.6rem;
+    color: var(--text);
+}
+body.dark .wiki-card-archetype .archetype-icon { display: none; }
+body.dark .wiki-card-archetype.archetype-category-offense { --arch: var(--loss); }
+body.dark .wiki-card-archetype.archetype-category-defense { --arch: #5aa9ff; }
+body.dark .wiki-card-archetype.archetype-category-stamina { --arch: var(--win); }
+body.dark .wiki-card-archetype.archetype-category-control { --arch: #b48cff; }
+body.dark .wiki-card-archetype.archetype-category-balance { --arch: var(--draw); }
+
+.wiki-card-trophies, .wiki-card-season-badges { align-items: center; gap: 0.35rem; }
+.trophy-icon { filter: none; font-size: 1rem; }
+.trophy-icon:hover { transform: none; }
+.wiki-card .achievement-icon { width: 2.25rem; height: 2.25rem; }
+
+/* Profil: Turnier- und Saisonsieger als flache Chips mit Farbkante */
+body.dark .profile-trophy,
+body.dark .season-badge {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-dark);
+    border-left: 3px solid var(--chip, var(--draw));
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.4rem 0.9rem 0.4rem 0.6rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+body.dark .profile-trophy:hover,
+body.dark .season-badge:hover { transform: none; box-shadow: none; border-color: var(--chip, var(--draw)); }
+body.dark .season-badge-tier1 { --chip: #ffc83d; }
+body.dark .season-badge-tier2 { --chip: #b9c6bf; }
+body.dark .season-badge-tier3 { --chip: #c98a5a; }
+body.dark .season-badge-tier4 { --chip: #6f8a7c; }
+body.dark .season-badge-cup { --chip: var(--neon); }
+.profile-trophy-icon .achievement-icon,
+.season-badge .achievement-icon { width: 2.25rem; height: 2.25rem; }
+.ic-skill-attack { --ic: url(icons/ui/skill-attack.svg); }
+.ic-skill-defense { --ic: url(icons/ui/skill-defense.svg); }
+.ic-skill-stamina { --ic: url(icons/ui/skill-stamina.svg); }
+.ic-skill-control { --ic: url(icons/ui/skill-control.svg); }
+.ic-skill-meta { --ic: url(icons/ui/skill-meta.svg); }
+.ic-info { --ic: url(icons/ui/info.svg); }
+.ic-chevron-left { --ic: url(icons/ui/chevron-left.svg); }
+.ic-panel { --ic: url(icons/ui/panel.svg); }
+
+/* =========================================================================
+   Bey-Profil (bey.html)
+   ========================================================================= */
+.bey-profile { max-width: 1120px; margin: 0 auto; }
+
+/* Kopfbereich */
+body.dark .bey-profile .profile-header {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+body.dark .profile-code,
+body.dark .profile-code.basic-line,
+body.dark .profile-code.unique-line,
+body.dark .profile-code.custom-line {
+    background: none;
+    border: 0;
+    border-left: 3px solid var(--neon);
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--muted);
+    padding: 0 0 0 0.7rem;
+    letter-spacing: 0.12em;
+    text-align: left;
+    width: auto;
+}
+body.dark .profile-code.unique-line { border-left-color: var(--draw); }
+body.dark .profile-code.custom-line { border-left-color: #5aa9ff; }
+.profile-trophies, .profile-season-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Arena-Auswahl: schlanke Leiste */
+body.dark #arenaPlotSelector .arena-plot-selector-container {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    justify-content: flex-start;
+    padding: 0.25rem 0 0.9rem;
+}
+
+/* Kennzahlen: drei flache Blöcke, Elo in Neon */
+body.dark .key-stats-grid { gap: 0.75rem; }
+body.dark .key-stat-card,
+body.dark .key-stats-grid > * {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--neon);
+    border-radius: 0;
+    box-shadow: none;
+}
+body.dark .key-stat-value { color: var(--neon); font-family: var(--font-display); font-weight: 900; }
+
+/* Archetyp: flacher Block statt blauer Karte */
+body.dark .archetype-container > *,
+body.dark .archetype-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--arch, var(--neon));
+    border-top-width: 1px;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.dark .archetype-container [class*="category-offense"] { --arch: var(--loss); }
+body.dark .archetype-container [class*="category-defense"] { --arch: #5aa9ff; }
+body.dark .archetype-container [class*="category-stamina"] { --arch: var(--win); }
+body.dark .archetype-container [class*="category-control"] { --arch: #b48cff; }
+body.dark .archetype-container [class*="category-balance"] { --arch: var(--draw); }
+
+/* Skill-Bars: flache Segmente, Farbe je Fertigkeit */
+body.dark .rpg-stats-container {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+}
+body.dark .rpg-stat-tile { border-radius: 0; box-shadow: none; background: var(--bg); border: 1px solid var(--line); }
+body.dark .rpg-stat-tile-fill { border-radius: 0; box-shadow: none; background-image: none !important; }
+body.dark .rpg-stat-tile-fill::after { content: none; }
+body.dark .rpg-stat-tile.attack .rpg-stat-tile-fill { background: var(--loss) !important; }
+body.dark .rpg-stat-tile.defense .rpg-stat-tile-fill { background: #5aa9ff !important; }
+body.dark .rpg-stat-tile.stamina .rpg-stat-tile-fill { background: var(--win) !important; }
+body.dark .rpg-stat-tile.control .rpg-stat-tile-fill { background: var(--draw) !important; }
+body.dark .rpg-stat-tile.meta .rpg-stat-tile-fill,
+body.dark .rpg-stat-tile.meta_impact .rpg-stat-tile-fill { background: #b48cff !important; }
+body.dark .rpg-stat-tile.filled,
+body.dark .rpg-stat-tile.partial { border-color: var(--line); box-shadow: none; }
+.rpg-stat-label-icon .ic, .rpg-stat-label .ic { font-size: 1.1em; color: var(--text); }
+.rpg-stat-info-btn { background: none; color: var(--muted); display: inline-flex; }
+.rpg-stat-value { font-family: var(--font-display); font-weight: 800; color: var(--text); }
+
+/* Statistik-Kacheln: 4 Spalten, Zahl + Label */
+body.dark #statsSection .stats-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; }
+body.dark .stats-grid .stat-card,
+body.dark .stats-grid > * {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    text-align: left;
+    padding: 0.8rem 1rem;
+}
+body.dark .stat-icon:empty { display: none; }
+body.dark .stat-value { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+body.dark .stat-label { color: var(--muted); font-size: 0.75rem; margin-top: 0.35rem; }
+
+/* -------------------------------------------------------------------------
+   Advanced-Details-Reiter + Panel
+   ------------------------------------------------------------------------- */
+.adv-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 0.65rem;
+    background: var(--neon);
+    color: var(--on-neon);
+    border: 0;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%);
+}
+.adv-tab[hidden] { display: none; }
+.adv-tab:hover { background: var(--accent-hover); }
+.adv-tab .ic { transform: rotate(90deg); }
+.adv-scrim { position: fixed; inset: 0; z-index: 950; background: rgba(0, 0, 0, 0.62); }
+.adv-scrim[hidden], .adv-drawer[hidden] { display: none; }
+.adv-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    z-index: 960;
+    width: min(760px, 100vw);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border-left: 3px solid var(--neon);
+    animation: adv-in 0.22s ease-out;
+}
+@keyframes adv-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.adv-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem 0.5rem; }
+.adv-drawer-title { margin: 0; font-size: 1.6rem; }
+.adv-close {
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--border-dark); color: var(--text); cursor: pointer;
+}
+.adv-close:hover { border-color: var(--neon); color: var(--neon); }
+.adv-tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.adv-tab-btn {
+    flex: none;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    padding: 0.7rem 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    clip-path: none;
+    white-space: nowrap;
+}
+.adv-tab-btn[hidden] { display: none; }
+.adv-tab-btn:hover { color: var(--text); }
+.adv-tab-btn.is-active { color: var(--neon); border-bottom-color: var(--neon); }
+.adv-body { flex: 1; overflow-y: auto; padding: 1.25rem; }
+.adv-panel { display: none !important; margin: 0; }
+.adv-panel.is-active { display: block !important; }
+.adv-panel > summary { display: none; }
+.adv-panel .profile-plot-container iframe,
+.adv-panel .profile-plot { height: 500px; }
+body.adv-open { overflow: hidden; }
+
+@media (max-width: 720px) {
+    .adv-tab {
+        top: auto; bottom: 1rem; right: 1rem;
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 0.8rem 1.1rem;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    }
+    .adv-tab .ic { transform: none; }
+    .adv-drawer { width: 100vw; border-left: 0; border-top: 3px solid var(--neon); }
+}
+
+/* Einheitliche Höhe aller Positions-/Verlaufsplots */
+.profile-plot-container { aspect-ratio: auto; }
+.profile-plot-container iframe { height: 500px !important; display: block; }
+.profile-plot-container img.profile-plot {
+    width: 100%;
+    height: 500px;
+    object-fit: contain;
+    background: var(--surface);
+}
+.gallery-grid img, .plot-card img, .gallery img { aspect-ratio: 4 / 3; object-fit: contain; width: 100%; height: auto; background: var(--surface); }
+
+/* ---- Matches-Tabelle: kompakt, damit alle Spalten sichtbar sind ---------- */
+#matchesTable th,
+#matchesTable td {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+#matchesTable th .sort-icon, #matchesTable th .sort-arrow { margin-left: 0.2rem; }
+#matchesTable td:nth-child(8),
+#matchesTable td:nth-child(13) { font-weight: 700; }
+#matchesTable .match-type-badge, #matchesTable [class*="type-badge"] { padding: 0.15rem 0.45rem; font-size: 0.78rem; }
+main:has(#matchesTable) { width: min(1640px, 100% - 2rem); }
+#matchesTable th, #matchesTable td { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
+#matchesTable th { letter-spacing: 0; }
+#matchesTable th { min-width: 0 !important; }
+#matchesTable th:nth-child(n+5):nth-child(-n+7),
+#matchesTable th:nth-child(n+9):nth-child(-n+12),
+#matchesTable th:nth-child(15),
+#matchesTable th:nth-child(16) { width: 56px !important; }
+#matchesTable { table-layout: auto; width: 100%; min-width: 0; }
+#matchesTable th.sortable { width: auto !important; min-width: 0 !important; }
+#matchesTable td { min-width: 0 !important; }
+#matchesTable th.sortable { padding-right: 1.3rem; }
+#matchesTable .rounds-toggle, #matchesTable [class*="rounds-toggle"], #matchesTable button {
+    background: transparent;
+    color: var(--neon);
+    border: 1px solid var(--border-dark);
+    border-radius: 0;
+    width: 2rem; height: 2rem; padding: 0;
+    clip-path: none;
+}
+#matchesTable button:hover { background: var(--neon); color: var(--on-neon); border-color: var(--neon); }
+
+/* ---- Saisontabellen: Standard kompakt, erweiterte Spalten auf Wunsch ----- */
+.league-table:not(.show-adv) .adv-col { display: none; }
+.table-adv-toggle {
+    margin-left: auto;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-dark);
+    border-radius: 0;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    clip-path: none;
+    cursor: pointer;
+}
+.table-adv-toggle:hover { border-color: var(--neon); color: var(--neon); }
+.table-adv-toggle.is-on { background: var(--neon); border-color: var(--neon); color: var(--on-neon) !important; }
+.league-table th, .league-table td { padding: 0.55rem 0.5rem; }
+.league-table .bey-name { min-width: 8rem; }
+body.dark .stats-grid .stat-value, body.dark .stats-grid .stat-label { text-align: left; display: block; }

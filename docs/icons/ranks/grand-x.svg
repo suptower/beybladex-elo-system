@@ -1,17 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grand X tier">
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffe9a0"/>
-      <stop offset="55%" stop-color="#f0b030"/>
-      <stop offset="100%" stop-color="#7a4a00"/>
-    </linearGradient>
-    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2a2f4a"/>
-      <stop offset="100%" stop-color="#12152a"/>
-    </linearGradient>
-  </defs>
-  <path d="M32 3 L57 11 V32 C57 47 46 57 32 62 C18 57 7 47 7 32 V11 Z" fill="url(#body)" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M32 9 L51 15 V32 C51 43 43 51 32 55 C21 51 13 43 13 32 V15 Z" fill="url(#face)" stroke="#ffe9a0" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>
-  <path d="M19 19 L45 45 M45 19 L19 45" stroke="#ffd35a" stroke-width="7" stroke-linecap="round"/><path d="M19 19 L45 45 M45 19 L19 45" stroke="#fff6cc" stroke-width="2.2" stroke-linecap="round"/><path d="M32 12 L33.6 16.4 L38 18 L33.6 19.6 L32 24 L30.4 19.6 L26 18 L30.4 16.4 Z" fill="#fff6cc"/>
-  <path d="M32 3 L57 11 V20 C46 15 38 13 32 13 C26 13 18 15 7 20 V11 Z" fill="#fff" opacity="0.18"/>
+<path d="M10 4H46L54 12V44L32 60L10 44Z" fill="#a6ff00"/>
+<path d="M14 8H44.5L50 13.5V42.5L32 55L14 42.5Z" fill="none" stroke="#050807" stroke-opacity="0.35" stroke-width="1.5"/>
+<path d="M20 16L44 44M44 16L20 44" stroke="#050807" stroke-width="8"/>
 </svg>

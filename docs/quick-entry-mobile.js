@@ -45,7 +45,7 @@ function enterFullscreenMatch(matchIndex) {
                              onerror="this.style.display='none'">
                         <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyA)}</span>
                     ` : `
-                        <span class="fullscreen-bey-picker-placeholder">📸 Tap to Select Bey</span>
+                        <span class="fullscreen-bey-picker-placeholder">Tap to Select Bey</span>
                     `}
                 </button>
             </div>
@@ -57,7 +57,7 @@ function enterFullscreenMatch(matchIndex) {
                     <span class="fullscreen-score-separator">:</span>
                     <div class="fullscreen-score-value score-b ${match.winner === 'B' ? 'score-winner' : ''}">${match.scoreB}</div>
                 </div>
-                ${isComplete ? `<div class="fullscreen-winner-display">🏆 Winner: ${match.winner === 'A' ? match.beyA : match.beyB}</div>` : ''}
+                ${isComplete ? `<div class="fullscreen-winner-display">Winner: ${match.winner === 'A' ? match.beyA : match.beyB}</div>` : ''}
             </div>
             
             <!-- Bey B Selection -->
@@ -71,7 +71,7 @@ function enterFullscreenMatch(matchIndex) {
                              onerror="this.style.display='none'">
                         <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyB)}</span>
                     ` : `
-                        <span class="fullscreen-bey-picker-placeholder">📸 Tap to Select Bey</span>
+                        <span class="fullscreen-bey-picker-placeholder">Tap to Select Bey</span>
                     `}
                 </button>
             </div>
@@ -82,7 +82,7 @@ function enterFullscreenMatch(matchIndex) {
             <!-- Rounds Section -->
             <div class="fullscreen-rounds-section">
                 <div class="fullscreen-rounds-header">
-                    ⚔️ Rounds (${match.rounds?.length || 0})
+                    Rounds (${match.rounds?.length || 0})
                 </div>
                 
                 ${match.beyA && match.beyB ? renderFullscreenQuickAddButtons(matchIndex, match) : '<div style="padding: 1rem; text-align: center; color: var(--text-light);">Select both Beys to add rounds</div>'}
@@ -156,11 +156,11 @@ function renderFullscreenQuickAddButtons(matchIndex, match) {
             ${Object.values(FINISH_TYPES).map(finish => `
                 <button class="fullscreen-quick-add-btn" onclick="handleFullscreenRoundClick(this, ${matchIndex}, 'A', '${finish.id}');">
                     <span class="btn-player">${beyAName}</span>
-                    <span class="btn-finish">${finish.emoji} ${finish.label}</span>
+                    <span class="btn-finish">${finishIcon(finish.id)} ${finish.label}</span>
                 </button>
                 <button class="fullscreen-quick-add-btn" onclick="handleFullscreenRoundClick(this, ${matchIndex}, 'B', '${finish.id}');">
                     <span class="btn-player">${beyBName}</span>
-                    <span class="btn-finish">${finish.emoji} ${finish.label}</span>
+                    <span class="btn-finish">${finishIcon(finish.id)} ${finish.label}</span>
                 </button>
             `).join('')}
         </div>
@@ -205,7 +205,7 @@ function renderFullscreenRoundsList(match, matchIndex) {
                 <span class="round-number">R${roundIndex + 1}</span>
                 <span class="round-winner">${escapeHtml(winnerLabel)}</span>
                 <span class="round-finish">${escapeHtml(finishType.label)}</span>
-                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex}); updateFullscreenRounds(${matchIndex});">×</button>
+                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex}); updateFullscreenRounds(${matchIndex});" aria-label="Remove round"><i class="ic ic-close" aria-hidden="true"></i></button>
             </div>
         `;
     }).join('');
@@ -246,7 +246,7 @@ function openBeyPicker(matchIndex, player) {
         <div class="bey-picker-modal">
             <div class="bey-picker-header">
                 <h3 class="bey-picker-title">Select Bey for Player ${player}</h3>
-                <button class="bey-picker-close" onclick="closeBeyPicker()"></button>
+                <button class="bey-picker-close" onclick="closeBeyPicker()" aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
             </div>
             <div class="bey-picker-search">
                 <input 

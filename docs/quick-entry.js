@@ -38,12 +38,17 @@ function shuffleArray(array) {
 // FINISH TYPES (for round-level data)
 // ============================================
 const FINISH_TYPES = {
-    SPIN: { id: 'spin', label: 'Spin', points: 1, emoji: '🔄' },
-    BURST: { id: 'burst', label: 'Burst', points: 2, emoji: '💥' },
-    POCKET: { id: 'pocket', label: 'Pocket', points: 2, emoji: '🎯' },
-    STADIUM_EXIT: { id: 'stadium_exit', label: 'Stadium Exit', points: 2, emoji: '🥏' },
-    EXTREME: { id: 'extreme', label: 'Extreme', points: 3, emoji: '⚡' }
+    SPIN: { id: 'spin', label: 'Spin', points: 1 },
+    BURST: { id: 'burst', label: 'Burst', points: 2 },
+    POCKET: { id: 'pocket', label: 'Pocket', points: 2 },
+    STADIUM_EXIT: { id: 'stadium_exit', label: 'Stadium Exit', points: 2 },
+    EXTREME: { id: 'extreme', label: 'Extreme', points: 3 }
 };
+
+// Icon (docs/icons/ui/<name>.svg via CSS mask, siehe design.css .ic) for a finish type id.
+function finishIcon(id) {
+    return '<i class="ic ic-' + String(id).replace(/_/g, '-') + '" aria-hidden="true"></i>';
+}
 
 // Fallback image for missing bey images (SVG placeholder)
 const BEY_IMAGE_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23444'/%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' fill='white' font-size='40'%3E?%3C/text%3E%3C/svg%3E";
@@ -998,7 +1003,7 @@ function updateMatchRowOnly(matchIndex) {
         if (roundsBtn) {
             const hasRounds = match.rounds && match.rounds.length > 0;
             roundsBtn.classList.toggle('has-rounds', hasRounds);
-            roundsBtn.querySelector('.rounds-count').textContent = `⚔️${match.rounds?.length || 0}`;
+            roundsBtn.querySelector('.rounds-count').innerHTML = `<i class="ic ic-rounds" aria-hidden="true"></i>${match.rounds?.length || 0}`;
         }
         
         // Update row class
@@ -1038,7 +1043,7 @@ function updateMatchRowOnly(matchIndex) {
             cardWinner.innerHTML = renderWinnerIndicator(match);
         }
         if (roundsToggle) {
-            roundsToggle.innerHTML = `⚔️ Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>`;
+            roundsToggle.innerHTML = `Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>`;
         }
         
         // Update card completion state
@@ -1535,7 +1540,7 @@ function renderRoundsList(match, matchIndex) {
                 <span class="round-number">R${round.roundIndex + 1}</span>
                 <span class="round-winner">${escapeHtml(winnerLabel)}</span>
                 <span class="round-finish">${escapeHtml(finishType.label)}</span>
-                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex})" title="Remove round">×</button>
+                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex})" aria-label="Remove round" title="Remove round"><i class="ic ic-close" aria-hidden="true"></i></button>
             </div>
         `;
     }).join('');
@@ -1550,19 +1555,19 @@ function renderQuickAddButtons(matchIndex, match) {
         <div class="quick-add-rounds">
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyAName} wins:</span>
-                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)"></button>
-                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)"></button>
-                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)"></button>
-                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)"></button>
-                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)"></button>
+                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)">${finishIcon('spin')}<span class="qa-name">Spin</span><span class="qa-pts">+1</span></button>
+                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)">${finishIcon('burst')}<span class="qa-name">Burst</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)">${finishIcon('pocket')}<span class="qa-name">Pocket</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)">${finishIcon('stadium_exit')}<span class="qa-name">Stadium Exit</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)">${finishIcon('extreme')}<span class="qa-name">Extreme</span><span class="qa-pts">+3</span></button>
             </div>
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyBName} wins:</span>
-                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)"></button>
-                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)"></button>
-                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)"></button>
-                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)"></button>
-                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)"></button>
+                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)">${finishIcon('spin')}<span class="qa-name">Spin</span><span class="qa-pts">+1</span></button>
+                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)">${finishIcon('burst')}<span class="qa-name">Burst</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)">${finishIcon('pocket')}<span class="qa-name">Pocket</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)">${finishIcon('stadium_exit')}<span class="qa-name">Stadium Exit</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)">${finishIcon('extreme')}<span class="qa-name">Extreme</span><span class="qa-pts">+3</span></button>
             </div>
         </div>
     `;
@@ -1606,44 +1611,44 @@ function renderSeasonFields(matchIndex, match) {
     const fmt = getSeasonFormat(seasonId);
 
     // Build Tier / Group / Stage options and label based on matchType
-    let tierLabel = '🎯 Tier';
+    let tierLabel = 'Tier';
     let tierOptions = '';
     let isTierDisabled = false;
 
     if (isSeasonMatch) {
-        tierLabel = '🎯 Tier';
+        tierLabel = 'Tier';
         const tierNumbers = Array.from({length: fmt.tiers}, (_, i) => String(i + 1));
         tierOptions = ['', ...tierNumbers].map(tKey =>
             `<option value="${tKey}" ${tier === tKey ? 'selected' : ''}>${tKey ? `Tier ${tKey}` : '—'}</option>`
         ).join('');
     } else if (isChallengeGroup) {
-        tierLabel = '🎯 Group';
+        tierLabel = 'Group';
         tierOptions = ['', ...fmt.challengeGroups].map(gKey =>
             `<option value="${gKey}" ${tier.toUpperCase() === gKey ? 'selected' : ''}>${gKey ? `Group ${gKey}` : '—'}</option>`
         ).join('');
     } else if (isChallengeFinal) {
-        tierLabel = '🎯 Stage';
+        tierLabel = 'Stage';
         tierOptions = `<option value="final" selected>Finals</option>`;
     } else if (isRelegation) {
-        tierLabel = '🎯 Playoff';
+        tierLabel = 'Playoff';
         tierOptions = `
             <option value="" ${tier === '' ? 'selected' : ''}>—</option>
             <option value="1" ${tier === '1' ? 'selected' : ''}>T1 Playoff (T1#7 vs T2#2)</option>
             <option value="2" ${tier === '2' ? 'selected' : ''}>T2 Playoff (T2#6 vs T3#3)</option>
         `;
     } else {
-        tierLabel = '🎯 Tier';
+        tierLabel = 'Tier';
         tierOptions = `<option value="">—</option>`;
         isTierDisabled = true;
     }
 
     // Build Matchday / Round options and label based on matchType
-    let matchdayLabel = '📆 Matchday';
+    let matchdayLabel = 'Matchday';
     let matchdayOptions = '';
     let isMatchdayDisabled = false;
 
     if (isSeasonMatch) {
-        matchdayLabel = '📆 Matchday';
+        matchdayLabel = 'Matchday';
         if (fmt.rulesVersion === 4) {
             matchdayOptions = ['', ...Array.from({length: 10}, (_, i) => i + 1)].map(mdKey => {
                 if (mdKey === '') return `<option value="">—</option>`;
@@ -1656,13 +1661,13 @@ function renderSeasonFields(matchIndex, match) {
             ).join('');
         }
     } else if (isChallengeGroup || isChallengeFinal) {
-        matchdayLabel = '📆 Round';
+        matchdayLabel = 'Round';
         const totalRounds = isChallengeGroup ? fmt.challengeGroupRounds : fmt.challengeFinalRounds;
         matchdayOptions = ['', ...Array.from({length: totalRounds}, (_, i) => i + 1)].map(rKey =>
             `<option value="${rKey}" ${String(matchday) === String(rKey) ? 'selected' : ''}>${rKey === '' ? '—' : `Round ${rKey}`}</option>`
         ).join('');
     } else {
-        matchdayLabel = '📆 Matchday';
+        matchdayLabel = 'Matchday';
         matchdayOptions = `<option value="">—</option>`;
         isMatchdayDisabled = true;
     }
@@ -1674,8 +1679,8 @@ function renderSeasonFields(matchIndex, match) {
                 <select class="season-field-select" onchange="updateMatchType(${matchIndex}, this.value)" data-match="${matchIndex}">
                     <option value="exhibition" ${matchType === 'exhibition' ? 'selected' : ''}>Exhibition</option>
                     <option value="season" ${matchType === 'season' ? 'selected' : ''}>Season League</option>
-                    <option value="challenge_group" ${matchType === 'challenge_group' ? 'selected' : ''}>⚡ Challenge League (Group)</option>
-                    <option value="challenge_final" ${matchType === 'challenge_final' ? 'selected' : ''}>🏆 Challenge League (Final)</option>
+                    <option value="challenge_group" ${matchType === 'challenge_group' ? 'selected' : ''}>Challenge League (Group)</option>
+                    <option value="challenge_final" ${matchType === 'challenge_final' ? 'selected' : ''}>Challenge League (Final)</option>
                     <option value="relegation" ${matchType === 'relegation' ? 'selected' : ''}>Relegation Match</option>
                     <option value="qualification" ${matchType === 'qualification' ? 'selected' : ''}>Qualification Tournament</option>
                     <option value="season_cup" ${matchType === 'season_cup' ? 'selected' : ''}>Season Cup</option>
@@ -1684,9 +1689,9 @@ function renderSeasonFields(matchIndex, match) {
             <div class="season-field-group">
                 <label class="season-field-label">Arena</label>
                 <select class="season-field-select" onchange="updateArena(${matchIndex}, this.value)" data-match="${matchIndex}">
-                    <option value="Xtreme" ${arena === 'Xtreme' ? 'selected' : ''}>⚡ Xtreme Stadium</option>
-                    <option value="DropAttack" ${arena === 'DropAttack' ? 'selected' : ''}>🎯 Drop Attack Beystadium</option>
-                    <option value="DoubleXtreme" ${arena === 'DoubleXtreme' ? 'selected' : ''}>💢 Double Xtreme Stadium</option>
+                    <option value="Xtreme" ${arena === 'Xtreme' ? 'selected' : ''}>Xtreme Stadium</option>
+                    <option value="DropAttack" ${arena === 'DropAttack' ? 'selected' : ''}>Drop Attack Beystadium</option>
+                    <option value="DoubleXtreme" ${arena === 'DoubleXtreme' ? 'selected' : ''}>Double Xtreme Stadium</option>
                 </select>
             </div>
             <div class="season-field-group ${needsSeasonId ? '' : 'field-disabled'}">
@@ -1756,10 +1761,10 @@ function renderMatchTable() {
                 <td class="col-actions">
                     <div class="row-actions">
                         <button class="row-action-btn rounds-btn ${hasRounds ? 'has-rounds' : ''}" onclick="toggleRoundsPanel(${index})" title="Rounds (${match.rounds?.length || 0})">
-                            <span class="rounds-count">⚔️${match.rounds?.length || 0}</span>
+                            <span class="rounds-count"><i class="ic ic-rounds" aria-hidden="true"></i>${match.rounds?.length || 0}</span>
                         </button>
-                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen"></button>
-                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete"></button>
+                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen"><i class="ic ic-fullscreen" aria-hidden="true"></i></button>
+                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete"><i class="ic ic-delete" aria-hidden="true"></i></button>
                     </div>
                 </td>
             </tr>
@@ -1774,11 +1779,11 @@ function renderMatchTable() {
                         <div class="rounds-panel-header">
                             <h4>Rounds for Match ${match.matchNumber}</h4>
                             <div class="finish-legend">
-                                <span>🔄 Spin (+1)</span>
-                                <span>💥 Burst (+2)</span>
-                                <span>🎯 Pocket (+2)</span>
-                                <span>🥏 Stadium Exit (+2)</span>
-                                <span>⚡ Extreme (+3)</span>
+                                <span>${finishIcon('spin')} Spin (+1)</span>
+                                <span>${finishIcon('burst')} Burst (+2)</span>
+                                <span>${finishIcon('pocket')} Pocket (+2)</span>
+                                <span>${finishIcon('stadium_exit')} Stadium Exit (+2)</span>
+                                <span>${finishIcon('extreme')} Extreme (+3)</span>
                             </div>
                         </div>
                         ${renderSeasonFields(index, match)}
@@ -1844,7 +1849,7 @@ function renderMatchCards() {
                 ${renderAnalysisPanel(index, 'cardAnalysisPanel')}
                 <div class="match-card-rounds">
                     <div class="rounds-toggle" onclick="toggleCardRounds(${index})">
-                        ⚔️ Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>
+                        Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>
                     </div>
                     <div class="card-rounds-panel" id="cardRoundsPanel_${index}" style="display: none;">
                         ${renderSeasonFields(index, match)}
@@ -2016,7 +2021,7 @@ function renderBeySelect(selectedBey, matchIndex, player) {
         }).join('');
         
         optionsHtml = `
-            <optgroup label="⭐ ${escapeHtml(groupInfo.title)}">
+            <optgroup label="${escapeHtml(groupInfo.title)}">
                 ${groupOptions}
             </optgroup>
             <optgroup label="All Other Beys">
@@ -2046,9 +2051,9 @@ function renderArenaSelect(selectedArena, matchIndex) {
         <select class="arena-select has-value" 
                 onchange="updateArena(${matchIndex}, this.value)"
                 data-match="${matchIndex}">
-            <option value="Xtreme" ${selectedArena === 'Xtreme' ? 'selected' : ''}>⚡ Xtreme</option>
-            <option value="DropAttack" ${selectedArena === 'DropAttack' ? 'selected' : ''}>🎯 Drop Attack</option>
-            <option value="DoubleXtreme" ${selectedArena === 'DoubleXtreme' ? 'selected' : ''}>⚡⚡ Double Xtreme</option>
+            <option value="Xtreme" ${selectedArena === 'Xtreme' ? 'selected' : ''}>Xtreme</option>
+            <option value="DropAttack" ${selectedArena === 'DropAttack' ? 'selected' : ''}>Drop Attack</option>
+            <option value="DoubleXtreme" ${selectedArena === 'DoubleXtreme' ? 'selected' : ''}>Double Xtreme</option>
         </select>
     `;
 }
@@ -2089,11 +2094,11 @@ function showAutoSaveStatus() {
     const icon = document.getElementById('autoSaveIcon');
     const text = document.getElementById('autoSaveStatus');
     
-    if (icon) icon.textContent = '✓';
+    if (icon) icon.innerHTML = '<i class="ic ic-check" aria-hidden="true"></i>';
     if (text) text.textContent = 'Saved';
     
     setTimeout(() => {
-        if (icon) icon.textContent = '💾';
+        if (icon) icon.innerHTML = '<i class="ic ic-save" aria-hidden="true"></i>';
         if (text) text.textContent = 'Auto-saved';
     }, 1500);
 }

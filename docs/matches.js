@@ -134,19 +134,19 @@ const FINISH_TYPE_STYLES = {
 
 // Match type styling configuration
 const MATCH_TYPE_STYLES = {
-    exhibition: { color: '#6b7280', bgColor: 'rgba(107, 114, 128, 0.15)', label: 'Exhibition', icon: '⚔️' },
-    season: { color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.15)', label: 'Season', icon: '🏆' },
-    relegation: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Relegation', icon: '⚠️' },
-    season_cup: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Season Cup', icon: '🏅' },
-    season_cup_quarter: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Quarter-Final', icon: '🏅' },
-    season_cup_semi: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Semi-Final', icon: '🏅' },
-    season_cup_final: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Final', icon: '🏅' },
-    qualification: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Qualification', icon: '💰' },
-    tournament: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Tournament', icon: '🏟️' },
-    tournament_ro16: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Round of 16', icon: '🏟️' },
-    tournament_quarter: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Quarter-Final', icon: '🏟️' },
-    tournament_semi: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Semi-Final', icon: '🏟️' },
-    tournament_final: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Final', icon: '🏟️' }
+    exhibition: { color: '#6b7280', bgColor: 'rgba(107, 114, 128, 0.15)', label: 'Exhibition', icon: '' },
+    season: { color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.15)', label: 'Season', icon: '' },
+    relegation: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Relegation', icon: '' },
+    season_cup: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Season Cup', icon: '' },
+    season_cup_quarter: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Quarter-Final', icon: '' },
+    season_cup_semi: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Semi-Final', icon: '' },
+    season_cup_final: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Final', icon: '' },
+    qualification: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Qualification', icon: '' },
+    tournament: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Tournament', icon: '' },
+    tournament_ro16: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Round of 16', icon: '' },
+    tournament_quarter: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Quarter-Final', icon: '' },
+    tournament_semi: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Semi-Final', icon: '' },
+    tournament_final: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Final', icon: '' }
 };
 
 // Helper function to create match type badge
@@ -875,9 +875,9 @@ function displayMatches() {
         let metadataHtml = '';
         if (match.seasonId || match.tier || match.matchday) {
             const metaParts = [];
-            if (match.seasonId) metaParts.push(`<span class="meta-item">⚔️ ${match.seasonId}</span>`);
-            if (match.tier) metaParts.push(`<span class="meta-item">🏆Tier ${formatTier(match.tier)}</span>`);
-            if (match.matchday) metaParts.push(`<span class="meta-item">📅 Matchday ${formatMatchday(match.matchday)}</span>`);
+            if (match.seasonId) metaParts.push(`<span class="meta-item">${match.seasonId}</span>`);
+            if (match.tier) metaParts.push(`<span class="meta-item">Tier ${formatTier(match.tier)}</span>`);
+            if (match.matchday) metaParts.push(`<span class="meta-item">Matchday ${formatMatchday(match.matchday)}</span>`);
             metadataHtml = `<div class="card-metadata">${metaParts.join(' ')}</div>`;
         }
 

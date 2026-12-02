@@ -101,20 +101,20 @@
             </div>
             
             <!-- RPG Stats Section -->
-            <details class="profile-section-details" id="rpgStatsSection" style="display: none;" open>
-                <summary class="section-summary">Skill Bars</summary>
+            <section class="profile-section" id="rpgStatsSection" style="display: none;">
+                <h3 class="section-title">Skill Bars</h3>
                 <div id="rpgStatsContainer" class="rpg-stats-container">
                     <!-- RPG stat bars will be dynamically added -->
                 </div>
-            </details>
+            </section>
             
-            <!-- Stats Section (collapsible) -->
-            <details class="profile-section-details">
-                <summary class="section-summary">Statistics</summary>
+            <!-- Statistics (always visible) -->
+            <section class="profile-section" id="statsSection">
+                <h3 class="section-title">Statistics</h3>
                 <div id="statsGrid" class="stats-grid">
                     <!-- Stats will be dynamically added -->
                 </div>
-            </details>
+            </section>
             
             <!-- Advanced Stats Section (collapsible) -->
             <details class="profile-section-details" id="advancedStatsSection" style="display: none;">
@@ -321,6 +321,20 @@
     </div>
 </main>
 
+<!-- Advanced Details: seitlicher Reiter + Panel (Sektionen werden per JS hierher verschoben) -->
+<button type="button" id="advTab" class="adv-tab" aria-controls="advDrawer" aria-expanded="false" hidden>
+    <i class="ic ic-panel" aria-hidden="true"></i><span>Advanced Details</span>
+</button>
+<div id="advScrim" class="adv-scrim" hidden></div>
+<aside id="advDrawer" class="adv-drawer" role="dialog" aria-modal="true" aria-label="Advanced details" hidden>
+    <header class="adv-drawer-head">
+        <h2 class="adv-drawer-title">Advanced Details</h2>
+        <button type="button" id="advClose" class="adv-close" aria-label="Close advanced details"><i class="ic ic-close" aria-hidden="true"></i></button>
+    </header>
+    <div id="advTabs" class="adv-tabs" role="tablist"></div>
+    <div id="advBody" class="adv-body"></div>
+</aside>
+
 <!-- Footer loaded dynamically from footer.html -->
 <div id="site-footer"></div>
 
@@ -328,9 +342,128 @@
 <script defer src="footer-loader.js"></script>
 
 <script>
+
+// ---------------------------------------------------------------------------
+// Advanced Details drawer: moves the heavy sections (history plots, advanced stats,
+// matchups ...) out of the page flow into a side panel that opens on demand.
+// Each section keeps its id, so the existing render functions keep working.
+// ---------------------------------------------------------------------------
+const ADV_PANELS = [
+    ['plotSection', 'Elo History'],
+    ['positionPlotSection', 'Position'],
+    ['kfactorPlotSection', 'Form'],
+    ['advancedStatsSection', 'Advanced Stats'],
+    ['scoreDistSection', 'Scores'],
+    ['finishTypeDistSection', 'Finishes'],
+    ['historySection', 'Timeline'],
+    ['countersSection', 'Matchups'],
+    ['seasonSection', 'Seasons'],
+    ['xpHistorySection', 'XP']
+];
+
+function setupAdvancedDrawer() {
+    const drawer = document.getElementById('advDrawer');
+    const tabBtn = document.getElementById('advTab');
+    const scrim = document.getElementById('advScrim');
+    const tabs = document.getElementById('advTabs');
+    const body = document.getElementById('advBody');
+    if (!drawer || !tabBtn || !tabs || !body) return;
+
+    let active = null;
+    const panels = [];
+
+    function adopt(id, label, el) {
+        const prev = panels.findIndex(p => p.id === id);
+        if (prev >= 0) {
+            panels[prev].btn.remove();
+            panels.splice(prev, 1);
+        }
+        if (el.tagName === 'DETAILS') el.open = true;
+        el.classList.add('adv-panel');
+        body.appendChild(el);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'adv-tab-btn';
+        btn.setAttribute('role', 'tab');
+        btn.textContent = label;
+        btn.hidden = true;
+        btn.addEventListener('click', () => activate(id));
+        tabs.appendChild(btn);
+        const panel = { id, el, btn };
+        panels.push(panel);
+        new MutationObserver(() => refresh()).observe(el, { attributes: true, attributeFilter: ['style'] });
+        if (typeof refresh === 'function') refresh();
+    }
+
+    ADV_PANELS.forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        if (el) adopt(id, label, el);
+    });
+    window.__advAdopt = adopt;
+
+    function available(p) {
+        return p.el.style.display !== 'none';
+    }
+
+    function activate(id) {
+        active = id;
+        panels.forEach(p => {
+            const on = p.id === id;
+            p.el.classList.toggle('is-active', on);
+            p.btn.classList.toggle('is-active', on);
+            p.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        // Charts/iframes created while hidden need a layout pass once visible.
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    }
+
+    function refresh() {
+        let first = null;
+        panels.forEach(p => {
+            const ok = available(p);
+            p.btn.hidden = !ok;
+            if (ok && !first) first = p.id;
+        });
+        tabBtn.hidden = !first;
+        const current = panels.find(p => p.id === active);
+        if (!current || !available(current)) {
+            if (first) activate(first);
+            else active = null;
+        }
+    }
+
+    function setOpen(open) {
+        drawer.hidden = !open;
+        scrim.hidden = !open;
+        tabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('adv-open', open);
+        if (open) {
+            refresh();
+            window.dispatchEvent(new Event('resize'));
+            document.getElementById('advClose').focus();
+        } else {
+            tabBtn.focus();
+        }
+    }
+
+    tabBtn.addEventListener('click', () => setOpen(drawer.hidden));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.getElementById('advClose').addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+    });
+    refresh();
+    // Sections are shown/hidden asynchronously by the render functions.
+    window.__advRefresh = refresh;
+}
+
+document.addEventListener('DOMContentLoaded', setupAdvancedDrawer);
+
 // Get bey name from URL parameter
 const params = new URLSearchParams(window.location.search);
-const beyName = params.get('name');
+// The URL may carry the full product name ("DranSword 3-60F", as linked from the wiki);
+// leaderboards, matches and plots are keyed by the blade name, so it is resolved after loading.
+let beyName = params.get('name');
 
 // Data storage
 let beyData = null;
@@ -429,6 +562,7 @@ async function loadData() {
         const beys = await beyResponse.json();
         allBeysData = beys;
         beyData = findBeyByName(beys, beyName);
+        if (beyData && beyData.blade) beyName = beyData.blade;
         
         // Load leaderboard data (arena-specific for stats display)
         try {
@@ -1097,32 +1231,32 @@ function renderXpHistorySection() {
             : Math.round(streakPctRaw);
         // only push parts that have a non-zero value to avoid clutter (except for base and result bonus as these are always non-zero)
         const parts = [
-            `🎮${Number(s.base_xp || 0).toFixed(0)}`,
-            `🏆${Number(s.result_bonus || 0).toFixed(0)}`
+            `Base ${Number(s.base_xp || 0).toFixed(0)}`,
+            `Result ${Number(s.result_bonus || 0).toFixed(0)}`
         ];
         if (s.performance_bonus > 0) {
-            parts.push(`📈${Number(s.performance_bonus || 0).toFixed(1)}`)
+            parts.push(`Perf ${Number(s.performance_bonus || 0).toFixed(1)}`)
         }
         if (s.high_stakes_bonus > 0) {
-            parts.push(`🔥${Number(s.high_stakes_bonus || 0).toFixed(1)}`);
+            parts.push(`HighStakes ${Number(s.high_stakes_bonus || 0).toFixed(1)}`);
         }
         if (s.match_length_bonus > 0) {
-            parts.push(`⏱️${Number(s.match_length_bonus || 0).toFixed(1)}`);
+            parts.push(`Length ${Number(s.match_length_bonus || 0).toFixed(1)}`);
         }
         if (s.season_matchday_xp) {
-            parts.push(`🏟️${Number(s.season_matchday_xp ?? 0).toFixed(0)}`);
+            parts.push(`Season ${Number(s.season_matchday_xp ?? 0).toFixed(0)}`);
         }
         if (s.qualification_xp) {
-            parts.push(`💰${Number(s.qualification_xp ?? 0).toFixed(0)}`);
+            parts.push(`Qual ${Number(s.qualification_xp ?? 0).toFixed(0)}`);
         }
         if (s.season_cup_xp) {
-            parts.push(`🏅${Number(s.season_cup_xp ?? 0).toFixed(0)}`);
+            parts.push(`Cup ${Number(s.season_cup_xp ?? 0).toFixed(0)}`);
         }
         if (s.tournament_match_xp) {
-            parts.push(`🎯${Number(s.tournament_match_xp ?? 0).toFixed(0)}`);
+            parts.push(`Tourn ${Number(s.tournament_match_xp ?? 0).toFixed(0)}`);
         }
         if (streakPct > 0) {
-            parts.push(`⚡${streakPct}%(${Number(s.win_streak || 0)})`);
+            parts.push(`Streak ${streakPct}%(${Number(s.win_streak || 0)})`);
         }
         const prestigeMultiplier = Number(s.prestige_multiplier || 0);
         if (prestigeMultiplier && prestigeMultiplier !== 1) {
@@ -1138,17 +1272,17 @@ function renderXpHistorySection() {
         <summary class="section-summary">XP History</summary>
         <div class="profile-section-content" style="padding: 12px 16px;">
             <div class="xp-history-calc-legend">
-                <span><b>🎮</b> Base</span>
-                <span><b>🏆</b> Result</span>
-                <span><b>📈</b> Perf</span>
-                <span><b>🔥</b> High-Stakes</span>
-                <span><b>⏱️</b> Length</span>
-                <span><b>⚡</b> Streak % (count)</span>
-                <span><b>🏟️</b> Season</span>
-                <span><b>💰</b> Qualification</span>
-                <span><b>🏅</b> Season Cup</span>
-                <span><b>🎯</b> Tournament</span>
-                <span><b>⭐</b> Prestige</span>
+                <span><b>Base</b></span>
+                <span><b>Result</b></span>
+                <span><b>Perf</b></span>
+                <span><b>High-Stakes</b></span>
+                <span><b>Length</b></span>
+                <span><b>Streak % (count)</b></span>
+                <span><b>Season</b></span>
+                <span><b>Qualification</b></span>
+                <span><b>Season Cup</b></span>
+                <span><b>Tournament</b></span>
+                <span><b>Prestige</b></span>
             </div>
             <div style="overflow-x:auto;">
                 <table class="advanced-table" style="width:100%;">
@@ -1193,10 +1327,10 @@ function renderXpHistorySection() {
                                     ? '<span class="tier-badge-subtle">Season End</span>'
                                     : '<span class="tier-badge-subtle">XP Event</span>');
                             const sourceText = r.type === 'tournament'
-                                ? `🏆 ${escapeHtml(r.source)}`
+                                ? escapeHtml(r.source)
                                 : (r.type === 'season_end'
-                                    ? `📅 ${escapeHtml(r.source)}`
-                                    : `🎯 ${escapeHtml(r.source)}`);
+                                    ? escapeHtml(r.source)
+                                    : escapeHtml(r.source));
                             const oppOrTier = r.type === 'season_end'
                                 ? `<span class="tier-badge-subtle">${String(d.tier || 'all').toLowerCase() === 'all' ? 'All Tiers' : `Tier ${escapeHtml(d.tier)}`}</span>`
                                 : '—';
@@ -1216,9 +1350,8 @@ function renderXpHistorySection() {
         </div>
     `;
 
-    const historySection = document.getElementById('historySection');
-    if (historySection && historySection.parentNode === profileContent) {
-        profileContent.insertBefore(section, historySection);
+    if (window.__advAdopt) {
+        window.__advAdopt('xpHistorySection', 'XP', section);
     } else {
         profileContent.appendChild(section);
     }
@@ -1306,11 +1439,11 @@ function renderRpgStats() {
     
     // Define stat configurations with icons and display names
     const statConfig = {
-        attack: { icon: '⚔️', name: 'Attack', desc: 'Offensive pressure and high-impact scoring' },
-        defense: { icon: '🛡️', name: 'Defense', desc: 'Ability to resist high-impact losses' },
-        stamina: { icon: '💪', name: 'Stamina', desc: 'Endurance and spin finish performance' },
-        control: { icon: '🎯', name: 'Control', desc: 'Consistency and match flow stability' },
-        meta_impact: { icon: '⭐', name: 'Meta', desc: 'Competitive relevance and meta influence' }
+        attack: { icon: '<i class=\"ic ic-skill-attack\" aria-hidden=\"true\"></i>', name: 'Attack', desc: 'Offensive pressure and high-impact scoring' },
+        defense: { icon: '<i class=\"ic ic-skill-defense\" aria-hidden=\"true\"></i>', name: 'Defense', desc: 'Ability to resist high-impact losses' },
+        stamina: { icon: '<i class=\"ic ic-skill-stamina\" aria-hidden=\"true\"></i>', name: 'Stamina', desc: 'Endurance and spin finish performance' },
+        control: { icon: '<i class=\"ic ic-skill-control\" aria-hidden=\"true\"></i>', name: 'Control', desc: 'Consistency and match flow stability' },
+        meta_impact: { icon: '<i class=\"ic ic-skill-meta\" aria-hidden=\"true\"></i>', name: 'Meta', desc: 'Competitive relevance and meta influence' }
     };
     
     // Sub-metric display names for tooltips
@@ -1462,7 +1595,7 @@ function renderRpgStats() {
                 <div class="rpg-stat-label">
                     <span class="rpg-stat-label-icon">${config.icon}</span>
                     <span>${config.name}</span>
-                    <span class="rpg-stat-info-btn" title="Click to see calculation details">ℹ️</span>
+                    <span class="rpg-stat-info-btn" title="Click to see calculation details"><i class="ic ic-info" aria-hidden="true"></i></span>
                 </div>
                 <div class="rpg-stat-bar-container">
                     <div class="rpg-stat-tiles">
@@ -1519,15 +1652,15 @@ function renderStats() {
     
     // Define stats to display (ELO and Power Index are shown in key stats section)
     const stats = [
-        { label: 'Rank', value: leaderboardData.Platz, icon: '🏆', highlight: 'rank' },
-        { label: 'Matches', value: leaderboardData.Matches || leaderboardData.Spiele, icon: '🎮' },
-        { label: 'Wins', value: leaderboardData.Wins || leaderboardData.Siege, icon: '✅' },
-        { label: 'Losses', value: leaderboardData.Losses || leaderboardData.Niederlagen, icon: '❌' },
-        { label: 'Winrate', value: winrate, icon: '📈', highlight: 'winrate' },
-        { label: 'Points For', value: leaderboardData.PointsFor || leaderboardData['Gewonnene Punkte'], icon: '⬆️' },
-        { label: 'Points Against', value: leaderboardData.PointsAgainst || leaderboardData['Verlorene Punkte'], icon: '⬇️' },
-        { label: 'Point Diff', value: pointdiff, icon: '📉', highlight: 'pointdiff' },
-        { label: 'ELO Trend', value: trend, icon: '📈', highlight: 'trend' }
+        { label: 'Rank', value: leaderboardData.Platz, icon: '', highlight: 'rank' },
+        { label: 'Matches', value: leaderboardData.Matches || leaderboardData.Spiele, icon: '' },
+        { label: 'Wins', value: leaderboardData.Wins || leaderboardData.Siege, icon: '' },
+        { label: 'Losses', value: leaderboardData.Losses || leaderboardData.Niederlagen, icon: '' },
+        { label: 'Winrate', value: winrate, icon: '', highlight: 'winrate' },
+        { label: 'Points For', value: leaderboardData.PointsFor || leaderboardData['Gewonnene Punkte'], icon: '' },
+        { label: 'Points Against', value: leaderboardData.PointsAgainst || leaderboardData['Verlorene Punkte'], icon: '' },
+        { label: 'Point Diff', value: pointdiff, icon: '', highlight: 'pointdiff' },
+        { label: 'ELO Trend', value: trend, icon: '', highlight: 'trend' }
     ];
     
     stats.forEach(stat => {
@@ -1661,12 +1794,12 @@ function renderAdvancedStats() {
     
     // Define advanced stats to display
     const advancedStats = [
-        { label: 'Volatility', value: leaderboardData.Volatility, icon: '📊', highlight: 'volatility' },
-        { label: 'Avg ELO Change', value: leaderboardData['AvgΔELO'], icon: '📈', highlight: 'trend' },
-        { label: 'Max ELO Gain', value: leaderboardData['MaxΔELO'], icon: '⬆️', highlight: 'positive' },
-        { label: 'Max ELO Loss', value: leaderboardData['MinΔELO'], icon: '⬇️', highlight: 'negative' },
-        { label: 'Upset Wins', value: leaderboardData.UpsetWins, icon: '🎯', highlight: 'upsetwins' },
-        { label: 'Upset Losses', value: leaderboardData.UpsetLosses, icon: '💔', highlight: 'upsetlosses' }
+        { label: 'Volatility', value: leaderboardData.Volatility, icon: '', highlight: 'volatility' },
+        { label: 'Avg ELO Change', value: leaderboardData['AvgΔELO'], icon: '', highlight: 'trend' },
+        { label: 'Max ELO Gain', value: leaderboardData['MaxΔELO'], icon: '', highlight: 'positive' },
+        { label: 'Max ELO Loss', value: leaderboardData['MinΔELO'], icon: '', highlight: 'negative' },
+        { label: 'Upset Wins', value: leaderboardData.UpsetWins, icon: '', highlight: 'upsetwins' },
+        { label: 'Upset Losses', value: leaderboardData.UpsetLosses, icon: '', highlight: 'upsetlosses' }
     ];
     
     advancedStats.forEach(stat => {
@@ -2130,11 +2263,11 @@ function renderFinishTypeDistribution() {
     }
 
     const typeLabels = {
-        spin: '💨 Spin',
-        burst: '💥 Burst',
-        extreme: '⚡ Xtreme',
-        pocket: '🕳️ Pocket',
-        stadium_exit: '🚪 Stadium Exit'
+        spin: 'Spin',
+        burst: 'Burst',
+        extreme: 'Xtreme',
+        pocket: 'Pocket',
+        stadium_exit: 'Stadium Exit'
     };
 
     const labels = activeTypes.map(t => typeLabels[t] || t);
@@ -2407,7 +2540,7 @@ function calculateMilestones() {
     if (matchesData.length > 0) {
         const firstMatch = matchesData[0];
         milestones.push({
-            icon: '🎬',
+            icon: '',
             title: 'First Appearance',
             value: formatDate(firstMatch.date),
             description: `vs ${normalizeBeyName(firstMatch.beyA) === normalizedName ? firstMatch.beyB : firstMatch.beyA}`
@@ -2451,7 +2584,7 @@ function calculateMilestones() {
         // Only show low ELO if it's different from peak and is valid
         if (lowDate && isFinite(lowElo) && lowElo !== peakElo) {
             milestones.push({
-                icon: '📉',
+                icon: '',
                 title: 'Low ELO',
                 value: Math.round(lowElo),
                 description: formatDate(lowDate)
@@ -2468,7 +2601,7 @@ function calculateMilestones() {
         const worstEntry = positionTimeseries.find(p => parseInt(p.Position) === worstPosition);
         
         milestones.push({
-            icon: '🏅',
+            icon: '',
             title: 'Best Rank',
             value: `#${bestPosition}`,
             description: bestEntry ? formatDate(bestEntry.Date) : ''
@@ -2477,7 +2610,7 @@ function calculateMilestones() {
         // Only show worst rank if it's different from best (not a flat curve)
         if (worstPosition !== bestPosition) {
             milestones.push({
-                icon: '⚠️',
+                icon: '',
                 title: 'Worst Rank',
                 value: `#${worstPosition}`,
                 description: worstEntry ? formatDate(worstEntry.Date) : ''
@@ -2489,7 +2622,7 @@ function calculateMilestones() {
     const matchCount = matchesData.length;
     if (matchCount >= 10) {
         milestones.push({
-            icon: '🎮',
+            icon: '',
             title: 'Total Matches',
             value: matchCount,
             description: matchCount >= 50 ? 'Veteran' : matchCount >= 25 ? 'Experienced' : 'Active'
@@ -2512,7 +2645,7 @@ function calculateMilestones() {
     
     if (maxStreak >= 3) {
         milestones.push({
-            icon: '🔥',
+            icon: '',
             title: 'Best Win Streak',
             value: `${maxStreak} wins`,
             description: maxStreak >= 5 ? 'Dominant' : 'Impressive'
@@ -2522,7 +2655,7 @@ function calculateMilestones() {
     // Tournament wins
     if (tournamentsData.length > 0) {
         milestones.push({
-            icon: '🏆',
+            icon: '',
             title: 'Tournament Wins',
             value: tournamentsData.length,
             description: tournamentsData.map(t => t.name).join(', ')
@@ -2780,8 +2913,8 @@ function renderCountersSection() {
         bestCounterCard.innerHTML = `
             <a href="bey.html?name=${encodeURIComponent(counterName)}" class="matchup-card matchup-hard">
                 <div class="matchup-card-header">
-                    <span class="matchup-bey-name">🎯 ${escapeHtml(counterName)}</span>
-                    <span class="matchup-effectiveness">⚠️</span>
+                    <span class="matchup-bey-name">${escapeHtml(counterName)}</span>
+                    <span class="matchup-effectiveness"></span>
                 </div>
                 <div class="matchup-card-stats">
                     <div class="matchup-stat">
@@ -2826,8 +2959,8 @@ function renderCountersSection() {
             return `
                 <a href="bey.html?name=${encodeURIComponent(opponentName)}" class="matchup-card matchup-easy">
                     <div class="matchup-card-header">
-                        <span class="matchup-bey-name">✅ ${escapeHtml(opponentName)}</span>
-                        <span class="matchup-effectiveness">🔥</span>
+                        <span class="matchup-bey-name">${escapeHtml(opponentName)}</span>
+                        <span class="matchup-effectiveness"></span>
                     </div>
                     <div class="matchup-card-stats">
                         <div class="matchup-stat">

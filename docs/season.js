@@ -5,6 +5,7 @@
  */
 
 let currentSeason = null;
+let tableAdvancedVisible = false; // league tables: show RPW/RPL/RW/RL/PPR/PPW columns
 let roundsData = {}; // Mapping of match_id to rounds array
 let expandedMatches = new Set(); // Track which matches are expanded
 let xtremeEloData = {}; // Mapping of bey name to Xtreme ELO

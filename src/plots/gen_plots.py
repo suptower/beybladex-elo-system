@@ -41,6 +41,7 @@ env = os.environ.copy()
 env["PYTHONUTF8"] = "1"  # Ensure UTF-8 encoding for subprocesses
 
 plt.rcParams["figure.figsize"] = (10, 6)
+POSITION_PLOT_FIGSIZE = (6, 4.5)
 plt.rcParams["axes.grid"] = True
 
 # -------------------
@@ -418,9 +419,10 @@ def _render_position_timeseries_plot(args):
     # Calculate dynamic plot dimensions based on actual position range
     min_pos = group["Position"].min()
     max_pos = group["Position"].max()
-    height, ylim_max, ylim_min = calculate_dynamic_plot_dimensions(min_pos, max_pos)
+    _dynamic_height, ylim_max, ylim_min = calculate_dynamic_plot_dimensions(min_pos, max_pos)
 
-    plt.figure(figsize=(6, height))
+    # Constant figure size: only the y-range adapts, so all position plots render equally tall.
+    plt.figure(figsize=POSITION_PLOT_FIGSIZE)
     plt.plot(group["PlotX"], group["Position"], marker="o", linewidth=1.2, label="Position History")
 
     # Calculate and plot median and average positions
