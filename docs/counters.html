@@ -178,12 +178,12 @@ function getEffectivenessIcon(winrate, scoreDiff) {
     const sd = parseInt(scoreDiff);
     
     if (wr === EFFECTIVENESS_THRESHOLDS.DOMINANT_WINRATE && sd <= EFFECTIVENESS_THRESHOLDS.DOMINANT_SCORE_DIFF) {
-        return '🔥🔥🔥';
+        return '▮▮▮';
     }
-    if (wr === EFFECTIVENESS_THRESHOLDS.DOMINANT_WINRATE) return '🔥🔥';
-    if (wr <= EFFECTIVENESS_THRESHOLDS.GOOD_WINRATE) return '🔥';
-    if (wr <= EFFECTIVENESS_THRESHOLDS.SLIGHT_WINRATE) return '⚡';
-    return '➖';
+    if (wr === EFFECTIVENESS_THRESHOLDS.DOMINANT_WINRATE) return '▮▮▯';
+    if (wr <= EFFECTIVENESS_THRESHOLDS.GOOD_WINRATE) return '▮▯▯';
+    if (wr <= EFFECTIVENESS_THRESHOLDS.SLIGHT_WINRATE) return '▯▯▯';
+    return '▯▯▯';
 }
 
 // Get effectiveness text
@@ -287,7 +287,7 @@ function renderCounters() {
                 <div class="counter-vs-label">countered by</div>
                 <div class="counter-target-info">
                     <a href="bey.html?name=${encodeURIComponent(counterName)}" class="counter-target-link">
-                        <span class="counter-target-name">🎯 ${counterName}</span>
+                        <span class="counter-target-name">${counterName}</span>
                     </a>
                     <span class="counter-target-type ${counterType.toLowerCase()}">${counterType}</span>
                 </div>

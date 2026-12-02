@@ -326,7 +326,7 @@ function displayQualificationPool(qualificationPool) {
         poolToDisplay = qualificationPool.filter(entry => !selectedBeys.has(entry.bey));
     }
 
-    const headerTitle = isS4 ? `🎯 Qualification Pool (${poolToDisplay.length} Beys)` : '🎯 Beys Competing for Tier III Slots';
+    const headerTitle = isS4 ? `Qualification Pool (${poolToDisplay.length} Beys)` : 'Beys Competing for Tier III Slots';
     const introText = isS4 
         ? `These ${poolToDisplay.length} Beys occupy the Qualification Pool reserve while 24 Beys compete in the Challenge League. Inactive Beys gain higher selection weights for future Challenge League draws.`
         : 'These Beys will compete in the Qualification Tournament. Top 4 finishers earn Tier III placement for the next season.';
@@ -336,7 +336,7 @@ function displayQualificationPool(qualificationPool) {
     if (sectionHeader && isS4) {
         const toggleIcon = sectionHeader.querySelector('.section-toggle-icon');
         const iconHtml = toggleIcon ? toggleIcon.outerHTML : '<span class="section-toggle-icon">▶</span>';
-        sectionHeader.innerHTML = `${iconHtml} 🎯 Qualification Pool (${poolToDisplay.length} Beys)`;
+        sectionHeader.innerHTML = `${iconHtml} Qualification Pool (${poolToDisplay.length} Beys)`;
     }
 
     let html = `

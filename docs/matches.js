@@ -119,11 +119,11 @@ function getArchetypeData(beyBladeName) {
 
 // Finish type styling configuration
 const FINISH_TYPE_STYLES = {
-    spin: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Spin', icon: '🔄', points: 1 },
-    burst: { color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '💥', points: 2 },
-    pocket: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Pocket', icon: '🎯', points: 2 },
-    stadium_exit: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Stadium Exit', icon: '🥏', points: 2 },
-    extreme: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '⚡', points: 3 }
+    spin: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Spin', icon: '<span class="ic ic-spin"></span>', points: 1 },
+    burst: { color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '<span class="ic ic-burst"></span>', points: 2 },
+    pocket: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Pocket', icon: '<span class="ic ic-pocket"></span>', points: 2 },
+    stadium_exit: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Stadium Exit', icon: '<span class="ic ic-stadium-exit"></span>', points: 2 },
+    extreme: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '<span class="ic ic-extreme"></span>', points: 3 }
 };
 
 // Match type styling configuration
@@ -718,7 +718,7 @@ function displayMatches() {
         tdArena.className = 'arena-cell';
         const arenaBadge = document.createElement('span');
         arenaBadge.className = `arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}`;
-        arenaBadge.textContent = match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX';
+        arenaBadge.textContent = match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX';
         arenaBadge.title = match.arena === 'Xtreme' ? 'Xtreme Stadium' : 'Drop Attack Beystadium';
         tdArena.appendChild(arenaBadge);
         row.appendChild(tdArena);
@@ -860,13 +860,13 @@ function displayMatches() {
             metadataHtml = `<div class="card-metadata">${metaParts.join(' ')}</div>`;
         }
 
-        // match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX';
+        // match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX';
         
         card.innerHTML = `
             <div class="card-header">
                 <span class="card-match-id match-id" title="Click to copy" onclick="copyMatchId('${match.matchId}')">${match.matchId}</span>
                 <span class="card-date">${match.dateFormatted}</span>
-                <span class="arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}" title="${match.arena === 'Xtreme' ? 'Xtreme Stadium' : match.arena === 'Drop Attack' ? 'Drop Attack Stadium' : 'Double Xtreme Stadium'}">${match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX'}</span>
+                <span class="arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}" title="${match.arena === 'Xtreme' ? 'Xtreme Stadium' : match.arena === 'Drop Attack' ? 'Drop Attack Stadium' : 'Double Xtreme Stadium'}">${match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX'}</span>
                 <span class="match-elo-diff" title="ELO Difference">Δ${match.eloDiff} ELO</span>
             </div>
             <div class="card-match-type">
@@ -1387,7 +1387,7 @@ function createEloBreakdownHtml(match) {
         <div class="elo-breakdown">
             <details class="calc-breakdown-details">
                 <summary class="elo-breakdown-header calc-breakdown-header">
-                    <span class="elo-breakdown-title">⚡ ELO Calculation Breakdown</span>
+                    <span class="elo-breakdown-title">ELO Calculation Breakdown</span>
                 </summary>
                 <table class="elo-breakdown-table">
                     <thead>
@@ -1473,7 +1473,7 @@ function createXpBreakdownHtml(match) {
         <div class="elo-breakdown">
             <details class="calc-breakdown-details">
                 <summary class="elo-breakdown-header calc-breakdown-header">
-                    <span class="elo-breakdown-title">🎮 XP Calculation Breakdown</span>
+                    <span class="elo-breakdown-title">XP Calculation Breakdown</span>
                 </summary>
                 <table class="elo-breakdown-table">
                     <thead>
@@ -1486,8 +1486,8 @@ function createXpBreakdownHtml(match) {
                     <tbody>
                         <tr>
                             <td class="elo-param-label">Result</td>
-                            <td class="elo-param-value">${xpA.won ? '🏆 Win' : '💀 Loss'}</td>
-                            <td class="elo-param-value">${xpB.won ? '🏆 Win' : '💀 Loss'}</td>
+                            <td class="elo-param-value">${xpA.won ? 'Win' : 'Loss'}</td>
+                            <td class="elo-param-value">${xpB.won ? 'Win' : 'Loss'}</td>
                         </tr>
                         <tr>
                             <td class="elo-param-label">Base XP</td>

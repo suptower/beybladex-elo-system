@@ -433,19 +433,19 @@ function updateBeyPreview(player) {
                     <span class="preview-stat-value">${bey.leaderboard?.elo || '-'}</span>
                 </div>
                 <div class="preview-stat">
-                    <span class="preview-stat-label">⚔️ ATK</span>
+                    <span class="preview-stat-label">ATK</span>
                     <span class="preview-stat-value">${(stats.attack || 0).toFixed(1)}</span>
                 </div>
                 <div class="preview-stat">
-                    <span class="preview-stat-label">🛡️ DEF</span>
+                    <span class="preview-stat-label">DEF</span>
                     <span class="preview-stat-value">${(stats.defense || 0).toFixed(1)}</span>
                 </div>
                 <div class="preview-stat">
-                    <span class="preview-stat-label">💪 STA</span>
+                    <span class="preview-stat-label">STA</span>
                     <span class="preview-stat-value">${(stats.stamina || 0).toFixed(1)}</span>
                 </div>
                 <div class="preview-stat">
-                    <span class="preview-stat-label">🎯 CTR</span>
+                    <span class="preview-stat-label">CTR</span>
                     <span class="preview-stat-value">${(stats.control || 0).toFixed(1)}</span>
                 </div>
             </div>
@@ -603,11 +603,11 @@ function updateStatComparison(statsA, statsB, nameA, nameB) {
     const rpgB = statsB?.stats || {};
 
     const stats = [
-        { key: 'attack', label: '⚔️ Attack', color: '#ef4444' },
-        { key: 'defense', label: '🛡️ Defense', color: '#3b82f6' },
-        { key: 'stamina', label: '💪 Stamina', color: '#10b981' },
-        { key: 'control', label: '🎯 Control', color: '#f59e0b' },
-        { key: 'meta_impact', label: '⭐ Meta', color: '#8b5cf6' }
+        { key: 'attack', label: 'Attack', color: '#ef4444' },
+        { key: 'defense', label: 'Defense', color: '#3b82f6' },
+        { key: 'stamina', label: 'Stamina', color: '#10b981' },
+        { key: 'control', label: 'Control', color: '#f59e0b' },
+        { key: 'meta_impact', label: 'Meta', color: '#8b5cf6' }
     ];
 
     container.innerHTML = stats.map(stat => {
@@ -645,15 +645,15 @@ function updateUpsetDisplay(upset, nameA, nameB) {
     const textEl = document.getElementById('upsetText');
 
     const icons = {
-        none: '⚖️',
-        very_low: '🟢',
-        low: '🟡',
-        moderate: '🟠',
-        high: '🔴'
+        none: '',
+        very_low: '',
+        low: '',
+        moderate: '',
+        high: ''
     };
 
     indicator.className = `upset-indicator upset-${upset.likelihood}`;
-    indicator.querySelector('.upset-icon').textContent = icons[upset.likelihood] || '⚠️';
+    indicator.querySelector('.upset-icon').textContent = icons[upset.likelihood] || '';
     textEl.textContent = upset.description;
 
     if (upset.likelihood !== 'none') {
@@ -754,7 +754,7 @@ function copyShareLink() {
     updateURL();
     navigator.clipboard.writeText(window.location.href).then(() => {
         const status = document.getElementById('shareStatus');
-        status.textContent = '✓ Link copied!';
+        status.textContent = 'Link copied';
         setTimeout(() => status.textContent = '', 2000);
     });
 }

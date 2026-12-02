@@ -182,11 +182,11 @@ const categoryNames = {
 };
 
 const categoryIcons = {
-    'low_data_exploration': '🧪',
-    'elo_clarity': '⚖️',
-    'high_uncertainty': '📊',
-    'meta_balance': '🔄',
-    'upset_testing': '🎲'
+    'low_data_exploration': '',
+    'elo_clarity': '',
+    'high_uncertainty': '',
+    'meta_balance': '',
+    'upset_testing': ''
 };
 
 const categoryListIds = {
@@ -226,7 +226,7 @@ function createRecommendationCard(rec, index) {
         </div>
         <div class="card-footer-section">
             <div class="explanation">${rec.explanation}</div>
-            ${rec.existing_matches > 0 ? `<div class="existing-matches-warning">⚠️ Already played ${rec.existing_matches} time(s)</div>` : '<div class="no-matches-yet">✨ Never played before</div>'}
+            ${rec.existing_matches > 0 ? `<div class="existing-matches-warning">Already played ${rec.existing_matches} time(s)</div>` : '<div class="no-matches-yet">Never played before</div>'}
         </div>
     `;
     
@@ -263,7 +263,7 @@ async function loadRecommendations() {
         console.error('Error loading recommendations:', error);
         document.querySelector('.recommended-matches-page').innerHTML += `
             <div class="error-message">
-                <p>⚠️ Unable to load recommendations. Please try again later.</p>
+                <p>Unable to load recommendations. Please try again later.</p>
             </div>
         `;
     }
@@ -275,7 +275,7 @@ function displaySummary(metadata) {
     const totalCard = document.createElement('div');
     totalCard.className = 'summary-card';
     totalCard.innerHTML = `
-        <div class="summary-icon">📋</div>
+        <div class="summary-icon"></div>
         <div class="summary-content">
             <div class="summary-label">Total Recommendations</div>
             <div class="summary-value">${metadata.total_recommendations}</div>

@@ -402,7 +402,7 @@ function parseCSV(csvText) {
 function showError(message) {
     document.querySelector('.meta-balance-page').innerHTML = `
         <div class="error-message">
-            <p>❌ ${escapeHtml(message)}</p>
+            <p>${escapeHtml(message)}</p>
         </div>
     `;
 }
@@ -452,7 +452,7 @@ function renderAlerts() {
     
     alertsSection.innerHTML = alerts.map(alert => `
         <div class="alert-card ${alert.type}">
-            <span class="alert-icon">⚠️</span>
+            <span class="alert-icon ic ic-info"></span>
             <div class="alert-content">
                 <strong>${escapeHtml(alert.metric)}</strong>
                 <p>${escapeHtml(alert.message)}</p>

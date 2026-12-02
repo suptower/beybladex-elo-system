@@ -257,8 +257,8 @@ function createSeasonCard(seasonId, season) {
     const champion = isUpcoming ? 'TBD' : (season.league_champion || 'TBD');
     const cupWinner = isUpcoming ? 'TBD' : (season.cup_winner || 'TBD');
     const totalMatches = season.statistics?.total_matches || 0;
-    const startDate = season.start_date ? new Date(season.start_date).toLocaleDateString() : (isUpcoming ? 'Upcoming' : 'Unknown');
-    const endDate = season.end_date ? new Date(season.end_date).toLocaleDateString() : (isUpcoming ? 'TBD' : 'Ongoing');
+    const startDate = season.start_date ? new Date(season.start_date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : (isUpcoming ? 'Upcoming' : 'Unknown');
+    const endDate = season.end_date ? new Date(season.end_date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : (isUpcoming ? 'TBD' : 'Ongoing');
     const dateRange = isUpcoming ? startDate : `${startDate} - ${endDate}`;
     
     // Determine status badge
@@ -295,11 +295,11 @@ function createSeasonCard(seasonId, season) {
                     <span class="highlight-value">${champion}</span>
                 </div>
                 <div class="highlight">
-                    <span class="highlight-label">🏅 Cup Winner</span>
+                    <span class="highlight-label">Cup Winner</span>
                     <span class="highlight-value">${cupWinner}</span>
                 </div>
                 <div class="highlight">
-                    <span class="highlight-label">📊 Total Matches</span>
+                    <span class="highlight-label">Total Matches</span>
                     <span class="highlight-value">${totalMatches}</span>
                 </div>
             </div>

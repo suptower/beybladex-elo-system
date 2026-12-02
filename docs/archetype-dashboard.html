@@ -179,7 +179,7 @@
         const grid = document.getElementById('insightsGrid');
         grid.innerHTML = `
             <div class="insight-card">
-                <div class="insight-icon">👑</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Dominant Archetype</h4>
                     <p class="insight-value">${escapeHtml(insights.dominant_archetype.name)}</p>
@@ -188,7 +188,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🎯</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Reliable</h4>
                     <p class="insight-value">${escapeHtml(insights.most_reliable.name)}</p>
@@ -197,7 +197,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🎲</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Volatile</h4>
                     <p class="insight-value">${escapeHtml(insights.most_volatile.name)}</p>
@@ -206,7 +206,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🏆</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Highest Winrate</h4>
                     <p class="insight-value">${escapeHtml(insights.highest_winrate.name)}</p>
@@ -215,7 +215,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">📈</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Active</h4>
                     <p class="insight-value">${escapeHtml(insights.most_active.name)}</p>
@@ -238,7 +238,6 @@
         tbody.innerHTML = sortedArchetypes.map(archetype => `
             <tr>
                 <td>
-                    <span style="font-size: 1.2em;">${escapeHtml(archetype.icon)}</span>
                     <strong>${escapeHtml(archetype.name)}</strong>
                 </td>
                 <td><span class="category-badge category-${escapeHtml(archetype.category)}">${escapeHtml(archetype.category)}</span></td>
@@ -416,13 +415,13 @@
         
         // Header row
         archetypes.forEach(arch => {
-            html += `<th><span class="archetype-icon" title="${escapeHtml(arch.name)}">${escapeHtml(arch.icon)}</span></th>`;
+            html += `<th title="${escapeHtml(arch.name)}">${escapeHtml(arch.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</th>`;
         });
         html += '</tr></thead><tbody>';
 
         // Data rows
         archetypes.forEach(rowArch => {
-            html += `<tr><th><span class="archetype-icon" title="${escapeHtml(rowArch.name)}">${escapeHtml(rowArch.icon)}</span> ${escapeHtml(rowArch.name)}</th>`;
+            html += `<tr><th>${escapeHtml(rowArch.name)}</th>`;
             
             archetypes.forEach(colArch => {
                 const matchupData = matrix[rowArch.id]?.[colArch.id];
@@ -461,7 +460,6 @@
         container.innerHTML = sortedArchetypes.map(archetype => `
             <div class="archetype-detail-card" style="border-left: 4px solid ${escapeHtml(archetype.color)}">
                 <div class="archetype-detail-header">
-                    <span class="archetype-detail-icon">${escapeHtml(archetype.icon)}</span>
                     <h4>${escapeHtml(archetype.name)}</h4>
                     <span class="category-badge category-${escapeHtml(archetype.category)}">${escapeHtml(archetype.category)}</span>
                 </div>

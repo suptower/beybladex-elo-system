@@ -58,6 +58,7 @@ function displayTierTables(leagueTables) {
                                     Table
                                     <span id="tier-${tier}-sim-live">${simLive ? buildSimLiveBadge() : ''}</span>
                                 </h4>
+                                <button type="button" class="table-adv-toggle${tableAdvancedVisible ? ' is-on' : ''}" onclick="toggleTableAdvanced()" aria-pressed="${tableAdvancedVisible}">Advanced stats</button>
                                 ${hasSnapshots ? `
                                     <div class="table-snapshot-navigator">
                                         <button class="snapshot-nav-btn" onclick="changeTableSnapshot(${tier}, -1)" ${currentSnapshotMatchday <= snapshotMatchdays[0] ? 'disabled' : ''}>
@@ -69,7 +70,6 @@ function displayTierTables(leagueTables) {
                                         </button>
                                     </div>
                                 ` : ''}
-                                <button type="button" class="table-adv-toggle${tableAdvancedVisible ? ' is-on' : ''}" onclick="toggleTableAdvanced()" aria-pressed="${tableAdvancedVisible}">Advanced stats</button>
                             </div>
                             <div class="table-responsive">
                                 <table class="league-table${tableAdvancedVisible ? ' show-adv' : ''}">
@@ -78,9 +78,9 @@ function displayTierTables(leagueTables) {
                                             <th>Pos</th>
                                             ${hasSnapshots ? '<th style="width:1.75rem;min-width:0;">Δ</th>' : ''}
                                             <th class="bey-name-header">Bey</th>
-                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'matches' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'matches')" title="Matches played">M</th>
-                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'wins' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'wins')" title="Wins">W</th>
-                                            <th class="sortable adv-col${tableSortStates[tier]?.col === 'losses' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'losses')" title="Losses">L</th>
+                                            <th class="sortable base-col${tableSortStates[tier]?.col === 'matches' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'matches')" title="Matches played">M</th>
+                                            <th class="sortable base-col${tableSortStates[tier]?.col === 'wins' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'wins')" title="Wins">W</th>
+                                            <th class="sortable base-col${tableSortStates[tier]?.col === 'losses' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'losses')" title="Losses">L</th>
                                             <th class="sortable${(tableSortStates[tier]?.col ?? TABLE_DEFAULT_SORT_COL) === 'season_points' ? (' ' + ((tableSortStates[tier]?.dir ?? TABLE_DEFAULT_SORT_DIR) === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'season_points')" title="Season Points">SP</th>
                                             <th class="sortable adv-col${tableSortStates[tier]?.col === 'points_for' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_for')" title="Round Points Won">RPW</th>
                                             <th class="sortable adv-col${tableSortStates[tier]?.col === 'points_against' ? (' ' + (tableSortStates[tier].dir === 'asc' ? 'sorted-asc' : 'sorted-desc')) : ''}" onclick="sortTierTable(${tier}, 'points_against')" title="Round Points Lost">RPL</th>
@@ -230,7 +230,7 @@ function createUpcomingFixtureCard(fixture, tier, simEnabled) {
     const beyBLink = `<a href="bey.html?name=${encodeURIComponent(fixture.bey_b)}" class="bey-link">${addSoftHyphens(fixture.bey_b)}</a>`;
 
     const arena = fixture.arena || 'Xtreme';
-    const arenaBadge = arena === 'Xtreme' ? '⚡X' : '🎯DA';
+    const arenaBadge = arena === 'Xtreme' ? 'X' : 'DA';
     const arenaTitle = arena === 'Xtreme' ? 'Xtreme Stadium' : 'Drop Attack Beystadium';
     const date = fixture.date || 'TBD';
 
@@ -252,7 +252,7 @@ function createUpcomingFixtureCard(fixture, tier, simEnabled) {
 
     // Human-readable status pill (replaces the long MatchID in the header).
     const statusLabel = hasSimScores ? 'Played (sim)' : 'Scheduled';
-    const statusIcon = hasSimScores ? '✅' : '📅';
+    const statusIcon = hasSimScores ? '<span class="ic ic-check"></span>' : '';
     const statusPillHtml = `<span class="status-pill ${hasSimScores ? 'is-played' : 'is-scheduled'}"><span class="status-pill-icon" aria-hidden="true">${statusIcon}</span>${statusLabel}</span>`;
 
     let scoreCell;
@@ -310,7 +310,7 @@ function createReportedMatchRow(match) {
     const beyAClass = isTie ? '' : (isAWinner ? 'winner' : '');
     const beyBClass = isTie ? '' : (isBWinner ? 'winner' : '');
     const arena = match.arena || 'Xtreme';
-    const arenaBadge = arena === 'Xtreme' ? '⚡X' : '🎯DA';
+    const arenaBadge = arena === 'Xtreme' ? 'X' : 'DA';
 
     return `
         <tr class="fixture-row is-played" data-match-id="${match.match_id || ''}">
@@ -438,7 +438,7 @@ function createMatchCard(match, md) {
     const deltaBadgeB = eloChangeB !== null ? `<span class="elo-delta-badge ${eloChangeB >= 0 ? 'delta-elo-up' : 'delta-elo-down'}">${eloChangeB >= 0 ? '+' : ''}${eloChangeB}</span>` : '';
     
     // Arena badge
-    const arenaBadge = arena === 'Xtreme' ? '⚡X' : '🎯DA';
+    const arenaBadge = arena === 'Xtreme' ? 'X' : 'DA';
     const arenaTitle = arena === 'Xtreme' ? 'Xtreme Stadium' : 'Drop Attack Beystadium';
     
     // Only generate rounds HTML if expanded (optimization)

@@ -478,9 +478,9 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
             <td>${entry.position}${positionIndicator}</td>
             ${deltaCell}
             <td class="bey-name"><strong>${beyLink}</strong></td>
-            <td class="adv-col">${entry.matches}</td>
-            <td class="adv-col">${entry.wins}</td>
-            <td class="adv-col">${entry.losses}</td>
+            <td class="base-col">${entry.matches}</td>
+            <td class="base-col">${entry.wins}</td>
+            <td class="base-col">${entry.losses}</td>
             <td class="${seasonPointsClass}"><strong>${entry.season_points}</strong></td>
             <td class="adv-col">${entry.points_for}</td>
             <td class="adv-col">${entry.points_against}</td>

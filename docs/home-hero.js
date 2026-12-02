@@ -85,7 +85,9 @@
             const matches = parseCsv(await mRes.text());
             renderTop(board);
 
-            const last = matches.length ? matches[matches.length - 1].Date : "";
+            const rawLast = matches.length ? matches[matches.length - 1].Date : "";
+            const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(rawLast);
+            const last = dm ? `${dm[3]}.${dm[2]}.${dm[1]}` : rawLast;
             renderStats([
                 { value: String(matches.length), label: "Matches played" },
                 { value: String(board.length), label: "Beys rated" },

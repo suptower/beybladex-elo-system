@@ -1988,9 +1988,9 @@ body.dark .stats-grid .stat-value, body.dark .stats-grid .stat-label { text-alig
 .league-table:not(.show-adv) .adv-col { display: none; }
 
 /* All-Time Standings: Beyname schmal, Zahlen bekommen Platz */
-#alltime-table { table-layout: auto; width: auto; min-width: min(100%, 760px); }
+#alltime-table { table-layout: auto; width: 100% !important; min-width: 100%; }
 #alltime-table th, #alltime-table td { padding: 0.55rem 0.75rem; white-space: nowrap; }
-#alltime-table th:nth-child(2), #alltime-table td:nth-child(2) { width: 14rem; text-align: left; }
+#alltime-table th:nth-child(2), #alltime-table td:nth-child(2) { width: 16%; text-align: left; }
 #alltime-table th:nth-child(n+3), #alltime-table td:nth-child(n+3) { min-width: 4rem; text-align: right; }
 
 /* ---- Links vs. Zahlen: Beynamen weiss mit Neon-Unterstreichung, Neon bleibt Zahlen/Status ---- */
@@ -2207,3 +2207,99 @@ body.dark .tournament-filter-label, .tournament-filter-label {
 body.dark .tournament-filter-label:has(input:checked) { background: var(--neon) !important; color: var(--on-neon) !important; border-color: var(--neon) !important; }
 body.dark .tournament-filter-container { display: flex !important; justify-content: flex-start !important; padding: 0 !important; background: none !important; border: 0 !important; }
 #arenaPlotSelector { margin-bottom: 1.25rem; }
+
+/* Patch 20: Standardansicht zeigt M/W/L, Advanced ersetzt sie durch die Rundenwerte */
+.league-table.show-adv .base-col { display: none; }
+.table-header-with-nav .table-snapshot-navigator { margin-left: .5rem; }
+.table-header-with-nav .table-adv-toggle { margin-left: auto; }
+
+/* Matches: Date, Arena, Season, Tier, MD noch kompakter */
+#matchesTable th:nth-child(2), #matchesTable td:nth-child(2) { width: 5.6rem; white-space: nowrap; font-size: .76rem; color: var(--muted); }
+#matchesTable th:nth-child(3), #matchesTable td:nth-child(3) { width: 3.4rem; padding-left: .2rem; padding-right: .2rem; text-align: center; }
+#matchesTable th:nth-child(n+5):nth-child(-n+7), #matchesTable td:nth-child(n+5):nth-child(-n+7) { width: 2.6rem !important; padding-left: .15rem; padding-right: .15rem; font-size: .76rem; }
+#matchesTable th:nth-child(n+5):nth-child(-n+7) .sort-icon, #matchesTable th:nth-child(n+5):nth-child(-n+7) .sort-arrow { display: none; }
+#matchesTable th:nth-child(4), #matchesTable td:nth-child(4) { width: 6.2rem; }
+#matchesTable .arena-badge { padding: .1rem .3rem; font-size: .72rem; }
+
+/* Runden-Details: Rundennummer neben den Gewinner, keine gestreckte erste Spalte */
+.rounds-detail-container table { table-layout: auto; width: 100%; }
+.rounds-detail-container th:first-child, .rounds-detail-container td.round-number { width: 4.5rem; text-align: center; }
+.rounds-detail-container td.round-winner { text-align: left; font-weight: 700; }
+.finish-badge .ic, .finish-summary-badge .ic { margin-right: .25rem; font-size: 1rem; }
+#matchesTable th:nth-child(3) .sort-icon, #matchesTable th:nth-child(5) .sort-icon, #matchesTable th:nth-child(6) .sort-icon, #matchesTable th:nth-child(7) .sort-icon { display: none; }
+#matchesTable th:nth-child(2), #matchesTable th:nth-child(3), #matchesTable th:nth-child(4) { overflow: visible; }
+#matchesTable th.sortable:nth-child(3), #matchesTable th.sortable:nth-child(n+5):nth-child(-n+7) { padding-right: .15rem !important; padding-left: .15rem; text-align: center; }
+#matchesTable th.sortable:nth-child(3)::after, #matchesTable th.sortable:nth-child(3)::before,
+#matchesTable th.sortable:nth-child(n+5):nth-child(-n+7)::after, #matchesTable th.sortable:nth-child(n+5):nth-child(-n+7)::before { content: none !important; }
+
+/* ===== Patch 20: Analyse-Seiten ========================================== */
+/* Navy-Altlasten (slate) -> Projekt-Tokens */
+body.dark .insight-card, body.dark .chart-card, body.dark .archetype-detail-card,
+body.dark .hard-counters-section, body.dark .matrix-legend, body.dark .matrix-controls,
+body.dark .archetype-stats-table, body.dark .matchup-heatmap {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+body.dark .archetype-stats-table th, body.dark .matchup-heatmap thead th, body.dark .matchup-heatmap tbody th,
+body.dark .matrix-table th, body.dark .detail-stat, body.dark .control-group input[type="number"],
+body.dark .matchup-cell.same-archetype, body.dark .matchup-cell.no-data {
+    background: var(--void) !important; border-color: var(--line);
+}
+body.dark .matrix-cell.no-data { background: var(--surface-2); }
+body.dark .archetype-stats-table td, body.dark .matchup-heatmap td, body.dark .matrix-table td, body.dark .archetype-beys { border-color: var(--line); }
+body.dark .help-text {
+    background: var(--surface-2); border: 0; border-left: 3px solid var(--neon); color: var(--text); border-radius: 0;
+}
+body.dark .hard-counter-item, body.dark .hard-counters-section .counter-item {
+    background: var(--surface-3) !important; color: var(--text) !important; border: 1px solid #2a3d32; border-left: 3px solid var(--neon); border-radius: 0;
+}
+body.dark .hard-counters-section [class*="item"] * { color: inherit; }
+
+/* Intro-Text linksbuendig, lesbare Zeilenlaenge, einheitliche Hauptbreite */
+main > p:first-of-type, main .page-description, main .page-intro, main > .intro, main .subtitle {
+    text-align: left; margin-left: 0; margin-right: 0; max-width: 70ch; color: var(--muted);
+}
+main:has(.milestones-section, #milestonesContainer), main.recommended-matches-page, main:has(.archetype-stats-table),
+main:has(#matrixTable), main:has(.stadium-selector, #stadiumSelect), main:has(.simulator-container, .predictor-container) {
+    width: min(1240px, 100% - 2rem); max-width: none; margin-inline: auto;
+}
+
+/* Dekorative leere Icon-Container ausblenden (Emojis entfernt) */
+.summary-icon:empty, .insight-icon:empty, .alert-icon:empty { display: none; }
+.summary-card, .insight-card, .summary-item { gap: .25rem; }
+
+/* Milestones: Rang als flaches Schild statt Medaillen-Emoji */
+.milestone-rank {
+    display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2.2rem; flex: none;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1;
+    background: var(--c, #2a3d32); color: var(--on-neon);
+    clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+    padding-bottom: .2rem;
+}
+.milestone-rank.rank-1 { --c: #ffc83d; }
+.milestone-rank.rank-2 { --c: #c9d4cd; }
+.milestone-rank.rank-3 { --c: #ff8a3d; }
+.milestone-row, [class*="milestone-item"] { align-items: center; }
+
+/* Counters: Wirkungsanzeige als Balken statt Flammen */
+.counter-effectiveness, .effectiveness-indicator { font-size: .7rem; letter-spacing: .12em; color: var(--neon); }
+.counter-target-name { color: var(--text); text-decoration: underline; text-decoration-color: rgba(166,255,0,.55); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+/* Simulator/Predictor: A/B-Balken flach */
+.probability-bar-a, .prob-bar-a, .win-prob-a { background: #ff5266 !important; }
+.probability-bar-b, .prob-bar-b, .win-prob-b { background: #5b8cff !important; }
+
+/* Meta Balance: Warnbox im Projektstil */
+.meta-alert, .alert-box, [class*="polarization"] { border-radius: 0; }
+
+/* Changelog: Filter rechtsbuendig auf Hoehe der Suche, Karten flach */
+.commit-entry { border-radius: 0; }
+.commit-category { border-radius: 0; text-transform: none; }
+body.dark .hard-counters-section, body.dark .matrix-legend, body.dark .matrix-controls,
+body.dark .archetype-stats-table, body.dark .matchup-heatmap, body.dark .insight-card, body.dark .chart-card, body.dark .archetype-detail-card {
+    background: var(--surface) !important; border-color: var(--line) !important; border-radius: 0 !important;
+}
+body.dark .help-text { background: var(--surface-2) !important; }
+main p.description, main p.section-description, main .page-description { text-align: left !important; margin-inline: 0 !important; max-width: 70ch; color: var(--muted); }
+body.dark .summary-item, body.dark .summary-card { border-radius: 0 !important; }
+body.dark .archetype-description{text-align:left!important;max-width:70ch;margin-inline:0!important;color:var(--muted)}
+body.dark .help-text,body.dark .help-text *{color:var(--text)!important}
