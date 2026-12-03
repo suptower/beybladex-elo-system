@@ -85,6 +85,16 @@ This will:
 
 Optionally it also exports the PDF leaderboard (`--pdf`) and uploads to Google Sheets (`--upload`).
 
+### View the Website Locally
+
+The site in `docs/` is static, but the pages load their data with `fetch`, so open it through a local server (not by double-clicking the HTML files):
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Then open <http://localhost:8000>. This works the same on Windows, macOS and Linux; `server.bat` does the same on Windows. Run `python update.py` first so the data files exist.
+
 ### Command Line Options
 
 ```bash
