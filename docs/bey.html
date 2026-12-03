@@ -482,6 +482,7 @@ let countersData = [];
 let seasonData = {};
 let seasonsMeta = {};   // populated from seasons.json — used to determine if a season is finished
 let xpLeaderboardData = null;
+let glickoData = null;
 let xpHistoryData = null;
 let currentArena = localStorage.getItem('beyPageArena') || 'xtreme'; // Track current arena for plots, load from localStorage
 
@@ -724,6 +725,19 @@ async function loadData() {
             seasonsMeta = metaResponse.ok ? await metaResponse.json() : {};
         } catch (e) {
             seasonsMeta = {};
+        }
+
+        // Load Glicko-2 rating (optional)
+        try {
+            const glickoResponse = await fetch(DATA_PATHS.GLICKO_LEADERBOARD_CSV);
+            if (glickoResponse.ok) {
+                const glickoRows = parseCSV(await glickoResponse.text());
+                const wanted = normalizeBeyName(beyName);
+                glickoData = glickoRows.find(r => normalizeBeyName(r.Bey) === wanted) || null;
+            }
+        } catch (e) {
+            console.warn('Could not load Glicko data:', e);
+            glickoData = null;
         }
 
         // Load XP leaderboard data
@@ -1093,7 +1107,7 @@ function renderKeyStats() {
     const keyStatsSection = document.getElementById('keyStatsSection');
     keyStatsGrid.innerHTML = '';
     
-    if (!leaderboardData && !xpLeaderboardData) {
+    if (!leaderboardData && !xpLeaderboardData && !glickoData) {
         return;
     }
     
@@ -1101,7 +1115,7 @@ function renderKeyStats() {
     const powerIndex = leaderboardData ? leaderboardData.PowerIndex : null;
     
     // Only show if we have at least one key stat
-    if (!elo && !powerIndex && !xpLeaderboardData) {
+    if (!elo && !powerIndex && !xpLeaderboardData && !glickoData) {
         return;
     }
     
@@ -1121,6 +1135,24 @@ function renderKeyStats() {
         keyStatsGrid.appendChild(eloCard);
     }
     
+    // Glicko-2 Card (rating, tier icon, rank, uncertainty)
+    if (glickoData && glickoData.Rating) {
+        const tier = glickoData.Tier || 'Unranked';
+        const tierFile = tier.toLowerCase().replace(/ /g, '-');
+        const provisional = glickoData.Status && glickoData.Status !== 'Established';
+        const glickoCard = document.createElement('div');
+        glickoCard.className = 'key-stat-card glicko-card';
+        glickoCard.innerHTML = `
+            <div class="key-stat-label">Glicko-2 Rating</div>
+            <div class="key-stat-value"><img class="glicko-tier-icon" src="icons/ranks/${tierFile}.svg" alt="${tier}" width="34" height="34"><span>${Math.round(parseFloat(glickoData.Rating))}</span></div>
+            <div class="key-stat-desc">${tier} &middot; Rank #${glickoData.Rank} &middot; &plusmn;${Math.round(parseFloat(glickoData.RD))}${provisional ? ' &middot; Provisional' : ''}</div>
+        `;
+        glickoCard.title = 'Open Glicko-2 ranking';
+        glickoCard.style.cursor = 'pointer';
+        glickoCard.onclick = () => { window.location.href = 'glicko-leaderboard.html'; };
+        keyStatsGrid.appendChild(glickoCard);
+    }
+
     // Power Index Card
     if (powerIndex) {
         const pwrClass = getPowerIndexClass(parseFloat(powerIndex));

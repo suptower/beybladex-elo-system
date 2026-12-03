@@ -2471,3 +2471,7 @@ body.dark .win-prob-percent { font-size: 1.2rem; font-weight: 800; }
 /* Fokus: sichtbarer Ring für Tastaturnutzer */
 body.dark a:focus-visible, body.dark button:focus-visible, body.dark select:focus-visible, body.dark input:focus-visible,
 body.dark summary:focus-visible, body.dark [tabindex]:focus-visible { outline: 2px solid var(--neon) !important; outline-offset: 2px; }
+
+/* Patch 29: Glicko-2 Karte auf der Bey-Seite */
+body.dark .key-stat-card.glicko-card .key-stat-value { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+body.dark .glicko-tier-icon { width: 2.1rem; height: 2.1rem; flex: none; }
