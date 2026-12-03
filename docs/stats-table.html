@@ -176,8 +176,15 @@ function applyUrlParams() {
         select.value = `${section}.${stat}`;
         renderTable(section, stat, title || stat);
     } else {
-        document.getElementById('stats-table-container').innerHTML =
-            '<p class="select-prompt">Please select a statistic from the dropdown above.</p>';
+        // Default: show the first statistic instead of an empty page
+        const first = STAT_LABELS[0];
+        if (first) {
+            select.value = `${first.section}.${first.stat}`;
+            renderTable(first.section, first.stat, first.label);
+        } else {
+            document.getElementById('stats-table-container').innerHTML =
+                '<p class="select-prompt">Please select a statistic from the dropdown above.</p>';
+        }
     }
 }
 
@@ -238,7 +245,7 @@ function renderTable(section, stat, title) {
         const tr = document.createElement('tr');
         if (rank <= 3) tr.classList.add(`rank-${rank}`);
 
-        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+        const medal = rank;
 
         tr.innerHTML = `
             <td class="col-rank">${medal}</td>

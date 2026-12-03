@@ -2447,3 +2447,12 @@ body.dark .nav-dropdown-toggle .nav-arrow {
 }
 body.dark .nav-dropdown:hover .nav-arrow, body.dark .nav-dropdown.active .nav-arrow { border-color: #a6ff00 !important; transform: translateY(1px) rotate(225deg); }
 .nav-search-box input::-webkit-search-cancel-button { display: none; }
+
+/* Patch 24: einheitliche Seitenbreite (Frame 1240 px); elo-system bleibt als Lesetext schmaler */
+body.dark main.quick-entry-page, body.dark main.h2h-page, body.dark .quick-entry-page, body.dark .h2h-page {
+    max-width: none !important; width: var(--frame) !important; margin-inline: auto !important;
+}
+body.dark main.elo-system-page, body.dark .elo-system-page { max-width: 1040px !important; }
+body.dark .stats-full-table tbody tr.rank-1 .col-rank { color: #ffc83d; font-weight: 800; }
+body.dark .stats-full-table tbody tr.rank-2 .col-rank { color: #cfd8d3; font-weight: 800; }
+body.dark .stats-full-table tbody tr.rank-3 .col-rank { color: #d98a4e; font-weight: 800; }
