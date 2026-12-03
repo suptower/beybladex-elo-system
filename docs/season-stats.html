@@ -910,7 +910,7 @@
 
         const explanation = statExplanations[metricKey];
         const explanationHTML = explanation ? 
-            `<div class="stat-explanation">ℹ️ ${explanation}</div>` : '';
+            `<div class="stat-explanation">${explanation}</div>` : '';
 
         const rows = leaders.map(entry => {
             const rankClass = entry.rank === 1 ? 'rank-1' : 

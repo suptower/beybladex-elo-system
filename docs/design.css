@@ -2456,3 +2456,18 @@ body.dark main.elo-system-page, body.dark .elo-system-page { max-width: 1040px !
 body.dark .stats-full-table tbody tr.rank-1 .col-rank { color: #ffc83d; font-weight: 800; }
 body.dark .stats-full-table tbody tr.rank-2 .col-rank { color: #cfd8d3; font-weight: 800; }
 body.dark .stats-full-table tbody tr.rank-3 .col-rank { color: #d98a4e; font-weight: 800; }
+
+/* Patch 25: Barrierefreiheit (Kontrast, Fokus) */
+body.dark .tooltip-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin-right: .4rem; border: 1.5px solid var(--text-light); border-radius: 50%; font: 700 .72rem var(--font-body); font-style: normal; color: var(--text-light); }
+/* Helle Schrift auf Neon -> dunkel */
+body.dark .rank-badge, body.dark .info-icon, body.dark .viz-tab.active { color: var(--on-neon) !important; }
+/* Typ-Pillen: dunkle Schrift auf hellen Farben (Weiß erreicht nur 2,3 bis 4,2) */
+body.dark .counter-bey-type, body.dark .counter-target-type { color: #071200 !important; font-weight: 700; }
+body.dark .counter-bey-type.balance, body.dark .counter-target-type.balance { color: #fff !important; background: #6d44d6 !important; }
+/* Zu blasse Badge-Farben aufhellen */
+body.dark .match-type-exhibition { color: #a3adba !important; }
+body.dark .arena-xtreme, body.dark [class*="match-type-season_cup"], body.dark .stat-cell.stat-meta { color: #a78bfa !important; }
+body.dark .win-prob-percent { font-size: 1.2rem; font-weight: 800; }
+/* Fokus: sichtbarer Ring für Tastaturnutzer */
+body.dark a:focus-visible, body.dark button:focus-visible, body.dark select:focus-visible, body.dark input:focus-visible,
+body.dark summary:focus-visible, body.dark [tabindex]:focus-visible { outline: 2px solid var(--neon) !important; outline-offset: 2px; }
