@@ -40,6 +40,14 @@
         }
     }
     
+    // Search overlay (Ctrl+K) is loaded once for every page that uses the shared navigation
+    if (!document.querySelector('script[src="nav-search.js"]')) {
+        const sc = document.createElement('script');
+        sc.src = 'nav-search.js';
+        sc.defer = true;
+        document.head.appendChild(sc);
+    }
+
     // Load navigation when DOM is ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', loadNavigationMenu);
