@@ -2303,3 +2303,64 @@ main p.description, main p.section-description, main .page-description { text-al
 body.dark .summary-item, body.dark .summary-card { border-radius: 0 !important; }
 body.dark .archetype-description{text-align:left!important;max-width:70ch;margin-inline:0!important;color:var(--muted)}
 body.dark .help-text,body.dark .help-text *{color:var(--text)!important}
+
+/* ===== Patch 21: Werkzeug- & Referenzseiten ============================== */
+body.dark .stadium-description, body.dark .simulator-description, body.dark .predictor-description,
+body.dark .meta-balance-description, body.dark .page-description, body.dark #page-description {
+    text-align: left !important; margin-inline: 0 !important; max-width: 70ch; color: var(--muted); font-size: 1.02rem;
+}
+
+/* Alle Panels/Karten dieser Seiten: flach, einheitliche Flaeche */
+body.dark .health-gauge-card, body.dark .metric-card, body.dark .setup-panel, body.dark .results-panel,
+body.dark .outcome-card, body.dark .formula-card, body.dark .commit-entry, body.dark .stat-selector-wrapper {
+    border-radius: 0 !important; box-shadow: none !important; background: var(--surface) !important; border: 1px solid var(--line) !important;
+}
+body.dark .metric-card { border-left: 3px solid var(--neon) !important; }
+body.dark .metric-card.excellent { border-left-color: #34d6c4 !important; }
+body.dark .metric-card.good { border-left-color: var(--neon) !important; }
+body.dark .metric-card.moderate, body.dark .metric-card.warning { border-left-color: var(--draw) !important; }
+body.dark .metric-card.critical { border-left-color: var(--loss) !important; }
+body.dark .metric-card .metric-value { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; }
+
+/* Meta Balance: Gesamtgesundheit als breite Leiste, flacher Gauge */
+.health-gauge-section { justify-content: stretch; }
+body.dark .health-gauge-card { width: 100%; min-width: 0; text-align: left; border-top: 3px solid var(--neon) !important; padding: 1.5rem clamp(1rem,3vw,2rem); }
+body.dark .gauge-background { border-radius: 0; height: 14px; }
+body.dark .gauge-fill { border-radius: 0; }
+body.dark .health-gauge-card h3 { margin-bottom: 1rem; }
+
+/* Slider im Projekt-Akzent */
+input[type="range"], .range-slider { accent-color: var(--neon); }
+body.dark input[type="checkbox"] { accent-color: var(--neon); }
+
+/* Warnbox flach, neutral mit gelber Kante */
+body.dark .alert-box, body.dark .polarization-alert, body.dark [class*="alert"]:not(.alert-icon) {
+    background: var(--surface-2) !important; border: 1px solid var(--line) !important; border-left: 3px solid var(--draw) !important; border-radius: 0 !important;
+}
+
+/* Platzhalter: gestrichelt statt leerer Kasten, Charts haben Mindesthoehe statt riesiger Leere */
+body.dark .loading-placeholder { background: transparent !important; border: 1px dashed #2a3d32 !important; border-radius: 0 !important; color: var(--muted); font-style: normal; text-align: center; padding: 1.5rem; }
+.score-distribution-section .chart-container, .score-distribution-section canvas { max-height: 420px; }
+
+/* Stats-Table: Auswahl als Werkzeugleiste */
+#stat-selector-container { margin: 0 0 1.25rem; }
+body.dark .stat-selector-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 1rem; border-left: 3px solid var(--neon) !important; }
+body.dark .stat-selector-label { margin: 0; font-weight: 700; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+body.dark .stat-selector-select { min-width: 20rem; flex: 0 1 28rem; }
+body.dark .select-prompt { text-align: left; color: var(--muted); border: 1px dashed #2a3d32; padding: 1.5rem; }
+
+/* Changelog: Toolbar in einer Zeile */
+body.dark .changelog-controls, body.dark .changelog-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; justify-content: space-between; }
+body.dark .commit-entry { border-left: 3px solid var(--neon) !important; }
+body.dark .commit-hash { border-radius: 0; }
+body.dark .commit-category { background: transparent; color: var(--neon); border: 1px solid var(--neon); padding: .1rem .6rem; font-size: .75rem; font-weight: 700; }
+
+/* Elo-System: Tabs + Formel-Karten */
+body.dark .formula-box, body.dark .info-box, body.dark .example-box, body.dark .callout { border-radius: 0 !important; box-shadow: none; }
+body.dark .tab-btn, body.dark .version-tab { border-radius: 0; }
+body.dark [class*="alert"]:not(.alert-icon) [class*="alert"] { background: transparent !important; border: 0 !important; }
+body.dark .win-prob-bar-a { background: var(--loss) !important; }
+body.dark .win-prob-bar-b { background: #5b8cff !important; }
+body.dark .win-prob-bar-container { border-radius: 0 !important; }
+body.dark .win-prob-bar { color: #fff; font-family: var(--font-display); font-size: 1.3rem; }
+body.dark #stat-selector-container, body.dark #stats-table-container, body.dark #page-header, body.dark #stat-content { max-width: 1240px !important; width: 100%; margin-inline: auto; }
