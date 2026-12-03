@@ -819,7 +819,7 @@
             awardsSection.className = 'awards-section';
             awardsSection.innerHTML = `
                 <div class="section-header">
-                    <span class="section-icon">🏆</span>
+                    <span class="section-icon"></span>
                     <h2 class="section-title">Season Awards</h2>
                 </div>
                 <div class="awards-grid">
@@ -835,7 +835,7 @@
             leaderboardsSection.className = 'leaderboards-section';
             leaderboardsSection.innerHTML = `
                 <div class="section-header">
-                    <span class="section-icon">📈</span>
+                    <span class="section-icon"></span>
                     <h2 class="section-title">Statistical Leaderboards</h2>
                 </div>
                 ${renderLeaderboards()}
@@ -1003,24 +1003,24 @@
     let currentTier = null;
 
     const PLOT_TITLES = {
-        'bump_chart': '📊 Position Progression (Bump Chart)',
-        'cumulative_points': '📈 Cumulative Season Points',
-        'finish_distribution_all_tiers': '🎯 Finish Type Distribution (All Tiers)',
-        'finish_distribution': '🎯 Finish Type Distribution',
-        'finish_type_evolution': '🔄 Finish Type Evolution',
-        'h2h_matrix': '🔥 Head-to-Head Win Rate Matrix',
-        'points_per_match_all_tiers': '📦 Points Per Match Distribution (All Tiers)',
-        'points_per_match': '📦 Points Per Match Distribution',
-        'radar_chart_all_tiers': '🕸️ Bey Profile Radar (All Tiers)',
-        'radar_chart': '🕸️ Bey Profile (Radar Chart)',
-        'round_differential': '⚖️ Round Differential Over Time',
-        'rolling_volatility': '📉 Rolling Volatility',
-        'efficiency_vs_winrate': '🎯 Efficiency vs Win Rate',
-        'expected_vs_actual': '🎲 Expected vs Actual Wins',
-        'cutline_pressure': '📌 Cutline Pressure',
-        'dominance_timeline': '👑 Dominance Timeline',
-        'position_range_projection': '🎯 Position Range Projection',
-        'tier_comparison': '🏆 Tier Comparison',
+        'bump_chart': 'Position Progression (Bump Chart)',
+        'cumulative_points': 'Cumulative Season Points',
+        'finish_distribution_all_tiers': 'Finish Type Distribution (All Tiers)',
+        'finish_distribution': 'Finish Type Distribution',
+        'finish_type_evolution': 'Finish Type Evolution',
+        'h2h_matrix': 'Head-to-Head Win Rate Matrix',
+        'points_per_match_all_tiers': 'Points Per Match Distribution (All Tiers)',
+        'points_per_match': 'Points Per Match Distribution',
+        'radar_chart_all_tiers': 'Bey Profile Radar (All Tiers)',
+        'radar_chart': 'Bey Profile (Radar Chart)',
+        'round_differential': 'Round Differential Over Time',
+        'rolling_volatility': 'Rolling Volatility',
+        'efficiency_vs_winrate': 'Efficiency vs Win Rate',
+        'expected_vs_actual': 'Expected vs Actual Wins',
+        'cutline_pressure': 'Cutline Pressure',
+        'dominance_timeline': 'Dominance Timeline',
+        'position_range_projection': 'Position Range Projection',
+        'tier_comparison': 'Tier Comparison',
     };
 
     const PLOT_EXPLANATIONS = {
@@ -1149,12 +1149,12 @@
     // -------------------------------------------------------------------------
 
     const COMPARISON_PLOT_TITLES = {
-        'percentile_scatter': '🎯 Elo vs Season Percentile (Tier-normalized)',
-        'pdi_bar': '📊 Performance Delta Index (PDI)',
-        'exp_vs_actual_wins': '🎲 Expected vs Actual Wins',
-        'tier_strength_global': '🏆 Tier Strength — Avg Global Percentile',
-        'tier_strength_pdi': '🏆 Tier Strength — Avg |PDI|',
-        'tier_strength_elo': '🏆 Tier Strength — Avg Elo',
+        'percentile_scatter': 'Elo vs Season Percentile (Tier-normalized)',
+        'pdi_bar': 'Performance Delta Index (PDI)',
+        'exp_vs_actual_wins': 'Expected vs Actual Wins',
+        'tier_strength_global': 'Tier Strength — Avg Global Percentile',
+        'tier_strength_pdi': 'Tier Strength — Avg |PDI|',
+        'tier_strength_elo': 'Tier Strength — Avg Elo',
     };
 
     const COMPARISON_PLOT_EXPLANATIONS = {
@@ -1255,16 +1255,16 @@
     // -------------------------------------------------------------------------
 
     const ADVANCED_META_PLOT_TITLES = {
-        'archetype_performance': '📊 Archetype Season Win Rate & PPR',
-        'archetype_matchup_matrix': '🗺️ Archetype vs Archetype Win Rate',
-        'archetype_meta_evolution': '📈 Archetype Meta Evolution',
-        'archetype_stability': '⚖️ Archetype Stability Index',
-        'power_ranking': '⚡ Extended Power Ranking',
-        'power_vs_elo_rank_delta': '🔀 Power Rank vs Elo Rank Delta',
-        'title_probability': '🏆 Title Probability (Simulation)',
-        'position_probability_heatmap': '🎯 Position Probability Heatmap',
-        'tier_elo_timeseries': '📉 Tier Elo Distribution over Time',
-        'tier_strength_competitiveness': '💪 Tier Strength & Competitiveness',
+        'archetype_performance': 'Archetype Season Win Rate & PPR',
+        'archetype_matchup_matrix': 'Archetype vs Archetype Win Rate',
+        'archetype_meta_evolution': 'Archetype Meta Evolution',
+        'archetype_stability': 'Archetype Stability Index',
+        'power_ranking': 'Extended Power Ranking',
+        'power_vs_elo_rank_delta': 'Power Rank vs Elo Rank Delta',
+        'title_probability': 'Title Probability (Simulation)',
+        'position_probability_heatmap': 'Position Probability Heatmap',
+        'tier_elo_timeseries': 'Tier Elo Distribution over Time',
+        'tier_strength_competitiveness': 'Tier Strength & Competitiveness',
     };
 
     function getAdvancedMetaPlotTitle(filename) {
@@ -1373,7 +1373,7 @@
     function _sectionHeader(icon, title) {
         return `<h4 style="font-size:16px;font-weight:700;margin:0 0 14px 0;
                             padding-bottom:8px;border-bottom:2px solid var(--border-color);
-                            color:var(--accent-color);">${icon} ${title}</h4>`;
+                            color:var(--accent-color);">${title}</h4>`;
     }
 
     function renderArchetypeStats(data) {
@@ -1399,7 +1399,7 @@
 
         return `
             <div style="margin-bottom:32px;">
-                ${_sectionHeader('🎭', 'Archetype Performance')}
+                ${_sectionHeader('', 'Archetype Performance')}
                 <div style="overflow-x:auto;">
                     <table class="leaderboard-table">
                         <thead><tr>
@@ -1444,7 +1444,7 @@
 
         return `
             <div style="margin-bottom:32px;">
-                ${_sectionHeader('⚡', 'Extended Power Ranking')}
+                ${_sectionHeader('', 'Extended Power Ranking')}
                 <div style="overflow-x:auto;">
                     <table class="leaderboard-table">
                         <thead><tr>
@@ -1511,7 +1511,7 @@
         if (!tierHtml.trim()) return '';
         return `
             <div style="margin-bottom:32px;">
-                ${_sectionHeader('🏆', 'Title Probability Model (Monte Carlo)')}
+                ${_sectionHeader('', 'Title Probability Model (Monte Carlo)')}
                 <p style="font-size:13px;opacity:0.75;margin:0 0 14px 0;">
                     Simulated ${nSim}× using Elo-based win probabilities. Probabilities reflect the remaining fixtures.
                 </p>
@@ -1537,7 +1537,7 @@
 
         return `
             <div style="margin-bottom:32px;">
-                ${_sectionHeader('📊', 'Tier Elo Distribution & Strength')}
+                ${_sectionHeader('', 'Tier Elo Distribution & Strength')}
                 <div style="overflow-x:auto;">
                     <table class="leaderboard-table">
                         <thead><tr>

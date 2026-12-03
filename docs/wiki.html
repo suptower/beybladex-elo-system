@@ -425,7 +425,7 @@ function renderBeys() {
             const categoryClass = archetypeData.category ? `archetype-category-${archetypeData.category}` : 'archetype-category-unknown';
             archetypeHtml = `
             <div class="wiki-card-archetype ${categoryClass}">
-                <span class="archetype-icon">${archetypeData.icon || '🎯'}</span>
+                <span class="archetype-icon">${archetypeData.icon || ''}</span>
                 <span class="archetype-name">${archetypeData.name}</span>
             </div>`;
         }

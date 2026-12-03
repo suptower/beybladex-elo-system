@@ -1260,7 +1260,7 @@ function renderXpHistorySection() {
         }
         const prestigeMultiplier = Number(s.prestige_multiplier || 0);
         if (prestigeMultiplier && prestigeMultiplier !== 1) {
-            parts.push(`⭐×${prestigeMultiplier.toFixed(2)}`);
+            parts.push(`×${prestigeMultiplier.toFixed(2)}`);
         }
         return parts.join(' ');
     };
@@ -2574,7 +2574,7 @@ function calculateMilestones() {
         // Only show milestones if valid values were found
         if (peakDate && isFinite(peakElo)) {
             milestones.push({
-                icon: '⭐',
+                icon: '',
                 title: 'Peak ELO',
                 value: Math.round(peakElo),
                 description: formatDate(peakDate)

@@ -245,12 +245,12 @@ function renderSeasonCard(seasonId, seasonData, isCurrent) {
 
         '<div class="ruleset-season-body">' +
         '<div>' +
-        '<h4>📋 ' + cat.headline + '</h4>' +
+        '<h4>' + cat.headline + '</h4>' +
         '<p>' + cat.summary + '</p>' +
         '</div>' +
 
         '<div>' +
-        '<h4>🏟️ League structure</h4>' +
+        '<h4>League structure</h4>' +
         '<div class="ruleset-summary-grid">' +
         summaryItem('Tiers', cat.structure.tiers) +
         summaryItem('Beys per tier', cat.structure.beysPerTier) +
@@ -261,7 +261,7 @@ function renderSeasonCard(seasonId, seasonData, isCurrent) {
         '</div>' +
 
         '<div class="ruleset-subsection">' +
-        '<h4>🎯 League matches</h4>' +
+        '<h4>League matches</h4>' +
         '<ul>' +
         '<li>' + cat.league.format + '</li>' +
         '<li>Each bey plays <strong>' + cat.league.matchesPerBey + '</strong> matches</li>' +
@@ -272,17 +272,17 @@ function renderSeasonCard(seasonId, seasonData, isCurrent) {
         '</div>' +
 
         (cat.version === 3 ? '<div>' +
-        '<h4>🔥 Championship Rounds</h4>' +
+        '<h4>Championship Rounds</h4>' +
         renderChampionshipRounds(cat) +
         '</div>' : '') +
 
         '<div>' +
-        '<h4>↕️ Promotion & relegation</h4>' +
+        '<h4>Promotion & relegation</h4>' +
         renderPromotionRelegation(cat) +
         '</div>' +
 
         '<div class="ruleset-subsection">' +
-        '<h4>🏆 Season Cup</h4>' +
+        '<h4>Season Cup</h4>' +
         renderSeasonCup(cat) +
         '</div>' +
 

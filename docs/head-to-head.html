@@ -181,11 +181,11 @@ const BEYBLADE_COLORS = {
 
 // Finish type configuration
 const FINISH_TYPES = {
-    spin: { label: 'Spin', icon: '🔄', color: '#10b981' },
-    burst: { label: 'Burst', icon: '💥', color: '#ef4444' },
-    pocket: { label: 'Pocket', icon: '🎯', color: '#f59e0b' },
-    stadium_exit: { label: 'Stadium Exit', icon: '🥏', color: '#06b6d4' },
-    extreme: { label: 'Extreme', icon: '⚡', color: '#8b5cf6' }
+    spin: { label: 'Spin', icon: '', color: '#10b981' },
+    burst: { label: 'Burst', icon: '', color: '#ef4444' },
+    pocket: { label: 'Pocket', icon: '', color: '#f59e0b' },
+    stadium_exit: { label: 'Stadium Exit', icon: '', color: '#06b6d4' },
+    extreme: { label: 'Extreme', icon: '', color: '#8b5cf6' }
 };
 
 // Initialize the page
@@ -255,7 +255,7 @@ async function loadAllData() {
         // Show user-friendly error in the page
         document.body.innerHTML = `
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                
                 <h2 style="color: #ef4444; margin-bottom: 1rem;">Error Loading Data</h2>
                 <p style="color: #6b7280; margin-bottom: 1rem;">Unable to load the required data files. This might be due to:</p>
                 <ul style="text-align: left; color: #6b7280; max-width: 400px;">

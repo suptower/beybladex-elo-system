@@ -169,8 +169,8 @@ function renderTournamentCards() {
             </div>
             <h4 class="tournament-name">${escapedName}</h4>
             <div class="tournament-card-details">
-                ${tournament.winner ? `<div class="tournament-winner"><span class="winner-label">🏆 Winner:</span> <span class="winner-name">${escapedWinner}</span></div>` : ''}
-                ${tournament.players ? `<div class="tournament-players"><span class="players-label">👥 Players:</span> ${escapedPlayers}</div>` : ''}
+                ${tournament.winner ? `<div class="tournament-winner"><span class="winner-label">Winner:</span> <span class="winner-name">${escapedWinner}</span></div>` : ''}
+                ${tournament.players ? `<div class="tournament-players"><span class="players-label">Players:</span> ${escapedPlayers}</div>` : ''}
             </div>
             <button class="view-bracket-btn" onclick="event.stopPropagation(); selectTournament('${escapedId}')">View Bracket →
             </button>
@@ -246,7 +246,7 @@ function loadBracket(tournament) {
         metaHtml += `<span class="bracket-format ${getFormatClass(tournament.format)}">${escapedFormat}</span>`;
     }
     if (tournament.winner) {
-        metaHtml += `<span class="bracket-winner">🏆 ${escapedWinner}</span>`;
+        metaHtml += `<span class="bracket-winner">${escapedWinner}</span>`;
     }
     meta.innerHTML = metaHtml;
     

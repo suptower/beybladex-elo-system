@@ -502,7 +502,7 @@ function renderXpBar(xpInLevel, xpNeeded) {
 function renderStreak(streak) {
     if (!streak) return `<span class="streak-badge none">—</span>`;
     const cls = streak >= 3 ? 'hot' : '';
-    return `<span class="streak-badge ${cls}" title="${streak}-win streak">🔥 ${streak}</span>`;
+    return `<span class="streak-badge ${cls}" title="${streak}-win streak">${streak}</span>`;
 }
 
 function renderTotalXp(xp) {

@@ -245,7 +245,7 @@ function showHoverCard(beyData, targetElement, leaderboardEntry, archetypeData) 
         // Create and append icon
         const iconSpan = document.createElement('span');
         iconSpan.className = 'hover-card-archetype-icon';
-        iconSpan.textContent = archetypeData.icon || '🎯';
+        iconSpan.textContent = archetypeData.icon || '';
         archetypeEl.appendChild(iconSpan);
         
         // Create and append name
