@@ -377,7 +377,6 @@ async function displaySeason(seasonId, season) {
 function displayOverview(season, seasonId) {
     const container = document.getElementById('season-overview');
     
-    const stats = season.statistics || {};
     const champion = season.league_champion || 'TBD';
     const cupWinner = season.cup_winner || 'TBD';
     

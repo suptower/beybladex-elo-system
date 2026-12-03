@@ -211,6 +211,7 @@
         const src = String(value || '').trim();
         if (!src) return '';
         if (/^https?:\/\//i.test(src)) return src;
+        // eslint-disable-next-line no-control-regex -- intentional: reject control characters in image paths
         if (/[\u0000-\u001F\u007F-\u009F]/.test(src)) return '';
         if (src.includes('..') || src.includes('\\')) return '';
         if (/\/\//.test(src)) return '';

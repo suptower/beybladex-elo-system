@@ -592,6 +592,15 @@ python -m flake8 .
 
 The configuration is in `.flake8` (maximum line length 120). Linting also runs in CI.
 
+JavaScript in `docs/` is checked with ESLint (needs Node 20+):
+
+```bash
+npm install
+npm run lint
+```
+
+The configuration is in `eslint.config.mjs`. The site scripts share one global scope, so `no-undef` is off; errors fail CI, warnings (unused variables, declarations in `case` blocks) are only listed.
+
 ## Contributing
 
 Contributions are welcome! Please ensure that:

@@ -14,9 +14,6 @@ function displayTierTables(leagueTables) {
         return;
     }
     
-    // Get matchdays data from current season
-    const matchdays = currentSeason?.matchdays || {};
-    
     let html = '';
     
     // Display each tier
@@ -401,15 +398,10 @@ function createMatchCard(match, md) {
     const isBWinner = match.score_b > match.score_a;
     const isTie = match.score_a === match.score_b;
     
-    const winner = isTie ? 'Tie' : (isAWinner ? match.bey_a : match.bey_b);
-    
     // Get bey classes based on result
     const beyAClass = isTie ? '' : (isAWinner ? 'winner' : '');
     const beyBClass = isTie ? '' : (isBWinner ? 'winner' : '');
-    
-    // Get season and arena info
-    const seasonId = match.season_id || currentSeason?.season_id || 'S?';
-    const tierNum = match.tier || '?';
+
     const arena = match.arena || 'Xtreme';
     const date = match.date || '';
     

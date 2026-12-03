@@ -55,7 +55,6 @@ async function loadData() {
  */
 function parseLeaderboardCSV(csvText) {
     const lines = csvText.trim().split('\n');
-    const headers = lines[0].split(',');
     const beys = [];
 
     for (let i = 1; i < lines.length; i++) {
@@ -217,26 +216,26 @@ function performDraw() {
 
     switch (algorithm) {
         case 'ranking_bucket':
-            const bucketsInput = document.getElementById('bucketsInput');
+            { const bucketsInput = document.getElementById('bucketsInput');
             params.buckets = bucketsInput ? parseInt(bucketsInput.value) : 3;
-            break;
+            break; }
 
         case 'weighted_elo':
-            const weightingType = document.getElementById('weightingType');
+            { const weightingType = document.getElementById('weightingType');
             params.weighting = weightingType ? weightingType.value : 'linear';
-            break;
+            break; }
 
         case 'type_based':
-            const distributionType = document.getElementById('distributionType');
+            { const distributionType = document.getElementById('distributionType');
             const maxPerType = document.getElementById('maxPerType');
             params.distribution = distributionType ? distributionType.value : 'balanced';
             if (maxPerType && maxPerType.value) {
                 params.max_per_type = parseInt(maxPerType.value);
             }
-            break;
+            break; }
 
         case 'custom':
-            const minElo = document.getElementById('minElo');
+            { const minElo = document.getElementById('minElo');
             const maxElo = document.getElementById('maxElo');
             const excludeList = document.getElementById('excludeList');
             const includeList = document.getElementById('includeList');
@@ -249,7 +248,7 @@ function performDraw() {
             if (includeList && includeList.value) {
                 params.include = includeList.value.split(',').map(s => s.trim()).filter(s => s);
             }
-            break;
+            break; }
     }
 
     // Execute the draw

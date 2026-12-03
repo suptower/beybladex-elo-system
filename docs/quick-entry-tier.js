@@ -301,26 +301,7 @@ function toggleSeasonTierLeaderboard() {
 function showPostMatchSummary(eloResult) {
     if (!eloResult) return;
     
-    const summary = `
-        <div class="post-match-summary">
-            <h3>Match Complete!</h3>
-            <div class="summary-row">
-                <span class="summary-label">${escapeHtml(eloResult.beyA)}</span>
-                <span class="summary-value">${Math.round(eloResult.eloA)} → ${Math.round(eloResult.newEloA)}</span>
-                <span class="summary-delta ${eloResult.eloChangeA >= 0 ? 'positive' : 'negative'}">
-                    ${eloResult.eloChangeA >= 0 ? '+' : ''}${Math.round(eloResult.eloChangeA)}
-                </span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label">${escapeHtml(eloResult.beyB)}</span>
-                <span class="summary-value">${Math.round(eloResult.eloB)} → ${Math.round(eloResult.newEloB)}</span>
-                <span class="summary-delta ${eloResult.eloChangeB >= 0 ? 'positive' : 'negative'}">
-                    ${eloResult.eloChangeB >= 0 ? '+' : ''}${Math.round(eloResult.eloChangeB)}
-                </span>
-            </div>
-        </div>
-    `;
-    
+
     // You could show this in a toast or modal
     // For now, we'll just log it
     console.log('Post-match summary:', eloResult);

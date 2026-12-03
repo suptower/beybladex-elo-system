@@ -21,9 +21,6 @@ function enterFullscreenMatch(matchIndex) {
     const isComplete = match.winner && match.beyA && match.beyB;
     const hasRounds = match.rounds && match.rounds.length > 0;
     
-    // Get sorted beyblade names
-    const sortedBeyNames = [...state.beyblades].sort((a, b) => a.name.localeCompare(b.name)).map(bey => bey.name);
-    
     // Build fullscreen content
     overlay.innerHTML = `
         <div class="fullscreen-header">

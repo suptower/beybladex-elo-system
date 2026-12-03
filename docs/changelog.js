@@ -92,8 +92,6 @@ function createCommitEntry(commit) {
         month: 'short',
         day: 'numeric'
     });
-
-    const emoji = categoryEmojis[commit.category] || '';
     
     return `
         <div class="commit-entry" data-category="${commit.category}">
