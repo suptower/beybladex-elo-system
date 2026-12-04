@@ -2485,3 +2485,9 @@ body.dark .wiki-card-archetype .arch-ic { width: 1.5rem; height: 1.5rem; }
 body.dark .hover-card-archetype-icon .arch-ic { width: 1.35rem; height: 1.35rem; }
 body.dark .featured-bey-archetype-badge .arch-ic { width: 1.5rem; height: 1.5rem; }
 body.dark .prestige-badge-img { width: 2rem; height: 2rem; vertical-align: middle; }
+
+/* Archetype-Dashboard: Icons */
+body.dark .arch-name-cell { display: inline-flex; align-items: center; gap: .6rem; }
+body.dark .insight-icon:not(:empty) { display: flex; align-items: center; justify-content: center; flex: none; }
+body.dark .insight-icon .arch-ic { width: 2.75rem; height: 2.75rem; }
+body.dark .archetype-detail-icon .arch-ic { width: 2.5rem; height: 2.5rem; display: block; }

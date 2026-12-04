@@ -156,6 +156,12 @@
     }
 
     // HTML escape function to prevent XSS
+    // Icon file name is derived from the archetype name (icons/archetypes/<slug>.svg)
+    function archIcon(name, size) {
+        const slug = String(name).toLowerCase().replace(/[^a-z]+/g, '-');
+        return `<img class="arch-ic" src="icons/archetypes/${slug}.svg" alt="" width="${size}" height="${size}" onerror="this.remove()">`;
+    }
+
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
@@ -179,7 +185,7 @@
         const grid = document.getElementById('insightsGrid');
         grid.innerHTML = `
             <div class="insight-card">
-                <div class="insight-icon"></div>
+                <div class="insight-icon">${archIcon(insights.dominant_archetype.name, 44)}</div>
                 <div class="insight-content">
                     <h4>Dominant Archetype</h4>
                     <p class="insight-value">${escapeHtml(insights.dominant_archetype.name)}</p>
@@ -188,7 +194,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon"></div>
+                <div class="insight-icon">${archIcon(insights.most_reliable.name, 44)}</div>
                 <div class="insight-content">
                     <h4>Most Reliable</h4>
                     <p class="insight-value">${escapeHtml(insights.most_reliable.name)}</p>
@@ -197,7 +203,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon"></div>
+                <div class="insight-icon">${archIcon(insights.most_volatile.name, 44)}</div>
                 <div class="insight-content">
                     <h4>Most Volatile</h4>
                     <p class="insight-value">${escapeHtml(insights.most_volatile.name)}</p>
@@ -206,7 +212,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon"></div>
+                <div class="insight-icon">${archIcon(insights.highest_winrate.name, 44)}</div>
                 <div class="insight-content">
                     <h4>Highest Winrate</h4>
                     <p class="insight-value">${escapeHtml(insights.highest_winrate.name)}</p>
@@ -215,7 +221,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon"></div>
+                <div class="insight-icon">${archIcon(insights.most_active.name, 44)}</div>
                 <div class="insight-content">
                     <h4>Most Active</h4>
                     <p class="insight-value">${escapeHtml(insights.most_active.name)}</p>
@@ -238,7 +244,7 @@
         tbody.innerHTML = sortedArchetypes.map(archetype => `
             <tr>
                 <td>
-                    <strong>${escapeHtml(archetype.name)}</strong>
+                    <span class="arch-name-cell">${archIcon(archetype.name, 28)}<strong>${escapeHtml(archetype.name)}</strong></span>
                 </td>
                 <td><span class="category-badge category-${escapeHtml(archetype.category)}">${escapeHtml(archetype.category)}</span></td>
                 <td>${archetype.bey_count}</td>
@@ -460,6 +466,7 @@
         container.innerHTML = sortedArchetypes.map(archetype => `
             <div class="archetype-detail-card" style="border-left: 4px solid ${escapeHtml(archetype.color)}">
                 <div class="archetype-detail-header">
+                    <span class="archetype-detail-icon">${archIcon(archetype.name, 40)}</span>
                     <h4>${escapeHtml(archetype.name)}</h4>
                     <span class="category-badge category-${escapeHtml(archetype.category)}">${escapeHtml(archetype.category)}</span>
                 </div>

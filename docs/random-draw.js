@@ -571,7 +571,7 @@ function displayResults(selectedBeys, algorithm) {
             <td class="col-elo">${bey.elo}</td>
             <td class="col-rank">#${bey.rank}</td>
             <td class="col-type">${metadata ? metadata.type : 'Unknown'}</td>
-            <td class="col-archetype">${archetype ? archetype.name : 'Unknown'}</td>
+            <td class="col-archetype">${archetype ? `<span class="arch-name-cell"><img class="arch-ic" src="icons/archetypes/${String(archetype.name).toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" width="24" height="24" onerror="this.remove()">${archetype.name}</span>` : 'Unknown'}</td>
             <td class="col-stats">${bey.wins}W-${bey.losses}L (${bey.winrate.toFixed(1)}%)</td>
         `;
         resultsTableBody.appendChild(row);
