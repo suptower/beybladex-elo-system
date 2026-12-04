@@ -1,0 +1,13 @@
+{
+  "name": "beybladex-elo-system",
+  "private": true,
+  "description": "Dev tooling for the static site in docs/ (the site itself has no build step)",
+  "scripts": {
+    "lint": "eslint docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^15.15.0"
+  }
+}

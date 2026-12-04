@@ -6,6 +6,8 @@
     <title>Matchup Matrix - suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -390,7 +392,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -399,13 +401,7 @@
         <h1>Matchup Matrix</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -416,7 +412,7 @@
 </header>
 
 <main id="main-content">
-    <h2>🎯 Matchup Matrix</h2>
+    <h2>Matchup Matrix</h2>
     <p class="page-description">
         Comprehensive Bey-vs-Bey matchup analysis showing win rates, match counts, and average point differentials. 
         Identify hard counters and understand matchup dynamics at a glance.
@@ -437,7 +433,7 @@
         
         <!-- Hard Counters Section -->
         <div class="hard-counters-section">
-            <h3>🔥 Hard Counters (70%+ Winrate, 5+ Matches)</h3>
+            <h3>Hard Counters (70%+ Winrate, 5+ Matches)</h3>
             <div id="hardCountersList" class="counter-list">
                 <p class="loading">No hard counters identified with current criteria.</p>
             </div>

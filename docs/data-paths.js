@@ -37,6 +37,12 @@ const DATA_PATHS = Object.freeze({
     ELO_METRICS_V2_JSON: 'data/elo/elo_metrics_v2.json',
 
     // -----------------------------------------------------------------------
+    // Glicko-2 ranking
+    // -----------------------------------------------------------------------
+    GLICKO_LEADERBOARD_CSV: 'data/glicko/glicko_leaderboard.csv',
+    GLICKO_HISTORY_CSV:     'data/glicko/glicko_history.csv',
+
+    // -----------------------------------------------------------------------
     // Leaderboard (static variants)
     // -----------------------------------------------------------------------
     LEADERBOARD_CSV:                      'data/leaderboard/leaderboard.csv',

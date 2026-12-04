@@ -6,6 +6,8 @@
     <title>Meta Balance Analyzer - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Meta Balance Analyzer</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="meta-balance-page" id="main-content">
     <section class="meta-balance-hero">
-        <h2>📊 Meta Balance Analyzer</h2>
+        <h2>Meta Balance Analyzer</h2>
         <p class="meta-balance-description">
             Evaluate the health, diversity, and fairness of the current competitive meta. 
             Identify overcentralizing or underpowered options, track trends, and gain insights into competitive integrity.
@@ -51,7 +47,7 @@
     <!-- Overall Health Gauge -->
     <section class="health-gauge-section">
         <div class="health-gauge-card">
-            <h3>🎯 Overall Meta Health</h3>
+            <h3>Overall Meta Health</h3>
             <div class="gauge-container">
                 <div class="gauge-background">
                     <div class="gauge-fill" id="healthGaugeFill"></div>
@@ -79,7 +75,7 @@
         <!-- Usage Diversity -->
         <div class="metric-card" id="diversityCard">
             <div class="metric-header">
-                <span class="metric-icon">🌈</span>
+                <span class="metric-icon"></span>
                 <h4>Usage Diversity</h4>
                 <div class="info-tooltip-wrapper">
                     <span class="info-icon">?</span>
@@ -101,7 +97,7 @@
         <!-- Win Rate Balance -->
         <div class="metric-card" id="winRateCard">
             <div class="metric-header">
-                <span class="metric-icon">⚖️</span>
+                <span class="metric-icon"></span>
                 <h4>Win Rate Balance</h4>
                 <div class="info-tooltip-wrapper">
                     <span class="info-icon">?</span>
@@ -123,7 +119,7 @@
         <!-- ELO Spread -->
         <div class="metric-card" id="eloCard">
             <div class="metric-header">
-                <span class="metric-icon">📈</span>
+                <span class="metric-icon"></span>
                 <h4>ELO Spread</h4>
                 <div class="info-tooltip-wrapper">
                     <span class="info-icon">?</span>
@@ -145,7 +141,7 @@
         <!-- Top Dominance -->
         <div class="metric-card" id="dominanceCard">
             <div class="metric-header">
-                <span class="metric-icon">👑</span>
+                <span class="metric-icon"></span>
                 <h4>Top Dominance</h4>
                 <div class="info-tooltip-wrapper">
                     <span class="info-icon">?</span>
@@ -167,7 +163,7 @@
         <!-- Matchup Polarization -->
         <div class="metric-card" id="polarizationCard">
             <div class="metric-header">
-                <span class="metric-icon">🎭</span>
+                <span class="metric-icon"></span>
                 <h4>Matchup Balance</h4>
                 <div class="info-tooltip-wrapper">
                     <span class="info-icon">?</span>
@@ -190,9 +186,9 @@
     <!-- Visualizations Section -->
     <section class="visualizations-section">
         <div class="viz-tabs">
-            <button class="viz-tab active" data-tab="usage-winrate">📊 Usage vs Win Rate</button>
-            <button class="viz-tab" data-tab="elo-distribution">📈 ELO Distribution</button>
-            <button class="viz-tab" data-tab="breakdown">🎯 Health Breakdown</button>
+            <button class="viz-tab active" data-tab="usage-winrate">Usage vs Win Rate</button>
+            <button class="viz-tab" data-tab="elo-distribution">ELO Distribution</button>
+            <button class="viz-tab" data-tab="breakdown">Health Breakdown</button>
         </div>
 
         <!-- Usage vs Win Rate Scatterplot -->
@@ -233,14 +229,14 @@
 
     <!-- Outliers Section -->
     <section class="outliers-section">
-        <h3>🔍 Outlier Detection</h3>
+        <h3>Outlier Detection</h3>
         <p class="section-description">Parts and combinations that may need attention based on performance data.</p>
 
         <div class="outliers-grid">
             <!-- Overcentralizing -->
             <div class="outlier-card overcentralizing">
                 <div class="outlier-header">
-                    <span class="outlier-icon">⚠️</span>
+                    <span class="outlier-icon"></span>
                     <h4>Overcentralizing</h4>
                 </div>
                 <p class="outlier-description">High usage combined with above-average win rates.</p>
@@ -252,7 +248,7 @@
             <!-- Underpowered -->
             <div class="outlier-card underpowered">
                 <div class="outlier-header">
-                    <span class="outlier-icon">📉</span>
+                    <span class="outlier-icon"></span>
                     <h4>Underpowered</h4>
                 </div>
                 <p class="outlier-description">Below-average performance across multiple metrics.</p>
@@ -264,7 +260,7 @@
             <!-- Emerging Threats -->
             <div class="outlier-card emerging">
                 <div class="outlier-header">
-                    <span class="outlier-icon">👀</span>
+                    <span class="outlier-icon"></span>
                     <h4>Emerging Threats</h4>
                 </div>
                 <p class="outlier-description">High win rate but limited data - worth monitoring.</p>
@@ -277,7 +273,7 @@
 
     <!-- Polarized Matchups -->
     <section class="polarized-matchups-section">
-        <h3>🎭 Most Polarized Matchups</h3>
+        <h3>Most Polarized Matchups</h3>
         <p class="section-description">Matchups with highly one-sided win rates (&gt;70% or &lt;30%).</p>
         <div class="matchups-table-container">
             <table class="matchups-table" id="polarizedMatchupsTable">
@@ -299,7 +295,7 @@
 
     <!-- Methodology Section -->
     <section class="methodology-section">
-        <h3>📐 Methodology</h3>
+        <h3>Methodology</h3>
         <div class="methodology-content">
             <p>The Meta Health Score is calculated using a weighted formula combining five key metrics:</p>
             <ul>
@@ -406,7 +402,7 @@ function parseCSV(csvText) {
 function showError(message) {
     document.querySelector('.meta-balance-page').innerHTML = `
         <div class="error-message">
-            <p>❌ ${escapeHtml(message)}</p>
+            <p>${escapeHtml(message)}</p>
         </div>
     `;
 }
@@ -456,7 +452,7 @@ function renderAlerts() {
     
     alertsSection.innerHTML = alerts.map(alert => `
         <div class="alert-card ${alert.type}">
-            <span class="alert-icon">⚠️</span>
+            <span class="alert-icon ic ic-info"></span>
             <div class="alert-content">
                 <strong>${escapeHtml(alert.metric)}</strong>
                 <p>${escapeHtml(alert.message)}</p>

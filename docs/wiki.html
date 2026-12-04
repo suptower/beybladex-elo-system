@@ -6,6 +6,8 @@
     <title>suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Beyblade Wiki</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -44,17 +40,6 @@
     <div class="wiki-controls">
         <div class="search-container">
             <input type="text" id="wikiSearch" placeholder="Search beyblades...">
-        </div>
-        
-        <div class="tournament-filter-container">
-            <label class="tournament-filter-label">
-                <input type="checkbox" id="tournamentWinnersFilter" class="tournament-checkbox">
-                <span class="tournament-filter-text">🏆 Tournament Winners Only</span>
-            </label>
-            <label class="tournament-filter-label">
-                <input type="checkbox" id="seasonChampionsFilter" class="tournament-checkbox">
-                <span class="tournament-filter-text">🏅 Season Champions Only</span>
-            </label>
         </div>
         
         <div class="filters-row">
@@ -99,6 +84,15 @@
                     <option value="all">All Archetypes</option>
                 </select>
             </div>
+        </div>
+
+        <div class="tournament-filter-container">
+            <label class="tournament-filter-label"><input type="checkbox" id="tournamentWinnersFilter" class="tournament-checkbox">
+                <span class="tournament-filter-text"> Tournament Winners Only</span>
+            </label>
+            <label class="tournament-filter-label"><input type="checkbox" id="seasonChampionsFilter" class="tournament-checkbox">
+                <span class="tournament-filter-text"> Season Champions Only</span>
+            </label>
         </div>
     </div>
 
@@ -431,7 +425,7 @@ function renderBeys() {
             const categoryClass = archetypeData.category ? `archetype-category-${archetypeData.category}` : 'archetype-category-unknown';
             archetypeHtml = `
             <div class="wiki-card-archetype ${categoryClass}">
-                <span class="archetype-icon">${archetypeData.icon || '🎯'}</span>
+                <span class="archetype-icon"><img class="arch-ic" src="icons/archetypes/${String(archetypeData.name).toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" onerror="this.remove()"></span>
                 <span class="archetype-name">${archetypeData.name}</span>
             </div>`;
         }

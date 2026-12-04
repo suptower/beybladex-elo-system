@@ -4,12 +4,12 @@
     'use strict';
 
     const categoryConfig = {
-        announcement: { label: 'Announcement', emoji: '📢' },
-        tournament:   { label: 'Tournament',    emoji: '🏆' },
-        season:       { label: 'Season',         emoji: '🏅' },
-        match:        { label: 'Match',          emoji: '⚔️' },
-        feature:      { label: 'New Feature',   emoji: '✨' },
-        system:       { label: 'System',         emoji: '⚙️' }
+        announcement: { label: 'Announcement', emoji: '' },
+        tournament:   { label: 'Tournament',    emoji: '' },
+        season:       { label: 'Season',         emoji: '' },
+        match:        { label: 'Match',          emoji: '' },
+        feature:      { label: 'New Feature',   emoji: '' },
+        system:       { label: 'System',         emoji: '' }
     };
 
     function escapeHtml(str) {
@@ -31,10 +31,10 @@
     }
 
     function renderItem(item) {
-        const cat = categoryConfig[item.category] || { label: escapeHtml(item.category), emoji: '📌' };
+        const cat = categoryConfig[item.category] || { label: escapeHtml(item.category), emoji: '' };
         const dateObj = new Date(item.date);
         const formattedDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-        const pinnedBadge = item.pinned ? '<span class="news-pinned-badge">📌 Pinned</span>' : '';
+        const pinnedBadge = item.pinned ? '<span class="news-pinned-badge">Pinned</span>' : '';
         const safeLink = buildSafeLink(item.link);
         const linkHtml = safeLink
             ? `<a href="${escapeHtml(safeLink)}" class="news-read-more">Read more →</a>`
@@ -44,7 +44,7 @@
             <article class="news-item${item.pinned ? ' news-item-pinned' : ''}">
                 <div class="news-item-header">
                     <div class="news-item-meta">
-                        <span class="news-category-badge news-category-${escapeHtml(item.category)}">${cat.emoji} ${cat.label}</span>
+                        <span class="news-category-badge news-category-${escapeHtml(item.category)}">${cat.label}</span>
                         <span class="news-date">${formattedDate}</span>
                         ${pinnedBadge}
                     </div>

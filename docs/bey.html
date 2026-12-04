@@ -6,6 +6,8 @@
     <title>suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1 id="pageTitle">Bey Profile</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -72,7 +68,7 @@
                         <!-- Parts will be dynamically added -->
                     </div>
                     <a id="compareBeyBtn" href="#" class="compare-bey-btn" title="Compare this Bey">
-                        ⚔️ Compare
+                         Compare
                     </a>
                 </div>
             </div>
@@ -80,7 +76,7 @@
             <!-- Arena Selector for Plots (moved higher for better visibility) -->
             <div class="profile-section" id="arenaPlotSelector" style="display: none;">
                 <div class="arena-plot-selector-container">
-                    <label for="arenaPlotSelect" class="arena-plot-label">🏟️ View Stats & Plots for Arena:</label>
+                    <label for="arenaPlotSelect" class="arena-plot-label">View Stats & Plots for Arena:</label>
                     <select id="arenaPlotSelect" class="arena-plot-select">
                         <option value="xtreme" selected>Xtreme Stadium (Season/Global)</option>
                         <option value="drop_attack">Drop Attack Beystadium</option>
@@ -105,24 +101,24 @@
             </div>
             
             <!-- RPG Stats Section -->
-            <details class="profile-section-details" id="rpgStatsSection" style="display: none;" open>
-                <summary class="section-summary">⚔️ Skill Bars</summary>
+            <section class="profile-section" id="rpgStatsSection" style="display: none;">
+                <h3 class="section-title">Skill Bars</h3>
                 <div id="rpgStatsContainer" class="rpg-stats-container">
                     <!-- RPG stat bars will be dynamically added -->
                 </div>
-            </details>
+            </section>
             
-            <!-- Stats Section (collapsible) -->
-            <details class="profile-section-details">
-                <summary class="section-summary">📊 Statistics</summary>
+            <!-- Statistics (always visible) -->
+            <section class="profile-section" id="statsSection">
+                <h3 class="section-title">Statistics</h3>
                 <div id="statsGrid" class="stats-grid">
                     <!-- Stats will be dynamically added -->
                 </div>
-            </details>
+            </section>
             
             <!-- Advanced Stats Section (collapsible) -->
             <details class="profile-section-details" id="advancedStatsSection" style="display: none;">
-                <summary class="section-summary">📈 Advanced Statistics & Plots</summary>
+                <summary class="section-summary">Advanced Statistics & Plots</summary>
                 <div id="advancedStatsGrid" class="stats-grid">
                     <!-- Advanced stats will be dynamically added -->
                 </div>
@@ -130,7 +126,7 @@
             
             <!-- ELO History Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="plotSection" style="display: none;">
-                <summary class="section-summary">📈 ELO History</summary>
+                <summary class="section-summary">ELO History</summary>
                 <div class="profile-plot-container" id="eloPlotContainer">
                     <!-- Interactive plot will be embedded here, or fallback to static image -->
                     <iframe id="eloPlotFrame" src="" style="width: 100%; height: 550px; border: none; display: none;"></iframe>
@@ -140,7 +136,7 @@
             
             <!-- Position History Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="positionPlotSection" style="display: none;">
-                <summary class="section-summary">📊 Position History</summary>
+                <summary class="section-summary">Position History</summary>
                 <div class="profile-plot-container" id="positionPlotContainer">
                     <!-- Interactive plot will be embedded here, or fallback to static image -->
                     <iframe id="positionPlotFrame" src="" style="width: 100%; height: 550px; border: none; display: none;"></iframe>
@@ -150,7 +146,7 @@
 
             <!-- K-Factor / Form-EMA Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="kfactorPlotSection" style="display: none;">
-                <summary class="section-summary">⚡ K-Factor / Form-EMA</summary>
+                <summary class="section-summary">K-Factor / Form-EMA</summary>
                 <div class="profile-plot-container" id="kfactorPlotContainer">
                     <img id="kfactorPlot" src="" alt="K-Factor / Form-EMA History" class="profile-plot" style="display: none;">
                 </div>
@@ -158,7 +154,7 @@
 
             <!-- Score Distribution Section (collapsible) -->
             <details class="profile-section-details" id="scoreDistSection" style="display: none;">
-                <summary class="section-summary">🎯 Score Distribution</summary>
+                <summary class="section-summary">Score Distribution</summary>
                 <div id="scoreDistContent">
                     <div class="score-dist-bey-layout">
                         <div class="score-dist-bey-chart-container">
@@ -173,7 +169,7 @@
 
             <!-- Finish Type Distribution Section (collapsible) -->
             <details class="profile-section-details" id="finishTypeDistSection" style="display: none;">
-                <summary class="section-summary">🏁 Finish Type Distribution</summary>
+                <summary class="section-summary">Finish Type Distribution</summary>
                 <div id="finishTypeDistContent">
                     <div class="score-dist-bey-layout">
                         <div class="score-dist-bey-chart-container">
@@ -188,7 +184,7 @@
             
             <!-- History/Timeline Section -->
             <div class="profile-section" id="historySection" style="display: none;">
-                <h3 class="section-title">📜 History & Timeline</h3>
+                <h3 class="section-title">History & Timeline</h3>
                 
                 <!-- Performance Trends -->
                 <div class="history-trends">
@@ -231,7 +227,7 @@
                 
                 <!-- Milestones Section -->
                 <div class="milestones-section">
-                    <h4 class="subsection-title">🏅 Milestones</h4>
+                    <h4 class="subsection-title">Milestones</h4>
                     <div id="milestonesContainer" class="milestones-grid">
                         <!-- Milestones will be dynamically added -->
                     </div>
@@ -239,7 +235,7 @@
                 
                 <!-- Timeline (collapsible) -->
                 <details class="timeline-details">
-                    <summary class="timeline-summary">📅 Full Match Timeline</summary>
+                    <summary class="timeline-summary">Full Match Timeline</summary>
                     <div id="timelineContainer" class="timeline-container">
                         <!-- Timeline entries will be dynamically added -->
                     </div>
@@ -248,12 +244,12 @@
             
             <!-- Counters & Matchups Section (collapsible, hidden by default) -->
             <details class="profile-section-details" id="countersSection" style="display: none;">
-                <summary class="section-summary">🛡️ Counters & Matchups</summary>
+                <summary class="section-summary">Counters & Matchups</summary>
                 
                 <div class="counters-matchups-container">
                     <!-- Best Counter (who beats this bey) -->
                     <div class="matchup-category" id="bestCounterSection">
-                        <h4 class="matchup-category-title">⚠️ Hardest Matchup</h4>
+                        <h4 class="matchup-category-title">Hardest Matchup</h4>
                         <p class="matchup-description">This bey struggles against:</p>
                         <div id="bestCounterCard" class="matchup-card-container">
                             <!-- Best counter card -->
@@ -262,7 +258,7 @@
                     
                     <!-- Easiest Matchups (beys this one counters) -->
                     <div class="matchup-category" id="easiestMatchupsSection">
-                        <h4 class="matchup-category-title">✅ Easiest Matchups</h4>
+                        <h4 class="matchup-category-title">Easiest Matchups</h4>
                         <p class="matchup-description">This bey performs well against:</p>
                         <div id="easiestMatchupsList" class="matchup-cards-grid">
                             <!-- Easiest matchup cards -->
@@ -277,7 +273,7 @@
             
             <!-- Season History Section (collapsible) -->
             <details class="profile-section-details" id="seasonSection" style="display: none;">
-                <summary class="section-summary">🏅 Season History</summary>
+                <summary class="section-summary">Season History</summary>
                 <div id="seasonContainer">
                     <!-- Season data will be dynamically added -->
                 </div>
@@ -285,12 +281,12 @@
             
             <!-- Related Beys Section -->
             <div class="profile-section" id="relatedBeysSection" style="display: none;">
-                <h3 class="section-title">🔗 Related Beys</h3>
+                <h3 class="section-title">Related Beys</h3>
                 
                 <div class="related-beys-container">
                     <!-- Bey Family -->
                     <div class="related-category" id="beyFamilySection">
-                        <h4 class="related-category-title">👨‍👩‍👧‍👦 Bey Family</h4>
+                        <h4 class="related-category-title">Bey Family</h4>
                         <div id="beyFamilyBeys" class="related-beys-grid">
                             <!-- Related beys from same family -->
                         </div>
@@ -298,7 +294,7 @@
                     
                     <!-- Similar Parts -->
                     <div class="related-category" id="samePartsSection">
-                        <h4 class="related-category-title">🔧 Same Parts</h4>
+                        <h4 class="related-category-title">Same Parts</h4>
                         <div id="samePartsBeys" class="related-beys-grid">
                             <!-- Related beys with same parts -->
                         </div>
@@ -306,7 +302,7 @@
                     
                     <!-- Frequent Opponents -->
                     <div class="related-category" id="frequentOpponentsSection">
-                        <h4 class="related-category-title">⚔️ Frequent Opponents</h4>
+                        <h4 class="related-category-title">Frequent Opponents</h4>
                         <div id="frequentOpponentsBeys" class="related-beys-list">
                             <!-- Frequent opponents -->
                         </div>
@@ -314,7 +310,7 @@
                     
                     <!-- Similar Performance -->
                     <div class="related-category" id="similarPerformanceSection">
-                        <h4 class="related-category-title">📊 Similar ELO</h4>
+                        <h4 class="related-category-title">Similar ELO</h4>
                         <div id="similarPerformanceBeys" class="related-beys-grid">
                             <!-- Similar performance beys -->
                         </div>
@@ -325,6 +321,20 @@
     </div>
 </main>
 
+<!-- Advanced Details: seitlicher Reiter + Panel (Sektionen werden per JS hierher verschoben) -->
+<button type="button" id="advTab" class="adv-tab" aria-controls="advDrawer" aria-expanded="false" hidden>
+    <i class="ic ic-panel" aria-hidden="true"></i><span>Advanced Details</span>
+</button>
+<div id="advScrim" class="adv-scrim" hidden></div>
+<aside id="advDrawer" class="adv-drawer" role="dialog" aria-modal="true" aria-label="Advanced details" hidden>
+    <header class="adv-drawer-head">
+        <h2 class="adv-drawer-title">Advanced Details</h2>
+        <button type="button" id="advClose" class="adv-close" aria-label="Close advanced details"><i class="ic ic-close" aria-hidden="true"></i></button>
+    </header>
+    <div id="advTabs" class="adv-tabs" role="tablist"></div>
+    <div id="advBody" class="adv-body"></div>
+</aside>
+
 <!-- Footer loaded dynamically from footer.html -->
 <div id="site-footer"></div>
 
@@ -332,9 +342,128 @@
 <script defer src="footer-loader.js"></script>
 
 <script>
+
+// ---------------------------------------------------------------------------
+// Advanced Details drawer: moves the heavy sections (history plots, advanced stats,
+// matchups ...) out of the page flow into a side panel that opens on demand.
+// Each section keeps its id, so the existing render functions keep working.
+// ---------------------------------------------------------------------------
+const ADV_PANELS = [
+    ['plotSection', 'Elo History'],
+    ['positionPlotSection', 'Position'],
+    ['kfactorPlotSection', 'Form'],
+    ['advancedStatsSection', 'Advanced Stats'],
+    ['scoreDistSection', 'Scores'],
+    ['finishTypeDistSection', 'Finishes'],
+    ['historySection', 'Timeline'],
+    ['countersSection', 'Matchups'],
+    ['seasonSection', 'Seasons'],
+    ['xpHistorySection', 'XP']
+];
+
+function setupAdvancedDrawer() {
+    const drawer = document.getElementById('advDrawer');
+    const tabBtn = document.getElementById('advTab');
+    const scrim = document.getElementById('advScrim');
+    const tabs = document.getElementById('advTabs');
+    const body = document.getElementById('advBody');
+    if (!drawer || !tabBtn || !tabs || !body) return;
+
+    let active = null;
+    const panels = [];
+
+    function adopt(id, label, el) {
+        const prev = panels.findIndex(p => p.id === id);
+        if (prev >= 0) {
+            panels[prev].btn.remove();
+            panels.splice(prev, 1);
+        }
+        if (el.tagName === 'DETAILS') el.open = true;
+        el.classList.add('adv-panel');
+        body.appendChild(el);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'adv-tab-btn';
+        btn.setAttribute('role', 'tab');
+        btn.textContent = label;
+        btn.hidden = true;
+        btn.addEventListener('click', () => activate(id));
+        tabs.appendChild(btn);
+        const panel = { id, el, btn };
+        panels.push(panel);
+        new MutationObserver(() => refresh()).observe(el, { attributes: true, attributeFilter: ['style'] });
+        if (typeof refresh === 'function') refresh();
+    }
+
+    ADV_PANELS.forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        if (el) adopt(id, label, el);
+    });
+    window.__advAdopt = adopt;
+
+    function available(p) {
+        return p.el.style.display !== 'none';
+    }
+
+    function activate(id) {
+        active = id;
+        panels.forEach(p => {
+            const on = p.id === id;
+            p.el.classList.toggle('is-active', on);
+            p.btn.classList.toggle('is-active', on);
+            p.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        // Charts/iframes created while hidden need a layout pass once visible.
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    }
+
+    function refresh() {
+        let first = null;
+        panels.forEach(p => {
+            const ok = available(p);
+            p.btn.hidden = !ok;
+            if (ok && !first) first = p.id;
+        });
+        tabBtn.hidden = !first;
+        const current = panels.find(p => p.id === active);
+        if (!current || !available(current)) {
+            if (first) activate(first);
+            else active = null;
+        }
+    }
+
+    function setOpen(open) {
+        drawer.hidden = !open;
+        scrim.hidden = !open;
+        tabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('adv-open', open);
+        if (open) {
+            refresh();
+            window.dispatchEvent(new Event('resize'));
+            document.getElementById('advClose').focus();
+        } else {
+            tabBtn.focus();
+        }
+    }
+
+    tabBtn.addEventListener('click', () => setOpen(drawer.hidden));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.getElementById('advClose').addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+    });
+    refresh();
+    // Sections are shown/hidden asynchronously by the render functions.
+    window.__advRefresh = refresh;
+}
+
+document.addEventListener('DOMContentLoaded', setupAdvancedDrawer);
+
 // Get bey name from URL parameter
 const params = new URLSearchParams(window.location.search);
-const beyName = params.get('name');
+// The URL may carry the full product name ("DranSword 3-60F", as linked from the wiki);
+// leaderboards, matches and plots are keyed by the blade name, so it is resolved after loading.
+let beyName = params.get('name');
 
 // Data storage
 let beyData = null;
@@ -353,6 +482,7 @@ let countersData = [];
 let seasonData = {};
 let seasonsMeta = {};   // populated from seasons.json — used to determine if a season is finished
 let xpLeaderboardData = null;
+let glickoData = null;
 let xpHistoryData = null;
 let currentArena = localStorage.getItem('beyPageArena') || 'xtreme'; // Track current arena for plots, load from localStorage
 
@@ -433,6 +563,7 @@ async function loadData() {
         const beys = await beyResponse.json();
         allBeysData = beys;
         beyData = findBeyByName(beys, beyName);
+        if (beyData && beyData.blade) beyName = beyData.blade;
         
         // Load leaderboard data (arena-specific for stats display)
         try {
@@ -594,6 +725,19 @@ async function loadData() {
             seasonsMeta = metaResponse.ok ? await metaResponse.json() : {};
         } catch (e) {
             seasonsMeta = {};
+        }
+
+        // Load Glicko-2 rating (optional)
+        try {
+            const glickoResponse = await fetch(DATA_PATHS.GLICKO_LEADERBOARD_CSV);
+            if (glickoResponse.ok) {
+                const glickoRows = parseCSV(await glickoResponse.text());
+                const wanted = normalizeBeyName(beyName);
+                glickoData = glickoRows.find(r => normalizeBeyName(r.Bey) === wanted) || null;
+            }
+        } catch (e) {
+            console.warn('Could not load Glicko data:', e);
+            glickoData = null;
         }
 
         // Load XP leaderboard data
@@ -963,15 +1107,14 @@ function renderKeyStats() {
     const keyStatsSection = document.getElementById('keyStatsSection');
     keyStatsGrid.innerHTML = '';
     
-    if (!leaderboardData && !xpLeaderboardData) {
+    if (!leaderboardData && !xpLeaderboardData && !glickoData) {
         return;
     }
     
     const elo = leaderboardData ? leaderboardData.ELO : null;
-    const powerIndex = leaderboardData ? leaderboardData.PowerIndex : null;
     
     // Only show if we have at least one key stat
-    if (!elo && !powerIndex && !xpLeaderboardData) {
+    if (!elo && !xpLeaderboardData && !glickoData) {
         return;
     }
     
@@ -991,17 +1134,22 @@ function renderKeyStats() {
         keyStatsGrid.appendChild(eloCard);
     }
     
-    // Power Index Card
-    if (powerIndex) {
-        const pwrClass = getPowerIndexClass(parseFloat(powerIndex));
-        const pwrCard = document.createElement('div');
-        pwrCard.className = `key-stat-card ${pwrClass}`;
-        pwrCard.innerHTML = `
-            <div class="key-stat-label">Power Index</div>
-            <div class="key-stat-value ${pwrClass}">${powerIndex}</div>
-            <div class="key-stat-desc">Meta Score (0-100)</div>
+    // Glicko-2 Card (rating, tier icon, rank, uncertainty)
+    if (glickoData && glickoData.Rating) {
+        const tier = glickoData.Tier || 'Unranked';
+        const tierFile = tier.toLowerCase().replace(/ /g, '-');
+        const provisional = glickoData.Status && glickoData.Status !== 'Established';
+        const glickoCard = document.createElement('div');
+        glickoCard.className = 'key-stat-card glicko-card';
+        glickoCard.innerHTML = `
+            <div class="key-stat-label">Glicko-2 Rating</div>
+            <div class="key-stat-value"><img class="glicko-tier-icon" src="icons/ranks/${tierFile}.svg" alt="${tier}" width="34" height="34"><span>${Math.round(parseFloat(glickoData.Rating))}</span></div>
+            <div class="key-stat-desc">${tier} &middot; Rank #${glickoData.Rank} &middot; &plusmn;${Math.round(parseFloat(glickoData.RD))}${provisional ? ' &middot; Provisional' : ''}</div>
         `;
-        keyStatsGrid.appendChild(pwrCard);
+        glickoCard.title = 'Open Glicko-2 ranking';
+        glickoCard.style.cursor = 'pointer';
+        glickoCard.onclick = () => { window.location.href = 'glicko-leaderboard.html'; };
+        keyStatsGrid.appendChild(glickoCard);
     }
 
     // XP Level Card
@@ -1016,7 +1164,7 @@ function renderKeyStats() {
         xpCard.className = 'key-stat-card';
         xpCard.innerHTML = `
             <div class="key-stat-label">Level</div>
-            <div class="key-stat-value"><img style="width:56px;height:56px;vertical-align:middle;" src="icons/badges/level/lv${lvl}.svg" alt="Level ${lvl}">${prestigeStars}</div>
+            <div class="key-stat-value"><span class="lvl-badge big l${lvl}" role="img" aria-label="Level ${lvl}"><b>${lvl}</b></span>${prestigeStars}</div>
             <div class="key-stat-desc">
                 <div style="margin-bottom:4px;">${Math.round(xpIn)} / ${Math.round(xpNeeded)} XP</div>
                 <div style="background:var(--bg-light,#e0e0e0);border-radius:4px;height:6px;overflow:hidden;">
@@ -1029,16 +1177,6 @@ function renderKeyStats() {
         xpCard.onclick = () => { window.location.href = 'levels.html'; };
         keyStatsGrid.appendChild(xpCard);
     }
-}
-
-// Get Power Index color class
-function getPowerIndexClass(pwr) {
-    if (isNaN(pwr)) return '';
-    if (pwr >= 80) return 'trend-very-positive';
-    if (pwr >= 60) return 'trend-positive';
-    if (pwr >= 40) return 'trend-neutral';
-    if (pwr >= 20) return 'trend-negative';
-    return 'trend-very-negative';
 }
 
 function renderXpHistorySection() {
@@ -1101,36 +1239,36 @@ function renderXpHistorySection() {
             : Math.round(streakPctRaw);
         // only push parts that have a non-zero value to avoid clutter (except for base and result bonus as these are always non-zero)
         const parts = [
-            `🎮${Number(s.base_xp || 0).toFixed(0)}`,
-            `🏆${Number(s.result_bonus || 0).toFixed(0)}`
+            `Base ${Number(s.base_xp || 0).toFixed(0)}`,
+            `Result ${Number(s.result_bonus || 0).toFixed(0)}`
         ];
         if (s.performance_bonus > 0) {
-            parts.push(`📈${Number(s.performance_bonus || 0).toFixed(1)}`)
+            parts.push(`Perf ${Number(s.performance_bonus || 0).toFixed(1)}`)
         }
         if (s.high_stakes_bonus > 0) {
-            parts.push(`🔥${Number(s.high_stakes_bonus || 0).toFixed(1)}`);
+            parts.push(`HighStakes ${Number(s.high_stakes_bonus || 0).toFixed(1)}`);
         }
         if (s.match_length_bonus > 0) {
-            parts.push(`⏱️${Number(s.match_length_bonus || 0).toFixed(1)}`);
+            parts.push(`Length ${Number(s.match_length_bonus || 0).toFixed(1)}`);
         }
         if (s.season_matchday_xp) {
-            parts.push(`🏟️${Number(s.season_matchday_xp ?? 0).toFixed(0)}`);
+            parts.push(`Season ${Number(s.season_matchday_xp ?? 0).toFixed(0)}`);
         }
         if (s.qualification_xp) {
-            parts.push(`💰${Number(s.qualification_xp ?? 0).toFixed(0)}`);
+            parts.push(`Qual ${Number(s.qualification_xp ?? 0).toFixed(0)}`);
         }
         if (s.season_cup_xp) {
-            parts.push(`🏅${Number(s.season_cup_xp ?? 0).toFixed(0)}`);
+            parts.push(`Cup ${Number(s.season_cup_xp ?? 0).toFixed(0)}`);
         }
         if (s.tournament_match_xp) {
-            parts.push(`🎯${Number(s.tournament_match_xp ?? 0).toFixed(0)}`);
+            parts.push(`Tourn ${Number(s.tournament_match_xp ?? 0).toFixed(0)}`);
         }
         if (streakPct > 0) {
-            parts.push(`⚡${streakPct}%(${Number(s.win_streak || 0)})`);
+            parts.push(`Streak ${streakPct}%(${Number(s.win_streak || 0)})`);
         }
         const prestigeMultiplier = Number(s.prestige_multiplier || 0);
         if (prestigeMultiplier && prestigeMultiplier !== 1) {
-            parts.push(`⭐×${prestigeMultiplier.toFixed(2)}`);
+            parts.push(`×${prestigeMultiplier.toFixed(2)}`);
         }
         return parts.join(' ');
     };
@@ -1139,20 +1277,20 @@ function renderXpHistorySection() {
     section.className = 'profile-section-details';
     section.id = 'xpHistorySection';
     section.innerHTML = `
-        <summary class="section-summary">🎮 XP History</summary>
+        <summary class="section-summary">XP History</summary>
         <div class="profile-section-content" style="padding: 12px 16px;">
             <div class="xp-history-calc-legend">
-                <span><b>🎮</b> Base</span>
-                <span><b>🏆</b> Result</span>
-                <span><b>📈</b> Perf</span>
-                <span><b>🔥</b> High-Stakes</span>
-                <span><b>⏱️</b> Length</span>
-                <span><b>⚡</b> Streak % (count)</span>
-                <span><b>🏟️</b> Season</span>
-                <span><b>💰</b> Qualification</span>
-                <span><b>🏅</b> Season Cup</span>
-                <span><b>🎯</b> Tournament</span>
-                <span><b>⭐</b> Prestige</span>
+                <span><b>Base</b></span>
+                <span><b>Result</b></span>
+                <span><b>Perf</b></span>
+                <span><b>High-Stakes</b></span>
+                <span><b>Length</b></span>
+                <span><b>Streak % (count)</b></span>
+                <span><b>Season</b></span>
+                <span><b>Qualification</b></span>
+                <span><b>Season Cup</b></span>
+                <span><b>Tournament</b></span>
+                <span><b>Prestige</b></span>
             </div>
             <div style="overflow-x:auto;">
                 <table class="advanced-table" style="width:100%;">
@@ -1197,10 +1335,10 @@ function renderXpHistorySection() {
                                     ? '<span class="tier-badge-subtle">Season End</span>'
                                     : '<span class="tier-badge-subtle">XP Event</span>');
                             const sourceText = r.type === 'tournament'
-                                ? `🏆 ${escapeHtml(r.source)}`
+                                ? escapeHtml(r.source)
                                 : (r.type === 'season_end'
-                                    ? `📅 ${escapeHtml(r.source)}`
-                                    : `🎯 ${escapeHtml(r.source)}`);
+                                    ? escapeHtml(r.source)
+                                    : escapeHtml(r.source));
                             const oppOrTier = r.type === 'season_end'
                                 ? `<span class="tier-badge-subtle">${String(d.tier || 'all').toLowerCase() === 'all' ? 'All Tiers' : `Tier ${escapeHtml(d.tier)}`}</span>`
                                 : '—';
@@ -1220,9 +1358,8 @@ function renderXpHistorySection() {
         </div>
     `;
 
-    const historySection = document.getElementById('historySection');
-    if (historySection && historySection.parentNode === profileContent) {
-        profileContent.insertBefore(section, historySection);
+    if (window.__advAdopt) {
+        window.__advAdopt('xpHistorySection', 'XP', section);
     } else {
         profileContent.appendChild(section);
     }
@@ -1273,7 +1410,7 @@ function renderArchetype() {
     archetypeContainer.innerHTML = `
         <div class="archetype-card archetype-category-${archetype.category}" style="--archetype-color: ${archetype.color}">
             <div class="archetype-header">
-                <span class="archetype-icon">${archetype.icon}</span>
+                <span class="archetype-icon"><img class="arch-ic" src="icons/archetypes/${String(archetype.name).toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" onerror="this.remove()"></span>
                 <div class="archetype-info">
                     <span class="archetype-name">${escapeHtml(archetype.name)}</span>
                     <span class="archetype-category-badge archetype-category-${archetype.category}">${escapeHtml(archetype.category)}</span>
@@ -1310,11 +1447,11 @@ function renderRpgStats() {
     
     // Define stat configurations with icons and display names
     const statConfig = {
-        attack: { icon: '⚔️', name: 'Attack', desc: 'Offensive pressure and high-impact scoring' },
-        defense: { icon: '🛡️', name: 'Defense', desc: 'Ability to resist high-impact losses' },
-        stamina: { icon: '💪', name: 'Stamina', desc: 'Endurance and spin finish performance' },
-        control: { icon: '🎯', name: 'Control', desc: 'Consistency and match flow stability' },
-        meta_impact: { icon: '⭐', name: 'Meta', desc: 'Competitive relevance and meta influence' }
+        attack: { icon: '<i class=\"ic ic-skill-attack\" aria-hidden=\"true\"></i>', name: 'Attack', desc: 'Offensive pressure and high-impact scoring' },
+        defense: { icon: '<i class=\"ic ic-skill-defense\" aria-hidden=\"true\"></i>', name: 'Defense', desc: 'Ability to resist high-impact losses' },
+        stamina: { icon: '<i class=\"ic ic-skill-stamina\" aria-hidden=\"true\"></i>', name: 'Stamina', desc: 'Endurance and spin finish performance' },
+        control: { icon: '<i class=\"ic ic-skill-control\" aria-hidden=\"true\"></i>', name: 'Control', desc: 'Consistency and match flow stability' },
+        meta_impact: { icon: '<i class=\"ic ic-skill-meta\" aria-hidden=\"true\"></i>', name: 'Meta', desc: 'Competitive relevance and meta influence' }
     };
     
     // Sub-metric display names for tooltips
@@ -1466,7 +1603,7 @@ function renderRpgStats() {
                 <div class="rpg-stat-label">
                     <span class="rpg-stat-label-icon">${config.icon}</span>
                     <span>${config.name}</span>
-                    <span class="rpg-stat-info-btn" title="Click to see calculation details">ℹ️</span>
+                    <span class="rpg-stat-info-btn" title="Click to see calculation details"><i class="ic ic-info" aria-hidden="true"></i></span>
                 </div>
                 <div class="rpg-stat-bar-container">
                     <div class="rpg-stat-tiles">
@@ -1523,15 +1660,15 @@ function renderStats() {
     
     // Define stats to display (ELO and Power Index are shown in key stats section)
     const stats = [
-        { label: 'Rank', value: leaderboardData.Platz, icon: '🏆', highlight: 'rank' },
-        { label: 'Matches', value: leaderboardData.Matches || leaderboardData.Spiele, icon: '🎮' },
-        { label: 'Wins', value: leaderboardData.Wins || leaderboardData.Siege, icon: '✅' },
-        { label: 'Losses', value: leaderboardData.Losses || leaderboardData.Niederlagen, icon: '❌' },
-        { label: 'Winrate', value: winrate, icon: '📈', highlight: 'winrate' },
-        { label: 'Points For', value: leaderboardData.PointsFor || leaderboardData['Gewonnene Punkte'], icon: '⬆️' },
-        { label: 'Points Against', value: leaderboardData.PointsAgainst || leaderboardData['Verlorene Punkte'], icon: '⬇️' },
-        { label: 'Point Diff', value: pointdiff, icon: '📉', highlight: 'pointdiff' },
-        { label: 'ELO Trend', value: trend, icon: '📈', highlight: 'trend' }
+        { label: 'Rank', value: leaderboardData.Platz, icon: '', highlight: 'rank' },
+        { label: 'Matches', value: leaderboardData.Matches || leaderboardData.Spiele, icon: '' },
+        { label: 'Wins', value: leaderboardData.Wins || leaderboardData.Siege, icon: '' },
+        { label: 'Losses', value: leaderboardData.Losses || leaderboardData.Niederlagen, icon: '' },
+        { label: 'Winrate', value: winrate, icon: '', highlight: 'winrate' },
+        { label: 'Points For', value: leaderboardData.PointsFor || leaderboardData['Gewonnene Punkte'], icon: '' },
+        { label: 'Points Against', value: leaderboardData.PointsAgainst || leaderboardData['Verlorene Punkte'], icon: '' },
+        { label: 'Point Diff', value: pointdiff, icon: '', highlight: 'pointdiff' },
+        { label: 'ELO Trend', value: trend, icon: '', highlight: 'trend' }
     ];
     
     stats.forEach(stat => {
@@ -1665,12 +1802,12 @@ function renderAdvancedStats() {
     
     // Define advanced stats to display
     const advancedStats = [
-        { label: 'Volatility', value: leaderboardData.Volatility, icon: '📊', highlight: 'volatility' },
-        { label: 'Avg ELO Change', value: leaderboardData['AvgΔELO'], icon: '📈', highlight: 'trend' },
-        { label: 'Max ELO Gain', value: leaderboardData['MaxΔELO'], icon: '⬆️', highlight: 'positive' },
-        { label: 'Max ELO Loss', value: leaderboardData['MinΔELO'], icon: '⬇️', highlight: 'negative' },
-        { label: 'Upset Wins', value: leaderboardData.UpsetWins, icon: '🎯', highlight: 'upsetwins' },
-        { label: 'Upset Losses', value: leaderboardData.UpsetLosses, icon: '💔', highlight: 'upsetlosses' }
+        { label: 'Volatility', value: leaderboardData.Volatility, icon: '', highlight: 'volatility' },
+        { label: 'Avg ELO Change', value: leaderboardData['AvgΔELO'], icon: '', highlight: 'trend' },
+        { label: 'Max ELO Gain', value: leaderboardData['MaxΔELO'], icon: '', highlight: 'positive' },
+        { label: 'Max ELO Loss', value: leaderboardData['MinΔELO'], icon: '', highlight: 'negative' },
+        { label: 'Upset Wins', value: leaderboardData.UpsetWins, icon: '', highlight: 'upsetwins' },
+        { label: 'Upset Losses', value: leaderboardData.UpsetLosses, icon: '', highlight: 'upsetlosses' }
     ];
     
     advancedStats.forEach(stat => {
@@ -2134,11 +2271,11 @@ function renderFinishTypeDistribution() {
     }
 
     const typeLabels = {
-        spin: '💨 Spin',
-        burst: '💥 Burst',
-        extreme: '⚡ Xtreme',
-        pocket: '🕳️ Pocket',
-        stadium_exit: '🚪 Stadium Exit'
+        spin: 'Spin',
+        burst: 'Burst',
+        extreme: 'Xtreme',
+        pocket: 'Pocket',
+        stadium_exit: 'Stadium Exit'
     };
 
     const labels = activeTypes.map(t => typeLabels[t] || t);
@@ -2411,7 +2548,7 @@ function calculateMilestones() {
     if (matchesData.length > 0) {
         const firstMatch = matchesData[0];
         milestones.push({
-            icon: '🎬',
+            icon: '',
             title: 'First Appearance',
             value: formatDate(firstMatch.date),
             description: `vs ${normalizeBeyName(firstMatch.beyA) === normalizedName ? firstMatch.beyB : firstMatch.beyA}`
@@ -2445,7 +2582,7 @@ function calculateMilestones() {
         // Only show milestones if valid values were found
         if (peakDate && isFinite(peakElo)) {
             milestones.push({
-                icon: '⭐',
+                icon: '',
                 title: 'Peak ELO',
                 value: Math.round(peakElo),
                 description: formatDate(peakDate)
@@ -2455,7 +2592,7 @@ function calculateMilestones() {
         // Only show low ELO if it's different from peak and is valid
         if (lowDate && isFinite(lowElo) && lowElo !== peakElo) {
             milestones.push({
-                icon: '📉',
+                icon: '',
                 title: 'Low ELO',
                 value: Math.round(lowElo),
                 description: formatDate(lowDate)
@@ -2472,7 +2609,7 @@ function calculateMilestones() {
         const worstEntry = positionTimeseries.find(p => parseInt(p.Position) === worstPosition);
         
         milestones.push({
-            icon: '🏅',
+            icon: '',
             title: 'Best Rank',
             value: `#${bestPosition}`,
             description: bestEntry ? formatDate(bestEntry.Date) : ''
@@ -2481,7 +2618,7 @@ function calculateMilestones() {
         // Only show worst rank if it's different from best (not a flat curve)
         if (worstPosition !== bestPosition) {
             milestones.push({
-                icon: '⚠️',
+                icon: '',
                 title: 'Worst Rank',
                 value: `#${worstPosition}`,
                 description: worstEntry ? formatDate(worstEntry.Date) : ''
@@ -2493,7 +2630,7 @@ function calculateMilestones() {
     const matchCount = matchesData.length;
     if (matchCount >= 10) {
         milestones.push({
-            icon: '🎮',
+            icon: '',
             title: 'Total Matches',
             value: matchCount,
             description: matchCount >= 50 ? 'Veteran' : matchCount >= 25 ? 'Experienced' : 'Active'
@@ -2516,7 +2653,7 @@ function calculateMilestones() {
     
     if (maxStreak >= 3) {
         milestones.push({
-            icon: '🔥',
+            icon: '',
             title: 'Best Win Streak',
             value: `${maxStreak} wins`,
             description: maxStreak >= 5 ? 'Dominant' : 'Impressive'
@@ -2526,7 +2663,7 @@ function calculateMilestones() {
     // Tournament wins
     if (tournamentsData.length > 0) {
         milestones.push({
-            icon: '🏆',
+            icon: '',
             title: 'Tournament Wins',
             value: tournamentsData.length,
             description: tournamentsData.map(t => t.name).join(', ')
@@ -2784,8 +2921,8 @@ function renderCountersSection() {
         bestCounterCard.innerHTML = `
             <a href="bey.html?name=${encodeURIComponent(counterName)}" class="matchup-card matchup-hard">
                 <div class="matchup-card-header">
-                    <span class="matchup-bey-name">🎯 ${escapeHtml(counterName)}</span>
-                    <span class="matchup-effectiveness">⚠️</span>
+                    <span class="matchup-bey-name">${escapeHtml(counterName)}</span>
+                    <span class="matchup-effectiveness"></span>
                 </div>
                 <div class="matchup-card-stats">
                     <div class="matchup-stat">
@@ -2830,8 +2967,8 @@ function renderCountersSection() {
             return `
                 <a href="bey.html?name=${encodeURIComponent(opponentName)}" class="matchup-card matchup-easy">
                     <div class="matchup-card-header">
-                        <span class="matchup-bey-name">✅ ${escapeHtml(opponentName)}</span>
-                        <span class="matchup-effectiveness">🔥</span>
+                        <span class="matchup-bey-name">${escapeHtml(opponentName)}</span>
+                        <span class="matchup-effectiveness"></span>
                     </div>
                     <div class="matchup-card-stats">
                         <div class="matchup-stat">

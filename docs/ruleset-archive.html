@@ -6,7 +6,9 @@
     <title>Ruleset Archive - BeybladeX ELO System</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="ruleset-archive.css">
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Ruleset Archive</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -50,7 +46,7 @@
     </div>
 
     <div class="page-header">
-        <h2>📜 Ruleset Archive & History</h2>
+        <h2>Ruleset Archive & History</h2>
         <p class="page-description">
             A complete, season-by-season record of the Seasonal League format: league structure,
             scoring, promotion & relegation rules, the Season Cup, and every change between seasons.
@@ -58,7 +54,7 @@
     </div>
 
     <section class="ruleset-intro-card">
-        <h3>📖 About this archive</h3>
+        <h3>About this archive</h3>
         <p>
             The Seasonal League has evolved since its launch. Season&nbsp;1 used a smaller
             3-tier format that was deemed too "top-heavy" (one dominant tier absorbed the
@@ -73,24 +69,24 @@
         </p>
     </section>
 
-    <h2 class="ruleset-section-title">🗂️ Season timeline</h2>
+    <h2 class="ruleset-section-title">Season timeline</h2>
     <nav class="ruleset-toc" aria-label="Season ruleset timeline">
-        <h3>📚 Jump to a season</h3>
+        <h3>Jump to a season</h3>
         <ul class="ruleset-toc-list" id="ruleset-toc-list">
             <!-- TOC entries populated by ruleset-archive.js -->
         </ul>
     </nav>
 
-    <h2 class="ruleset-section-title">📐 Per-season rulesets</h2>
+    <h2 class="ruleset-section-title">Per-season rulesets</h2>
     <div id="ruleset-seasons-container">
         <!-- Season cards rendered by ruleset-archive.js -->
         <div class="ruleset-empty">Loading ruleset history…</div>
     </div>
 
-    <h2 class="ruleset-section-title">🔁 Side-by-side comparison</h2>
+    <h2 class="ruleset-section-title">Side-by-side comparison</h2>
     <section class="ruleset-season-card">
         <div class="ruleset-season-body">
-            <h4>⚖️ Ruleset v1 (S1) vs Ruleset v2 (S2+)</h4>
+            <h4>Ruleset v1 (S1) vs Ruleset v2 (S2+)</h4>
             <p>
                 A condensed view of every change between the original S1 format and the
                 current 4-tier pyramid used in S2 and S3.
@@ -178,10 +174,10 @@
         </div>
     </section>
 
-    <h2 class="ruleset-section-title">🧠 Change highlights</h2>
+    <h2 class="ruleset-section-title">Change highlights</h2>
     <section class="ruleset-season-card">
         <div class="ruleset-season-body">
-            <h4>🆚 S1 → S2 (the big reformat)</h4>
+            <h4>S1 → S2 (the big reformat)</h4>
             <p>
                 The single most impactful change in league history. Going from a 3-tier
                 flat league to a 4-tier pyramid introduced a true <em>promotion pathway</em>
@@ -227,7 +223,7 @@
 
     <section class="ruleset-season-card">
         <div class="ruleset-season-body">
-            <h4>🔁 S2 → S3 (year-2 continuation)</h4>
+            <h4>S2 → S3 (year-2 continuation)</h4>
             <p>
                 No structural changes — Season 3 is a continuation of the v2 ruleset
                 introduced in S2. Adjustments were operational only.

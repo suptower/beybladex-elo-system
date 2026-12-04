@@ -23,13 +23,10 @@ const COLUMN_DEFINITIONS = [
     { key: 'tier', label: 'Tier', abbrev: 'Tier', sortable: true },
     { key: 'matchday', label: 'Matchday', abbrev: 'MD', sortable: true },
     { key: 'beyA', label: 'Bey A', abbrev: 'Bey A', sortable: true },
-    { key: 'preEloA', label: 'Pre ELO A', abbrev: 'Pre A', sortable: true },
-    { key: 'scoreA', label: 'Score A', abbrev: 'Sc A', sortable: true },
-    { key: 'scoreB', label: 'Score B', abbrev: 'Sc B', sortable: true },
-    { key: 'preEloB', label: 'Pre ELO B', abbrev: 'Pre B', sortable: true },
+    { key: 'scoreA', label: 'Score A', abbrev: 'Score A', sortable: true },
+    { key: 'scoreB', label: 'Score B', abbrev: 'Score B', sortable: true },
     { key: 'beyB', label: 'Bey B', abbrev: 'Bey B', sortable: true },
-    { key: 'winner', label: 'Winner', abbrev: 'Winner', sortable: true },
-    { key: 'eloDiff', label: 'ELO Diff', abbrev: 'Diff', sortable: true }
+    { key: 'winner', label: 'Winner', abbrev: 'Winner', sortable: true }
 ];
 
 // Column descriptions for legend
@@ -42,13 +39,10 @@ const COLUMN_DESCRIPTIONS = {
     'Tier': { short: 'Tier', long: 'Tier number (I-IV) - only for season and relegation matches' },
     'MD': { short: 'Matchday', long: 'Matchday number - groups matches into logical rounds within a season' },
     'Bey A': { short: 'Beyblade A', long: 'Name of the first Beyblade in the match (with ELO change shown inline)' },
-    'Pre A': { short: 'Pre-Match ELO A', long: 'ELO rating of Bey A before the match' },
-    'Sc A': { short: 'Score A', long: 'Points scored by Bey A in the match' },
-    'Sc B': { short: 'Score B', long: 'Points scored by Bey B in the match' },
-    'Pre B': { short: 'Pre-Match ELO B', long: 'ELO rating of Bey B before the match' },
+    'Score A': { short: 'Score A', long: 'Points scored by Bey A in the match' },
+    'Score B': { short: 'Score B', long: 'Points scored by Bey B in the match' },
     'Bey B': { short: 'Beyblade B', long: 'Name of the second Beyblade in the match (with ELO change shown inline)' },
     'Winner': { short: 'Match Winner', long: 'The Beyblade that won the match' },
-    'Diff': { short: 'ELO Difference', long: 'Absolute ELO difference between the two Beys before the match' }
 };
 
 const ROUND_AWARE_MATCH_TYPES = new Set(['season_cup', 'tournament']);
@@ -125,28 +119,28 @@ function getArchetypeData(beyBladeName) {
 
 // Finish type styling configuration
 const FINISH_TYPE_STYLES = {
-    spin: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Spin', icon: '🔄', points: 1 },
-    burst: { color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '💥', points: 2 },
-    pocket: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Pocket', icon: '🎯', points: 2 },
-    stadium_exit: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Stadium Exit', icon: '🥏', points: 2 },
-    extreme: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '⚡', points: 3 }
+    spin: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Spin', icon: '<span class="ic ic-spin"></span>', points: 1 },
+    burst: { color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '<span class="ic ic-burst"></span>', points: 2 },
+    pocket: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Pocket', icon: '<span class="ic ic-pocket"></span>', points: 2 },
+    stadium_exit: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Stadium Exit', icon: '<span class="ic ic-stadium-exit"></span>', points: 2 },
+    extreme: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '<span class="ic ic-extreme"></span>', points: 3 }
 };
 
 // Match type styling configuration
 const MATCH_TYPE_STYLES = {
-    exhibition: { color: '#6b7280', bgColor: 'rgba(107, 114, 128, 0.15)', label: 'Exhibition', icon: '⚔️' },
-    season: { color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.15)', label: 'Season', icon: '🏆' },
-    relegation: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Relegation', icon: '⚠️' },
-    season_cup: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Season Cup', icon: '🏅' },
-    season_cup_quarter: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Quarter-Final', icon: '🏅' },
-    season_cup_semi: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Semi-Final', icon: '🏅' },
-    season_cup_final: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Final', icon: '🏅' },
-    qualification: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Qualification', icon: '💰' },
-    tournament: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Tournament', icon: '🏟️' },
-    tournament_ro16: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Round of 16', icon: '🏟️' },
-    tournament_quarter: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Quarter-Final', icon: '🏟️' },
-    tournament_semi: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Semi-Final', icon: '🏟️' },
-    tournament_final: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Final', icon: '🏟️' }
+    exhibition: { color: '#6b7280', bgColor: 'rgba(107, 114, 128, 0.15)', label: 'Exhibition', icon: '' },
+    season: { color: '#3b82f6', bgColor: 'rgba(59, 130, 246, 0.15)', label: 'Season', icon: '' },
+    relegation: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Relegation', icon: '' },
+    season_cup: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Season Cup', icon: '' },
+    season_cup_quarter: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Quarter-Final', icon: '' },
+    season_cup_semi: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Semi-Final', icon: '' },
+    season_cup_final: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Final', icon: '' },
+    qualification: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Qualification', icon: '' },
+    tournament: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Tournament', icon: '' },
+    tournament_ro16: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Round of 16', icon: '' },
+    tournament_quarter: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Quarter-Final', icon: '' },
+    tournament_semi: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Semi-Final', icon: '' },
+    tournament_final: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Final', icon: '' }
 };
 
 // Helper function to create match type badge
@@ -294,7 +288,7 @@ async function loadMatches() {
     } catch (error) {
         console.error('Error loading matches:', error);
         document.getElementById('matchesBody').innerHTML = 
-            '<tr><td colspan="11">Error loading matches data</td></tr>';
+            '<tr><td colspan="13">Error loading matches data</td></tr>';
     }
 }
 
@@ -657,7 +651,7 @@ function displayMatches() {
     const matchesToShow = getCurrentPageMatches();
     
     if (filteredMatches.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11">No matches found</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13">No matches found</td></tr>';
         cardsContainer.innerHTML = '<div class="no-results">No matches found</div>';
         return;
     }
@@ -724,7 +718,7 @@ function displayMatches() {
         tdArena.className = 'arena-cell';
         const arenaBadge = document.createElement('span');
         arenaBadge.className = `arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}`;
-        arenaBadge.textContent = match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX';
+        arenaBadge.textContent = match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX';
         arenaBadge.title = match.arena === 'Xtreme' ? 'Xtreme Stadium' : 'Drop Attack Beystadium';
         tdArena.appendChild(arenaBadge);
         row.appendChild(tdArena);
@@ -765,11 +759,6 @@ function displayMatches() {
         tdBeyA.appendChild(createDeltaBadgeElement(match.eloChangeA));
         row.appendChild(tdBeyA);
         
-        // Pre ELO A
-        const tdPreA = document.createElement('td');
-        tdPreA.textContent = match.preEloA;
-        row.appendChild(tdPreA);
-        
         // Score A
         const tdScoreA = document.createElement('td');
         tdScoreA.textContent = match.scoreA;
@@ -781,11 +770,6 @@ function displayMatches() {
         tdScoreB.textContent = match.scoreB;
         tdScoreB.className = match.winner === match.beyB ? 'score-winner' : '';
         row.appendChild(tdScoreB);
-        
-        // Pre ELO B
-        const tdPreB = document.createElement('td');
-        tdPreB.textContent = match.preEloB;
-        row.appendChild(tdPreB);
         
         // Bey B (with inline ELO delta badge)
         const tdBeyB = document.createElement('td');
@@ -808,11 +792,6 @@ function displayMatches() {
         linkWinner.textContent = match.winner;
         tdWinner.appendChild(linkWinner);
         row.appendChild(tdWinner);
-        
-        // ELO Difference
-        const tdDiff = document.createElement('td');
-        tdDiff.textContent = match.eloDiff;
-        row.appendChild(tdDiff);
         
         // Rounds expand button
         const tdRounds = document.createElement('td');
@@ -875,19 +854,19 @@ function displayMatches() {
         let metadataHtml = '';
         if (match.seasonId || match.tier || match.matchday) {
             const metaParts = [];
-            if (match.seasonId) metaParts.push(`<span class="meta-item">⚔️ ${match.seasonId}</span>`);
-            if (match.tier) metaParts.push(`<span class="meta-item">🏆Tier ${formatTier(match.tier)}</span>`);
-            if (match.matchday) metaParts.push(`<span class="meta-item">📅 Matchday ${formatMatchday(match.matchday)}</span>`);
+            if (match.seasonId) metaParts.push(`<span class="meta-item">${match.seasonId}</span>`);
+            if (match.tier) metaParts.push(`<span class="meta-item">Tier ${formatTier(match.tier)}</span>`);
+            if (match.matchday) metaParts.push(`<span class="meta-item">Matchday ${formatMatchday(match.matchday)}</span>`);
             metadataHtml = `<div class="card-metadata">${metaParts.join(' ')}</div>`;
         }
 
-        // match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX';
+        // match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX';
         
         card.innerHTML = `
             <div class="card-header">
                 <span class="card-match-id match-id" title="Click to copy" onclick="copyMatchId('${match.matchId}')">${match.matchId}</span>
                 <span class="card-date">${match.dateFormatted}</span>
-                <span class="arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}" title="${match.arena === 'Xtreme' ? 'Xtreme Stadium' : match.arena === 'Drop Attack' ? 'Drop Attack Stadium' : 'Double Xtreme Stadium'}">${match.arena === 'Xtreme' ? '⚡X' : match.arena === 'Drop Attack' ? '🎯DA' : '💢DX'}</span>
+                <span class="arena-badge arena-${match.arena.toLowerCase().replace(/\s+/g, '-')}" title="${match.arena === 'Xtreme' ? 'Xtreme Stadium' : match.arena === 'Drop Attack' ? 'Drop Attack Stadium' : 'Double Xtreme Stadium'}">${match.arena === 'Xtreme' ? 'X' : match.arena === 'Drop Attack' ? 'DA' : 'DX'}</span>
                 <span class="match-elo-diff" title="ELO Difference">Δ${match.eloDiff} ELO</span>
             </div>
             <div class="card-match-type">
@@ -1408,7 +1387,7 @@ function createEloBreakdownHtml(match) {
         <div class="elo-breakdown">
             <details class="calc-breakdown-details">
                 <summary class="elo-breakdown-header calc-breakdown-header">
-                    <span class="elo-breakdown-title">⚡ ELO Calculation Breakdown</span>
+                    <span class="elo-breakdown-title">ELO Calculation Breakdown</span>
                 </summary>
                 <table class="elo-breakdown-table">
                     <thead>
@@ -1494,7 +1473,7 @@ function createXpBreakdownHtml(match) {
         <div class="elo-breakdown">
             <details class="calc-breakdown-details">
                 <summary class="elo-breakdown-header calc-breakdown-header">
-                    <span class="elo-breakdown-title">🎮 XP Calculation Breakdown</span>
+                    <span class="elo-breakdown-title">XP Calculation Breakdown</span>
                 </summary>
                 <table class="elo-breakdown-table">
                     <thead>
@@ -1507,8 +1486,8 @@ function createXpBreakdownHtml(match) {
                     <tbody>
                         <tr>
                             <td class="elo-param-label">Result</td>
-                            <td class="elo-param-value">${xpA.won ? '🏆 Win' : '💀 Loss'}</td>
-                            <td class="elo-param-value">${xpB.won ? '🏆 Win' : '💀 Loss'}</td>
+                            <td class="elo-param-value">${xpA.won ? 'Win' : 'Loss'}</td>
+                            <td class="elo-param-value">${xpB.won ? 'Win' : 'Loss'}</td>
                         </tr>
                         <tr>
                             <td class="elo-param-label">Base XP</td>

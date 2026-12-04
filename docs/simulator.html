@@ -6,6 +6,8 @@
     <title>Elo Outcome Simulator - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Elo Outcome Simulator</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="simulator-page" id="main-content">
     <section class="simulator-hero">
-        <h2>🎮 Elo Outcome Simulator</h2>
+        <h2>Elo Outcome Simulator</h2>
         <p class="simulator-description">
             Experiment with hypothetical matchups and preview expected Elo changes. 
             Understand the impact of wins, losses, rating disparity, and run multi-match simulations.
@@ -52,7 +48,7 @@
         <!-- Left Panel: Inputs -->
         <section class="simulator-inputs">
             <div class="input-panel">
-                <h3>⚙️ Setup</h3>
+                <h3>Setup</h3>
                 
                 <!-- Player A Selection -->
                 <div class="player-input-group">
@@ -62,8 +58,7 @@
                             <option value="">Select a Beyblade...</option>
                         </select>
                         <div class="manual-override">
-                            <label class="override-toggle">
-                                <input type="checkbox" id="playerAManual">
+                            <label class="override-toggle"><input type="checkbox" id="playerAManual">
                                 <span>Manual</span>
                             </label>
                         </div>
@@ -87,8 +82,7 @@
                             <option value="">Select a Beyblade...</option>
                         </select>
                         <div class="manual-override">
-                            <label class="override-toggle">
-                                <input type="checkbox" id="playerBManual">
+                            <label class="override-toggle"><input type="checkbox" id="playerBManual">
                                 <span>Manual</span>
                             </label>
                         </div>
@@ -106,7 +100,7 @@
 
                 <!-- Simulation Settings -->
                 <div class="simulation-settings">
-                    <h4>📊 Simulation Settings</h4>
+                    <h4>Simulation Settings</h4>
                     <div class="setting-row">
                         <label for="numMatches">Number of Matches:</label>
                         <input type="range" id="numMatches" min="1" max="50" value="10" class="range-slider">
@@ -119,8 +113,7 @@
                     </div>
                 </div>
 
-                <button class="simulate-btn" id="simulateBtn">
-                    🎲 Run Simulation
+                <button class="simulate-btn" id="simulateBtn">Run Simulation
                 </button>
             </div>
         </section>
@@ -129,7 +122,7 @@
         <section class="simulator-results">
             <!-- Single Match Results -->
             <div class="result-card single-match-card">
-                <h3>🎯 Single Match Analysis</h3>
+                <h3>Single Match Analysis</h3>
                 <div class="probability-display">
                     <div class="prob-bar-container">
                         <div class="prob-bar prob-bar-a" id="probBarA" style="width: 50%"></div>
@@ -194,7 +187,7 @@
 
             <!-- Multi-Match Simulation Results -->
             <div class="result-card multi-match-card">
-                <h3>📈 Multi-Match Simulation</h3>
+                <h3>Multi-Match Simulation</h3>
                 
                 <div class="sim-summary">
                     <div class="sim-stat">
@@ -216,7 +209,7 @@
                 </div>
 
                 <div class="percentile-ranges">
-                    <h4 id="percentileRangesTitle">📊 ELO Outcome Ranges (Player A)</h4>
+                    <h4 id="percentileRangesTitle">ELO Outcome Ranges (Player A)</h4>
                     <div class="percentile-bar-container">
                         <div class="percentile-bar" id="percentileBarA">
                             <div class="percentile-range p5-p95" id="rangeA5_95"></div>
@@ -250,7 +243,7 @@
 
     <!-- Share Section -->
     <section class="share-section">
-        <button class="share-btn" id="shareBtn">🔗 Copy Shareable Link</button>
+        <button class="share-btn" id="shareBtn">Copy Shareable Link</button>
         <span class="share-status" id="shareStatus"></span>
     </section>
 </main>
@@ -260,21 +253,15 @@
 
 <script defer src="footer-loader.js"></script>
 
+<script src="elo-calculator.js"></script>
 <script>
 // ============================================
 // ELO CALCULATION FUNCTIONS
 // ============================================
 
-const K_LEARNING = 40;
-const K_INTERMEDIATE = 24;
-const K_EXPERIENCED = 12;
+// dynamicK(matches) comes from elo-calculator.js (ELO v3, smooth K-factor, same as the Python engine).
+// Note: the simulator models plain win/loss outcomes; margin scoring and form adjustment are not simulated.
 const DEFAULT_ELO = 1000;
-
-function dynamicK(matches) {
-    if (matches < 6) return K_LEARNING;
-    if (matches < 15) return K_INTERMEDIATE;
-    return K_EXPERIENCED;
-}
 
 function expectedScore(eloA, eloB) {
     return 1 / (1 + Math.pow(10, (eloB - eloA) / 400));
@@ -530,7 +517,7 @@ function updatePlayerLabels() {
     document.getElementById('avgFinalEloBLabel').textContent = `Avg Final ELO ${nameB}`;
     
     // Update percentile and chart titles
-    document.getElementById('percentileRangesTitle').textContent = `📊 ELO Outcome Ranges (${nameA})`;
+    document.getElementById('percentileRangesTitle').textContent = `ELO Outcome Ranges (${nameA})`;
     document.getElementById('distributionChartTitle').textContent = `Final ELO Distribution (${nameA})`;
 }
 
@@ -572,8 +559,8 @@ function updateSingleMatch() {
     document.getElementById('newEloBWin').textContent = (eloB + outcomes.eloChangeBWin).toFixed(0);
     
     // Update K-factors
-    document.getElementById('kFactorA').textContent = outcomes.kFactorA;
-    document.getElementById('kFactorB').textContent = outcomes.kFactorB;
+    document.getElementById('kFactorA').textContent = outcomes.kFactorA.toFixed(1);
+    document.getElementById('kFactorB').textContent = outcomes.kFactorB.toFixed(1);
 }
 
 function runSimulation() {
@@ -813,7 +800,7 @@ function copyShareLink() {
     updateURL();
     navigator.clipboard.writeText(window.location.href).then(() => {
         const status = document.getElementById('shareStatus');
-        status.textContent = '✓ Link copied!';
+        status.textContent = 'Link copied';
         setTimeout(() => status.textContent = '', 2000);
     });
 }

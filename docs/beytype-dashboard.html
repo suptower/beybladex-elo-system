@@ -6,6 +6,8 @@
     <title>Native Bey Type Dashboard - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Native Bey Type Dashboard</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="archetype-dashboard-page" id="main-content">
     <section class="archetype-hero">
-        <h2>🧭 Native Bey Type Effectiveness Dashboard</h2>
+        <h2>Native Bey Type Effectiveness Dashboard</h2>
         <p class="archetype-description">
             Compare built-in Beyblade types (Attack, Defense, Stamina, Balance) to see which native styles
             dominate the competitive meta and how they interact with each other.
@@ -50,7 +46,7 @@
 
     <!-- Meta Insights Section -->
     <section class="meta-insights-section">
-        <h3>🎯 Key Meta Insights</h3>
+        <h3>Key Meta Insights</h3>
         <div class="insights-grid" id="insightsGrid">
             <div class="loading-placeholder">Loading insights...</div>
         </div>
@@ -58,9 +54,9 @@
 
     <!-- Type Statistics Table -->
     <section class="archetype-stats-section">
-        <h3>📊 Native Type Statistics</h3>
+        <h3>Native Type Statistics</h3>
         <div class="help-text">
-            <span class="tooltip-icon">ℹ️</span>
+            <span class="tooltip-icon">i</span>
             <span>Statistics aggregated from all Beyblades classified under each native type.
             Minimum 3 matches required per Beyblade for inclusion.</span>
         </div>
@@ -112,9 +108,9 @@
 
     <!-- Matchup Matrix Heatmap -->
     <section class="matchup-matrix-section">
-        <h3>⚔️ Type vs Type Matchup Matrix</h3>
+        <h3>Type vs Type Matchup Matrix</h3>
         <div class="help-text">
-            <span class="tooltip-icon">ℹ️</span>
+            <span class="tooltip-icon">i</span>
             <span>Winrate percentages show how often the row type wins against the column type.
             Darker green = stronger matchup. Cell shows winrate and match count.</span>
         </div>
@@ -125,7 +121,7 @@
 
     <!-- Detailed Type Breakdown -->
     <section class="archetype-details-section">
-        <h3>📋 Detailed Type Breakdown</h3>
+        <h3>Detailed Type Breakdown</h3>
         <div id="typeDetailsContainer" class="archetype-details-grid">
             <div class="loading-placeholder">Loading type details...</div>
         </div>
@@ -187,7 +183,7 @@
 
         grid.innerHTML = `
             <div class="insight-card">
-                <div class="insight-icon">👑</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Dominant Type</h4>
                     <p class="insight-value">${escapeHtml(insights.dominant_type.name)}</p>
@@ -196,7 +192,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🎯</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Reliable</h4>
                     <p class="insight-value">${escapeHtml(insights.most_reliable.name)}</p>
@@ -205,7 +201,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🎲</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Volatile</h4>
                     <p class="insight-value">${escapeHtml(insights.most_volatile.name)}</p>
@@ -214,7 +210,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">🏆</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Highest Winrate</h4>
                     <p class="insight-value">${escapeHtml(insights.highest_winrate.name)}</p>
@@ -223,7 +219,7 @@
                 </div>
             </div>
             <div class="insight-card">
-                <div class="insight-icon">📈</div>
+                <div class="insight-icon"></div>
                 <div class="insight-content">
                     <h4>Most Active</h4>
                     <p class="insight-value">${escapeHtml(insights.most_active.name)}</p>
@@ -246,7 +242,6 @@
         tbody.innerHTML = sortedTypes.map(type => `
             <tr>
                 <td>
-                    <span style="font-size: 1.2em;">${escapeHtml(type.icon)}</span>
                     <strong>${escapeHtml(type.name)}</strong>
                 </td>
                 <td>${type.bey_count}</td>
@@ -422,13 +417,13 @@
 
         // Header row
         types.forEach(type => {
-            html += `<th><span class="archetype-icon" title="${escapeHtml(type.name)}">${escapeHtml(type.icon)}</span></th>`;
+            html += `<th title="${escapeHtml(type.name)}">${escapeHtml(type.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</th>`;
         });
         html += '</tr></thead><tbody>';
 
         // Data rows
         types.forEach(rowType => {
-            html += `<tr><th><span class="archetype-icon" title="${escapeHtml(rowType.name)}">${escapeHtml(rowType.icon)}</span> ${escapeHtml(rowType.name)}</th>`;
+            html += `<tr><th>${escapeHtml(rowType.name)}</th>`;
 
             types.forEach(colType => {
                 const matchupData = matrix[rowType.id]?.[colType.id];
@@ -465,7 +460,6 @@
         container.innerHTML = sortedTypes.map(type => `
             <div class="archetype-detail-card" style="border-left: 4px solid ${escapeHtml(type.color)}">
                 <div class="archetype-detail-header">
-                    <span class="archetype-detail-icon">${escapeHtml(type.icon)}</span>
                     <h4>${escapeHtml(type.name)}</h4>
                 </div>
                 <div class="archetype-detail-stats">

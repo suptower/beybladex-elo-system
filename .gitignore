@@ -234,6 +234,9 @@ docs/data/analytics/
 # ELO computation outputs
 docs/data/elo/
 
+# Glicko-2 ranking outputs
+docs/data/glicko/
+
 # Leaderboard outputs (including per-match time-travel snapshots)
 docs/data/leaderboard/
 
@@ -272,5 +275,8 @@ docs/data/matches/remaining_*.csv
 docs/data/matches/fixtures.csv
 docs/version.js
 node_modules/
-package.json
 package-lock.json
+.plot_cache/
+
+# Node tooling (ESLint)
+node_modules/

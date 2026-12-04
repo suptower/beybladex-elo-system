@@ -13,12 +13,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout repo with full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0  # Fetch all history for accurate changelog
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.15'
 

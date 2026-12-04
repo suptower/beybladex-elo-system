@@ -6,6 +6,8 @@
     <title>Head-to-Head Comparison - suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Head-to-Head Comparison</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -42,7 +38,7 @@
     <!-- Header Section -->
     <section class="h2h-header-section">
         <div class="section-header">
-            <h2>🤺 Head-to-Head Matchup Analysis</h2>
+            <h2>Head-to-Head Matchup Analysis</h2>
             <p>Compare how two Beyblades perform against each other in direct encounters</p>
         </div>
     </section>
@@ -101,22 +97,22 @@
         <!-- Statistics Grid -->
         <div class="h2h-stats-grid">
             <div class="h2h-stat-card">
-                <div class="h2h-stat-icon">🏆</div>
+                <div class="h2h-stat-icon"></div>
                 <div class="h2h-stat-label">Win Record</div>
                 <div class="h2h-stat-value" id="statWinRecord"></div>
             </div>
             <div class="h2h-stat-card">
-                <div class="h2h-stat-icon">📊</div>
+                <div class="h2h-stat-icon"></div>
                 <div class="h2h-stat-label">Total Points</div>
                 <div class="h2h-stat-value" id="statTotalPoints"></div>
             </div>
             <div class="h2h-stat-card">
-                <div class="h2h-stat-icon">📈</div>
+                <div class="h2h-stat-icon"></div>
                 <div class="h2h-stat-label">Avg Point Diff</div>
                 <div class="h2h-stat-value" id="statAvgPointDiff"></div>
             </div>
             <div class="h2h-stat-card">
-                <div class="h2h-stat-icon">⚡</div>
+                <div class="h2h-stat-icon"></div>
                 <div class="h2h-stat-label">Total ELO Change</div>
                 <div class="h2h-stat-value" id="statEloChange"></div>
             </div>
@@ -124,19 +120,19 @@
 
         <!-- Recent Form -->
         <div class="h2h-section">
-            <h3 class="h2h-section-title">📅 Recent Form (Last 5 Matches)</h3>
+            <h3 class="h2h-section-title">Recent Form (Last 5 Matches)</h3>
             <div id="recentFormContainer" class="h2h-recent-form"></div>
         </div>
 
         <!-- Match History -->
         <div class="h2h-section">
-            <h3 class="h2h-section-title">📜 Complete Match History</h3>
+            <h3 class="h2h-section-title">Complete Match History</h3>
             <div id="matchHistoryContainer" class="h2h-match-history"></div>
         </div>
 
         <!-- Round Breakdown -->
         <div class="h2h-section" id="roundBreakdownSection" style="display: none;">
-            <h3 class="h2h-section-title">🎯 Round-Level Breakdown</h3>
+            <h3 class="h2h-section-title">Round-Level Breakdown</h3>
             <div class="h2h-round-stats">
                 <div class="h2h-round-stat-card">
                     <div class="h2h-round-stat-label">Total Rounds Played</div>
@@ -153,14 +149,14 @@
 
     <!-- Empty State -->
     <section id="emptyState" class="h2h-empty-state">
-        <div class="h2h-empty-icon">🤺</div>
+        <div class="h2h-empty-icon"></div>
         <h3>Select Two Beyblades to Compare</h3>
         <p>Choose two Beyblades from the dropdowns above to see their head-to-head matchup statistics</p>
     </section>
 
     <!-- No Data State -->
     <section id="noDataState" class="h2h-empty-state" style="display: none;">
-        <div class="h2h-empty-icon">😔</div>
+        <div class="h2h-empty-icon"></div>
         <h3>No Matches Found</h3>
         <p>These two Beyblades have not faced each other yet in recorded matches</p>
     </section>
@@ -185,11 +181,11 @@ const BEYBLADE_COLORS = {
 
 // Finish type configuration
 const FINISH_TYPES = {
-    spin: { label: 'Spin', icon: '🔄', color: '#10b981' },
-    burst: { label: 'Burst', icon: '💥', color: '#ef4444' },
-    pocket: { label: 'Pocket', icon: '🎯', color: '#f59e0b' },
-    stadium_exit: { label: 'Stadium Exit', icon: '🥏', color: '#06b6d4' },
-    extreme: { label: 'Extreme', icon: '⚡', color: '#8b5cf6' }
+    spin: { label: 'Spin', icon: '', color: '#10b981' },
+    burst: { label: 'Burst', icon: '', color: '#ef4444' },
+    pocket: { label: 'Pocket', icon: '', color: '#f59e0b' },
+    stadium_exit: { label: 'Stadium Exit', icon: '', color: '#06b6d4' },
+    extreme: { label: 'Extreme', icon: '', color: '#8b5cf6' }
 };
 
 // Initialize the page
@@ -259,7 +255,7 @@ async function loadAllData() {
         // Show user-friendly error in the page
         document.body.innerHTML = `
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                
                 <h2 style="color: #ef4444; margin-bottom: 1rem;">Error Loading Data</h2>
                 <p style="color: #6b7280; margin-bottom: 1rem;">Unable to load the required data files. This might be due to:</p>
                 <ul style="text-align: left; color: #6b7280; max-width: 400px;">
@@ -267,8 +263,7 @@ async function loadAllData() {
                     <li>Server unavailability</li>
                     <li>Browser cache issues</li>
                 </ul>
-                <button onclick="location.reload()" style="margin-top: 2rem; padding: 0.75rem 1.5rem; background: #3b82f6; color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-size: 1rem;">
-                    Try Again
+                <button onclick="location.reload()" style="margin-top: 2rem; padding: 0.75rem 1.5rem; background: #3b82f6; color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-size: 1rem;">Try Again
                 </button>
             </div>
         `;

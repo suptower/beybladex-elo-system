@@ -81,6 +81,7 @@ SCRIPT_GENERATE_VERSION = "./src/utils/generate_version.py"
 SCRIPT_GENERATE_CHANGELOG = "./src/utils/generate_changelog.py"
 
 # Core data generation
+SCRIPT_VALIDATE_DATA = "./src/utils/validate_data.py"
 SCRIPT_BLADE_ELO = "./src/elo/beyblade_elo.py"
 SCRIPT_ADVANCED_STATS = "./src/analytics/advanced_stats.py"
 
@@ -104,6 +105,7 @@ SCRIPT_SEASON_META_ANALYTICS = "./src/season/season_meta_analytics.py"
 SCRIPT_ELO_METRICS = "./src/elo/elo_metrics.py"
 SCRIPT_VERSION_METRICS = "./src/elo/compute_version_metrics.py"
 SCRIPT_VERSION_LEADERBOARDS = "./src/elo/generate_version_leaderboards.py"
+SCRIPT_GLICKO_RATING = "./src/elo/glicko_rating.py"
 SCRIPT_XP_SYSTEM = "./src/analytics/xp_system.py"
 
 # Visualization
@@ -370,6 +372,14 @@ def run_core_stats(verbose=False):
     log_step("Core Statistics", "section")
     results = []
 
+    # Step 0: Sanity checks on the raw match data (errors fail the step)
+    success, duration = run_script(
+        SCRIPT_VALIDATE_DATA,
+        "Data Validation",
+        verbose=verbose
+    )
+    results.append(("Data Validation", success, duration))
+
     # Step 1: ELO Calculations
     success, duration = run_script(
         SCRIPT_BLADE_ELO,
@@ -386,7 +396,15 @@ def run_core_stats(verbose=False):
     )
     results.append(("Historical ELO Version Leaderboards", success, duration))
 
-    # Step 3: Advanced Statistics (depends on ELO)
+    # Step 3: Glicko-2 ranking (runs alongside ELO, depends on elo_history.csv)
+    success, duration = run_script(
+        SCRIPT_GLICKO_RATING,
+        "Glicko-2 Ranking",
+        verbose=verbose
+    )
+    results.append(("Glicko-2 Ranking", success, duration))
+
+    # Step 4: Advanced Statistics (depends on ELO)
     success, duration = run_script(
         SCRIPT_ADVANCED_STATS,
         "Advanced Statistics",
@@ -642,9 +660,8 @@ def determine_pipeline_stages(args):
     """
     # --plots-only: skip stats and analysis, only run plots
     # --stats-only: only run core stats, skip analysis and plots
-    # --all: run everything including plots
     # --skip-plots: run stats and analysis, skip plots
-    # default: run stats and analysis, skip plots
+    # --all and default: run stats, analysis and plots
 
     run_stats = not args.plots_only
     run_analysis = not args.plots_only and not args.stats_only

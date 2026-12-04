@@ -1253,22 +1253,6 @@ function applyPowerIndexStyling(td, value) {
     }
 }
 
-function applyCredibilityScoreStyling(td, value) {
-    if (!value) return;
-    const numValue = parseFloat(value);
-    if (isNaN(numValue)) return;
-    // Credibility Score ranges from 0.0-1.0
-    if (numValue >= 0.7) {
-        td.classList.add("trend-very-positive");
-    } else if (numValue >= 0.5) {
-        td.classList.add("trend-positive");
-    } else if (numValue >= 0.3) {
-        td.classList.add("trend-neutral");
-    } else {
-        td.classList.add("trend-negative");
-    }
-}
-
 function applyCredibilityLabelStyling(td, value) {
     if (!value) return;
     const label = value.trim();

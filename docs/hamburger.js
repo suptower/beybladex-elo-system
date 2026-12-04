@@ -163,7 +163,7 @@ function initializeHamburgerMenu() {
         link.addEventListener('click', (e) => {
             // On mobile OR touch devices, if this is a dropdown toggle, 
             // prevent navigation and toggle dropdown
-            if (link.hasAttribute('data-dropdown-link') && (isMobile() || isTouchDevice())) {
+            if (link.hasAttribute('data-dropdown-link')) {
                 e.preventDefault();
                 e.stopPropagation();
                 const dropdown = link.closest('.nav-dropdown');
@@ -224,7 +224,7 @@ function initializeHamburgerMenu() {
         
         // Enter or Space to toggle dropdown (on mobile or touch devices)
         if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-dropdown-link')) {
-            if (isMobile() || isTouchDevice()) {
+            {
                 e.preventDefault();
                 const dropdown = e.target.closest('.nav-dropdown');
                 toggleDropdown(dropdown);
@@ -233,8 +233,8 @@ function initializeHamburgerMenu() {
     };
     document.addEventListener('keydown', documentKeydownHandler);
     
-    // For touch devices at desktop breakpoints: close dropdowns when clicking outside
-    if (isTouchDevice()) {
+    // Close open dropdowns when clicking outside (all devices)
+    {
         document.addEventListener('click', (e) => {
             // Early return if no dropdowns are active
             const activeDropdowns = document.querySelectorAll('.nav-dropdown.active');

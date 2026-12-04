@@ -685,7 +685,7 @@ class SeasonStatistics:
             winner = max(eligible_beys, key=lambda s: s.dominance_index)
             awards["most_dominant"] = {
                 "title": "Most Dominant Bey",
-                "icon": "🏆",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.dominance_index, 2),
                 "metric": "Dominance Index"
@@ -697,7 +697,7 @@ class SeasonStatistics:
             winner = max(burst_eligible, key=lambda s: s.burst_wins)
             awards["burst_king"] = {
                 "title": "Burst King",
-                "icon": "💥",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": winner.burst_wins,
                 "metric": "Burst Wins"
@@ -709,7 +709,7 @@ class SeasonStatistics:
             winner = max(spin_eligible, key=lambda s: s.spin_wins)
             awards["stamina_master"] = {
                 "title": "Stamina Master",
-                "icon": "🌀",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": winner.spin_wins,
                 "metric": "Spin Wins"
@@ -721,7 +721,7 @@ class SeasonStatistics:
             winner = max(aggression_eligible, key=lambda s: s.aggression_ratio)
             awards["aggression_award"] = {
                 "title": "Aggression Award",
-                "icon": "🔥",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.aggression_ratio, 2),
                 "metric": "Aggression Ratio %"
@@ -732,7 +732,7 @@ class SeasonStatistics:
             winner = min(eligible_beys, key=lambda s: s.burst_losses / max(s.matches_played, 1))
             awards["iron_wall"] = {
                 "title": "Iron Wall",
-                "icon": "🛡",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.burst_losses / winner.matches_played, 2),
                 "metric": "Bursts Suffered per Match"
@@ -744,7 +744,7 @@ class SeasonStatistics:
             winner = max(ppr_eligible, key=lambda s: s.points_per_round)
             awards["efficiency_award"] = {
                 "title": "Efficiency Award",
-                "icon": "⚡",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.points_per_round, 3),
                 "metric": "Points Per Round"
@@ -756,7 +756,7 @@ class SeasonStatistics:
             winner = max(clutch_eligible, key=lambda s: s.clutch_win_rate)
             awards["clutch_performer"] = {
                 "title": "Clutch Performer",
-                "icon": "🧠",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.clutch_win_rate, 2),
                 "metric": "Clutch Win Rate %"
@@ -769,7 +769,7 @@ class SeasonStatistics:
             winner = max(eligible_beys, key=lambda s: s.match_win_rate)
             awards["highest_win_rate"] = {
                 "title": "Highest Match Win Rate",
-                "icon": "📊",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.match_win_rate, 2),
                 "metric": "Match Win Rate %"
@@ -780,7 +780,7 @@ class SeasonStatistics:
             winner = max(eligible_beys, key=lambda s: s.points_differential)
             awards["best_point_diff"] = {
                 "title": "Best Points Differential",
-                "icon": "📈",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": winner.points_differential,
                 "metric": "Points Differential"
@@ -791,7 +791,7 @@ class SeasonStatistics:
             winner = max(eligible_beys, key=lambda s: s.round_differential)
             awards["best_round_diff"] = {
                 "title": "Best Round Differential",
-                "icon": "🎯",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": winner.round_differential,
                 "metric": "Round Differential"
@@ -802,7 +802,7 @@ class SeasonStatistics:
             winner = max(eligible_beys, key=lambda s: s.offensive_power_index)
             awards["highest_opi"] = {
                 "title": "Highest Offensive Power Index",
-                "icon": "⚔️",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.offensive_power_index, 2),
                 "metric": "Offensive Power Index"
@@ -814,7 +814,7 @@ class SeasonStatistics:
             winner = min(volatility_eligible, key=lambda s: s.volatility_index)
             awards["most_consistent"] = {
                 "title": "Most Consistent",
-                "icon": "📐",
+                "icon": "",
                 "winner": winner.bey_name,
                 "value": round(winner.volatility_index, 2),
                 "metric": "Volatility Index (lower is better)"

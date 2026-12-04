@@ -6,6 +6,8 @@
     <title>Beyblade Network – suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
     <!-- data-paths.js must be non-deferred and loaded first -->
     <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
@@ -398,7 +400,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -407,13 +409,7 @@
         <h1>Beyblade Network</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -426,7 +422,7 @@
 <main class="network-page" id="main-content">
 
     <section class="network-hero">
-        <h2>🧠 Beyblade Network Graph</h2>
+        <h2>Beyblade Network Graph</h2>
         <p>Explore structural relationships between Beys – shared ratchets, bits, and archetypes.</p>
     </section>
 
@@ -435,20 +431,15 @@
         <div class="controls-group">
             <span class="controls-label">Filter edges</span>
             <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="family">
-                Family <span class="edge-count" id="edge-count-family">0</span>
+            <button class="filter-btn" data-filter="family">Family <span class="edge-count" id="edge-count-family">0</span>
             </button>
-            <button class="filter-btn" data-filter="suffix">
-                Suffix <span class="edge-count" id="edge-count-suffix">0</span>
+            <button class="filter-btn" data-filter="suffix">Suffix <span class="edge-count" id="edge-count-suffix">0</span>
             </button>
-            <button class="filter-btn" data-filter="ratchet">
-                Ratchet <span class="edge-count" id="edge-count-ratchet">0</span>
+            <button class="filter-btn" data-filter="ratchet">Ratchet <span class="edge-count" id="edge-count-ratchet">0</span>
             </button>
-            <button class="filter-btn" data-filter="bit">
-                Bit <span class="edge-count" id="edge-count-bit">0</span>
+            <button class="filter-btn" data-filter="bit">Bit <span class="edge-count" id="edge-count-bit">0</span>
             </button>
-            <button class="filter-btn" data-filter="archetype">
-                Profile Archetype <span class="edge-count" id="edge-count-archetype">0</span>
+            <button class="filter-btn" data-filter="archetype">Profile Archetype <span class="edge-count" id="edge-count-archetype">0</span>
             </button>
         </div>
         <div class="controls-group" style="margin-left:auto">
@@ -456,7 +447,7 @@
                 class="search-input"
                 id="search-input"
                 type="search"
-                placeholder="🔍 Search bey…"
+                placeholder="Search bey…"
                 aria-label="Search bey"
             >
             <button class="icon-btn" id="fit-btn" title="Fit graph to screen">⊡ Fit</button>

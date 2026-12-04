@@ -6,6 +6,8 @@
     <title>suptower Beyblade X - Full Statistics</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
     <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="bey-hover-card.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Full Statistics</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -103,31 +99,31 @@ const FORMAT_FUNCTIONS = {
 
 // Human-readable labels for the selector
 const STAT_LABELS = [
-    { section: 'match_and_win_records',   stat: 'longest_win_streak',           label: '🏆 Longest Win Streak' },
-    { section: 'match_and_win_records',   stat: 'longest_losing_streak',        label: '🏆 Longest Losing Streak' },
-    { section: 'match_and_win_records',   stat: 'most_total_wins',              label: '🏆 Most Total Wins' },
-    { section: 'match_and_win_records',   stat: 'highest_win_rate',             label: '🏆 Highest Win Rate' },
-    { section: 'finish_specialists',      stat: 'most_spin_finishes',           label: '🔥 Most Spin Finishes' },
-    { section: 'finish_specialists',      stat: 'most_burst_finishes',          label: '🔥 Most Burst Finishes' },
-    { section: 'finish_specialists',      stat: 'most_pocket_finishes',         label: '🔥 Most Pocket Finishes' },
-    { section: 'finish_specialists',      stat: 'most_extreme_finishes',        label: '🔥 Most Extreme Finishes' },
-    { section: 'finish_specialists',      stat: 'highest_finish_diversity',     label: '🔥 Highest Finish Diversity' },
-    { section: 'elo_performance_extremes', stat: 'highest_elo_ever',            label: '📈 Highest ELO Ever Reached' },
-    { section: 'elo_performance_extremes', stat: 'biggest_elo_upclimb',         label: '📈 Biggest ELO Upclimb' },
-    { section: 'elo_performance_extremes', stat: 'biggest_elo_downfall',        label: '📈 Biggest ELO Downfall' },
-    { section: 'upsets_and_clutch',       stat: 'best_upsetter',               label: '🎯 Best Upsetter' },
-    { section: 'upsets_and_clutch',       stat: 'biggest_single_upset',        label: '🎯 Biggest Single Upset' },
-    { section: 'upsets_and_clutch',       stat: 'giant_killer_top5',           label: '🎯 Giant Killer (Top 5)' },
-    { section: 'upsets_and_clutch',       stat: 'giant_killer_top10',          label: '🎯 Giant Killer (Top 10)' },
-    { section: 'consistency_and_longevity', stat: 'most_matches_played',       label: '🧠 Most Matches Played' },
-    { section: 'consistency_and_longevity', stat: 'most_time_in_top_5',        label: '🧠 Most Time in Top 5' },
-    { section: 'consistency_and_longevity', stat: 'most_time_in_top_10',       label: '🧠 Most Time in Top 10' },
-    { section: 'consistency_and_longevity', stat: 'most_stable_bey',           label: '🧠 Most Stable Bey' },
-    { section: 'points_and_rounds',       stat: 'most_total_points',           label: '🎯 Most Total Points' },
-    { section: 'points_and_rounds',       stat: 'most_rounds_won',             label: '🎯 Most Rounds Won' },
-    { section: 'points_and_rounds',       stat: 'most_rounds_played',          label: '🎯 Most Rounds Played' },
-    { section: 'points_and_rounds',       stat: 'most_points_per_round_played', label: '🎯 Best Points per Round (Played)' },
-    { section: 'points_and_rounds',       stat: 'most_points_per_round_won',   label: '🎯 Best Points per Round Won' },
+    { section: 'match_and_win_records',   stat: 'longest_win_streak',           label: 'Longest Win Streak' },
+    { section: 'match_and_win_records',   stat: 'longest_losing_streak',        label: 'Longest Losing Streak' },
+    { section: 'match_and_win_records',   stat: 'most_total_wins',              label: 'Most Total Wins' },
+    { section: 'match_and_win_records',   stat: 'highest_win_rate',             label: 'Highest Win Rate' },
+    { section: 'finish_specialists',      stat: 'most_spin_finishes',           label: 'Most Spin Finishes' },
+    { section: 'finish_specialists',      stat: 'most_burst_finishes',          label: 'Most Burst Finishes' },
+    { section: 'finish_specialists',      stat: 'most_pocket_finishes',         label: 'Most Pocket Finishes' },
+    { section: 'finish_specialists',      stat: 'most_extreme_finishes',        label: 'Most Extreme Finishes' },
+    { section: 'finish_specialists',      stat: 'highest_finish_diversity',     label: 'Highest Finish Diversity' },
+    { section: 'elo_performance_extremes', stat: 'highest_elo_ever',            label: 'Highest ELO Ever Reached' },
+    { section: 'elo_performance_extremes', stat: 'biggest_elo_upclimb',         label: 'Biggest ELO Upclimb' },
+    { section: 'elo_performance_extremes', stat: 'biggest_elo_downfall',        label: 'Biggest ELO Downfall' },
+    { section: 'upsets_and_clutch',       stat: 'best_upsetter',               label: 'Best Upsetter' },
+    { section: 'upsets_and_clutch',       stat: 'biggest_single_upset',        label: 'Biggest Single Upset' },
+    { section: 'upsets_and_clutch',       stat: 'giant_killer_top5',           label: 'Giant Killer (Top 5)' },
+    { section: 'upsets_and_clutch',       stat: 'giant_killer_top10',          label: 'Giant Killer (Top 10)' },
+    { section: 'consistency_and_longevity', stat: 'most_matches_played',       label: 'Most Matches Played' },
+    { section: 'consistency_and_longevity', stat: 'most_time_in_top_5',        label: 'Most Time in Top 5' },
+    { section: 'consistency_and_longevity', stat: 'most_time_in_top_10',       label: 'Most Time in Top 10' },
+    { section: 'consistency_and_longevity', stat: 'most_stable_bey',           label: 'Most Stable Bey' },
+    { section: 'points_and_rounds',       stat: 'most_total_points',           label: 'Most Total Points' },
+    { section: 'points_and_rounds',       stat: 'most_rounds_won',             label: 'Most Rounds Won' },
+    { section: 'points_and_rounds',       stat: 'most_rounds_played',          label: 'Most Rounds Played' },
+    { section: 'points_and_rounds',       stat: 'most_points_per_round_played', label: 'Best Points per Round (Played)' },
+    { section: 'points_and_rounds',       stat: 'most_points_per_round_won',   label: 'Best Points per Round Won' },
 ];
 
 let milestonesData = null;
@@ -180,8 +176,15 @@ function applyUrlParams() {
         select.value = `${section}.${stat}`;
         renderTable(section, stat, title || stat);
     } else {
-        document.getElementById('stats-table-container').innerHTML =
-            '<p class="select-prompt">Please select a statistic from the dropdown above.</p>';
+        // Default: show the first statistic instead of an empty page
+        const first = STAT_LABELS[0];
+        if (first) {
+            select.value = `${first.section}.${first.stat}`;
+            renderTable(first.section, first.stat, first.label);
+        } else {
+            document.getElementById('stats-table-container').innerHTML =
+                '<p class="select-prompt">Please select a statistic from the dropdown above.</p>';
+        }
     }
 }
 
@@ -242,7 +245,7 @@ function renderTable(section, stat, title) {
         const tr = document.createElement('tr');
         if (rank <= 3) tr.classList.add(`rank-${rank}`);
 
-        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+        const medal = rank;
 
         tr.innerHTML = `
             <td class="col-rank">${medal}</td>

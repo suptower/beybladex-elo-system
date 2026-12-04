@@ -6,6 +6,8 @@
     <title>Stadium Statistics - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Stadium Statistics</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main class="stadium-stats-page" id="main-content">
     <section class="stadium-hero">
-        <h2>🏟️ Stadium Statistics & Analysis</h2>
+        <h2>Stadium Statistics & Analysis</h2>
         <p class="stadium-description">
             Comprehensive arena-specific analytics. Discover how different stadiums affect 
             Bey performance, archetype effectiveness, finish types, and the competitive meta.
@@ -50,7 +46,7 @@
 
     <!-- Stadium Selector -->
     <section class="stadium-selector-section">
-        <h3>📍 Select Stadium</h3>
+        <h3>Select Stadium</h3>
         <div class="stadium-selector">
             <div class="stadium-buttons" id="stadiumButtons">
                 <div class="loading-placeholder">Loading stadiums...</div>
@@ -60,7 +56,7 @@
 
     <!-- Stadium Overview -->
     <section class="stadium-overview-section">
-        <h3>📊 Stadium Overview</h3>
+        <h3>Stadium Overview</h3>
         <div class="stadium-overview-grid" id="stadiumOverview">
             <div class="loading-placeholder">Select a stadium to view statistics...</div>
         </div>
@@ -68,9 +64,9 @@
 
     <!-- Score Distribution -->
     <section class="score-distribution-section">
-        <h3>🎯 Score Distribution</h3>
+        <h3>Score Distribution</h3>
         <p class="help-text">
-            <span class="tooltip-icon">ℹ️</span>
+            <span class="tooltip-icon">i</span>
             <span>Scores are shown as <strong>winner score – loser score</strong>. A 4-0 means the winner scored 4 and the loser scored 0.</span>
         </p>
         <div class="score-dist-layout">
@@ -85,7 +81,7 @@
 
     <!-- ELO Behavior -->
     <section class="elo-behavior-section">
-        <h3>📈 ELO Behavior & Volatility</h3>
+        <h3>ELO Behavior & Volatility</h3>
         <div class="elo-behavior-grid" id="eloBehavior">
             <div class="loading-placeholder">Select a stadium to view ELO behavior...</div>
         </div>
@@ -93,7 +89,7 @@
 
     <!-- Finish Type Statistics -->
     <section class="finish-stats-section">
-        <h3>💥 Finish Type Distribution</h3>
+        <h3>Finish Type Distribution</h3>
         <div class="finish-chart-container">
             <canvas id="finishChart"></canvas>
         </div>
@@ -104,7 +100,7 @@
 
     <!-- Top Performers -->
     <section class="top-performers-section">
-        <h3>🏆 Top Performers in Stadium</h3>
+        <h3>Top Performers in Stadium</h3>
         <div class="performers-grid">
             <div class="performers-column">
                 <h4>Best Performers</h4>
@@ -123,7 +119,7 @@
 
     <!-- Archetype Effectiveness -->
     <section class="archetype-effectiveness-section">
-        <h3>🎭 Archetype Effectiveness</h3>
+        <h3>Archetype Effectiveness</h3>
         <div class="archetype-effectiveness-table" id="archetypeTable">
             <div class="loading-placeholder">Select a stadium to view archetype statistics...</div>
         </div>
@@ -131,9 +127,9 @@
 
     <!-- Comparative Analysis -->
     <section class="comparative-section">
-        <h3>⚖️ Stadium Comparison</h3>
+        <h3>Stadium Comparison</h3>
         <p class="help-text">
-            <span class="tooltip-icon">ℹ️</span>
+            <span class="tooltip-icon">i</span>
             <span>Compare performance metrics across different stadiums to identify arena-specific meta shifts.</span>
         </p>
         <div class="comparison-grid" id="comparisonGrid">

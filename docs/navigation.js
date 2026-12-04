@@ -34,36 +34,39 @@
         
         // Define page titles and categories
         const pageInfo = {
-            // Data pages
-            'leaderboard.html': { title: 'Leaderboard', category: 'Data' },
-            'wiki.html': { title: 'Wiki', category: 'Data' },
-            'beys.html': { title: 'Beys', category: 'Data' },
-            'bey.html': { title: 'Bey Details', category: 'Data' },
-            'matches.html': { title: 'Matches', category: 'Data' },
-            'milestones.html': { title: 'Milestones', category: 'Data' },
-            'tournaments.html': { title: 'Tournaments', category: 'Data' },
-            'changelog.html': { title: 'Changelog', category: 'Data' },
-            'newsfeed.html': { title: 'Newsfeed', category: 'Data' },
-            'seasons.html': { title: 'Seasons', category: 'Data' },
-            'season.html': { title: 'Season Details', category: 'Data' },
-            
-            // Tools pages
-            'compare.html': { title: 'Compare', category: 'Tools' },
+            'leaderboard.html': { title: 'Leaderboard', category: 'Rankings' },
+            'glicko-leaderboard.html': { title: 'Glicko-2 Ranking', category: 'Rankings' },
+            'levels.html': { title: 'Levels', category: 'Rankings' },
+            'milestones.html': { title: 'Milestones', category: 'Rankings' },
+            'wiki.html': { title: 'Wiki', category: 'Beys' },
+            'beys.html': { title: 'Beys', category: 'Beys' },
+            'bey.html': { title: 'Bey Details', category: 'Beys' },
+            'compare.html': { title: 'Compare', category: 'Beys' },
+            'head-to-head.html': { title: 'Head-to-Head', category: 'Beys' },
+            'counters.html': { title: 'Counters', category: 'Beys' },
+            'matches.html': { title: 'Matches', category: 'Matches & Seasons' },
+            'seasons.html': { title: 'Seasons', category: 'Matches & Seasons' },
+            'season.html': { title: 'Season Details', category: 'Matches & Seasons' },
+            'tournaments.html': { title: 'Tournaments', category: 'Matches & Seasons' },
+            'upsets.html': { title: 'Upsets', category: 'Matches & Seasons' },
+            'newsfeed.html': { title: 'Newsfeed', category: 'Matches & Seasons' },
+            'analytics.html': { title: 'Analysis', category: 'Analysis' },
+            'plots.html': { title: 'Plots', category: 'Analysis' },
+            'gallery.html': { title: 'Gallery', category: 'Analysis' },
+            'matchup-matrix.html': { title: 'Matchup Matrix', category: 'Analysis' },
+            'archetype-dashboard.html': { title: 'Archetypes', category: 'Analysis' },
+            'beytype-dashboard.html': { title: 'Native Types', category: 'Analysis' },
+            'stadium-stats.html': { title: 'Stadium Stats', category: 'Analysis' },
+            'meta-balance.html': { title: 'Meta Balance', category: 'Analysis' },
+            'stats-table.html': { title: 'Full Statistics', category: 'Analysis' },
+            'network.html': { title: 'Network Graph', category: 'Analysis' },
             'quick-entry.html': { title: 'Quick Entry', category: 'Tools' },
-            
-            // Analytics pages
-            'analytics.html': { title: 'Analytics Tools', category: 'Analytics' },
-            'plots.html': { title: 'Plots', category: 'Analytics' },
-            'upsets.html': { title: 'Upsets', category: 'Analytics' },
-            'meta-balance.html': { title: 'Meta Balance', category: 'Analytics' },
-            'matchup-matrix.html': { title: 'Matchup Matrix', category: 'Analytics' },
-            'archetype-dashboard.html': { title: 'Archetype Dashboard', category: 'Analytics' },
-            'recommended-matches.html': { title: 'Recommended Matches', category: 'Analytics' },
-            'gallery.html': { title: 'Gallery', category: 'Analytics' },
-            
-            'counters.html': { title: 'Counters', category: 'Analytics' },
-            'simulator.html': { title: 'Simulator', category: 'Misc' },
-            'predictor.html': { title: 'Predictor', category: 'Misc' }
+            'random-draw.html': { title: 'Random Draw', category: 'Tools' },
+            'simulator.html': { title: 'Simulator', category: 'Tools' },
+            'predictor.html': { title: 'Predictor', category: 'Tools' },
+            'recommended-matches.html': { title: 'Recommended Matches', category: 'Tools' },
+            'elo-system.html': { title: 'How Elo Works', category: 'Info' },
+            'changelog.html': { title: 'Changelog', category: 'Info' }
         };
         
         const info = pageInfo[currentPage];
@@ -74,7 +77,7 @@
         // Create breadcrumb HTML
         const breadcrumbHTML = `
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="index.html">🏠 Home</a>
+                <a href="index.html">Home</a>
                 <span class="breadcrumb-separator">›</span>
                 ${info.category ? `<span class="breadcrumb-current">${info.category}</span>
                 <span class="breadcrumb-separator">›</span>` : ''}

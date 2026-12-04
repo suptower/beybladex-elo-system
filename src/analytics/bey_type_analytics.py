@@ -68,22 +68,22 @@ MIN_MATCHES_FOR_TYPE = 3
 BEY_TYPE_DEFINITIONS = {
     "attack": {
         "name": "Attack",
-        "icon": "⚔️",
+        "icon": "",
         "color": "#ef4444",
     },
     "defense": {
         "name": "Defense",
-        "icon": "🛡️",
+        "icon": "",
         "color": "#3b82f6",
     },
     "stamina": {
         "name": "Stamina",
-        "icon": "💪",
+        "icon": "",
         "color": "#10b981",
     },
     "balance": {
         "name": "Balance",
-        "icon": "⚖️",
+        "icon": "",
         "color": "#8b5cf6",
     },
 }

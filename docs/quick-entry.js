@@ -38,12 +38,17 @@ function shuffleArray(array) {
 // FINISH TYPES (for round-level data)
 // ============================================
 const FINISH_TYPES = {
-    SPIN: { id: 'spin', label: 'Spin', points: 1, emoji: '🔄' },
-    BURST: { id: 'burst', label: 'Burst', points: 2, emoji: '💥' },
-    POCKET: { id: 'pocket', label: 'Pocket', points: 2, emoji: '🎯' },
-    STADIUM_EXIT: { id: 'stadium_exit', label: 'Stadium Exit', points: 2, emoji: '🥏' },
-    EXTREME: { id: 'extreme', label: 'Extreme', points: 3, emoji: '⚡' }
+    SPIN: { id: 'spin', label: 'Spin', points: 1 },
+    BURST: { id: 'burst', label: 'Burst', points: 2 },
+    POCKET: { id: 'pocket', label: 'Pocket', points: 2 },
+    STADIUM_EXIT: { id: 'stadium_exit', label: 'Stadium Exit', points: 2 },
+    EXTREME: { id: 'extreme', label: 'Extreme', points: 3 }
 };
+
+// Icon (docs/icons/ui/<name>.svg via CSS mask, siehe design.css .ic) for a finish type id.
+function finishIcon(id) {
+    return '<i class="ic ic-' + String(id).replace(/_/g, '-') + '" aria-hidden="true"></i>';
+}
 
 // Fallback image for missing bey images (SVG placeholder)
 const BEY_IMAGE_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23444'/%3E%3Ctext x='50' y='50' text-anchor='middle' dominant-baseline='middle' fill='white' font-size='40'%3E?%3C/text%3E%3C/svg%3E";
@@ -51,23 +56,47 @@ const BEY_IMAGE_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 // ============================================
 // ELO CALCULATION CONSTANTS
 // ============================================
-// Dynamic K-factor matching the Python engine (beyblade_elo.py)
-const K_LEARNING    = 40; // < 6 matches played
-const K_INTERMEDIATE = 24; // 6–14 matches played
-const K_EXPERIENCED  = 12; // 15+ matches played
+// The K-factor logic (dynamicK, kEffective, ...) lives in elo-calculator.js and mirrors
+// beyblade_elo.py. Do NOT redefine dynamicK here: both scripts share the global scope,
+// so a second definition silently replaces the calculator's one.
 const DEFAULT_ELO = 1000; // Default ELO rating for new players
 const DEFAULT_MATCH_TYPE = 'exhibition';
 
 /**
- * Return the K-factor for a bey based on total matches played (including
- * the baseline matches already recorded in leaderboard.csv).
+ * Matches a bey has played before this session (from leaderboard.csv).
  */
-function dynamicK(beyName) {
+function getPriorMatches(beyName) {
     const bey = state.beyblades.find(b => b.name === beyName);
-    const totalMatches = bey ? bey.matches : 0;
-    if (totalMatches < 6)  return K_LEARNING;
-    if (totalMatches < 15) return K_INTERMEDIATE;
-    return K_EXPERIENCED;
+    return bey ? bey.matches : 0;
+}
+
+/**
+ * Map bey name -> matches played before this session, for updateElo().
+ */
+function getPriorMatchesMap() {
+    const map = {};
+    state.beyblades.forEach(bey => { map[bey.name] = bey.matches; });
+    return map;
+}
+
+/**
+ * Fresh live stats for a bey. form_ema starts from the bey's form at the end of
+ * elo_history.csv (state.priorForm), so live K-factors match the pipeline.
+ */
+function newLiveStats(beyName) {
+    const form = state.priorForm ? state.priorForm[beyName] : undefined;
+    return {
+        matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0,
+        form_ema: form === undefined ? null : form
+    };
+}
+
+/**
+ * Base K-factor (ELO v3, smooth) for a bey: prior matches plus matches in this session.
+ */
+function previewK(beyName) {
+    const live = state.liveStats && state.liveStats[beyName] ? state.liveStats[beyName].matches : 0;
+    return dynamicK(getPriorMatches(beyName) + live);
 }
 
 // Score prediction thresholds
@@ -117,7 +146,7 @@ function calculateExpectedScore(eloA, eloB) {
  */
 function calculateEloChange(elo, opponentElo, actualScore, beyName) {
     const expectedScore = calculateExpectedScore(elo, opponentElo);
-    const k = beyName ? dynamicK(beyName) : K_EXPERIENCED;
+    const k = beyName ? previewK(beyName) : K_MIN;
     return Math.round(k * (actualScore - expectedScore));
 }
 
@@ -133,6 +162,7 @@ let state = {
     },
     participants: [],
     beyblades: [],
+    priorForm: {}, // Bey -> form EMA at the end of elo_history.csv
     matchHistory: [], // Historical match data
     roundsHistory: [], // Historical rounds data
     recommendedMatches: [], // Recommended match data
@@ -206,6 +236,9 @@ async function loadBeybladeData() {
             state.baselineElos[bey.name] = bey.elo;
         });
         
+        // Form EMA per bey from the Elo history (so live K-factors match the pipeline)
+        await loadPriorForm();
+
         // Load match history
         await loadMatchHistory();
         
@@ -214,6 +247,26 @@ async function loadBeybladeData() {
     } catch (error) {
         console.error('Error loading beyblade data:', error);
         state.beyblades = [];
+    }
+}
+
+// Load the current form EMA of every bey from elo_history.csv (best effort)
+async function loadPriorForm() {
+    state.priorForm = {};
+    try {
+        const response = await fetch(DATA_PATHS.ELO_HISTORY_CSV);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const lines = (await response.text()).trim().split(/\r?\n/);
+        const headers = lines[0].split(',');
+        const rows = lines.slice(1).map(line => {
+            const values = line.split(',');
+            const row = {};
+            headers.forEach((h, i) => { row[h] = values[i]; });
+            return row;
+        });
+        state.priorForm = computeFormFromHistory(rows);
+    } catch (error) {
+        console.warn('Could not load form history, live form starts empty:', error);
     }
 }
 
@@ -420,6 +473,7 @@ function loadFromStorage() {
 
 // Save state to localStorage
 function saveToStorage() {
+    if (typeof updatePlacementPanel === 'function') updatePlacementPanel();
     try {
         localStorage.setItem(STORAGE_KEYS.MATCHES, JSON.stringify(state.matches));
         localStorage.setItem(STORAGE_KEYS.TOURNAMENT, JSON.stringify(state.tournament));
@@ -949,7 +1003,7 @@ function updateMatchRowOnly(matchIndex) {
         if (roundsBtn) {
             const hasRounds = match.rounds && match.rounds.length > 0;
             roundsBtn.classList.toggle('has-rounds', hasRounds);
-            roundsBtn.querySelector('.rounds-count').textContent = `⚔️${match.rounds?.length || 0}`;
+            roundsBtn.querySelector('.rounds-count').innerHTML = `<i class="ic ic-rounds" aria-hidden="true"></i>${match.rounds?.length || 0}`;
         }
         
         // Update row class
@@ -989,7 +1043,7 @@ function updateMatchRowOnly(matchIndex) {
             cardWinner.innerHTML = renderWinnerIndicator(match);
         }
         if (roundsToggle) {
-            roundsToggle.innerHTML = `⚔️ Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>`;
+            roundsToggle.innerHTML = `Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>`;
         }
         
         // Update card completion state
@@ -1464,373 +1518,6 @@ function updateMatchday(matchIndex, matchday) {
 }
 
 // ============================================
-// PRE-MATCH ANALYSIS PANEL
-// ============================================
-
-/**
- * Get Bey data including ELO from state
- * @param {string} beyName - Name of the Bey
- * @returns {object|null} Bey data or null if not found
- */
-function getBeyData(beyName) {
-    if (!beyName) return null;
-    return state.beyblades.find(bey => bey.name === beyName) || null;
-}
-
-/**
- * Find recommendation info for a matchup
- * @param {string} beyA - Name of first bey
- * @param {string} beyB - Name of second bey
- * @returns {object|null} Recommendation object or null if not found
- */
-function findRecommendation(beyA, beyB) {
-    if (!beyA || !beyB) return null;
-    
-    return state.recommendedMatches.find(rec => 
-        (rec.bey_a === beyA && rec.bey_b === beyB) ||
-        (rec.bey_a === beyB && rec.bey_b === beyA)
-    ) || null;
-}
-
-/**
- * Render pre-match analysis panel for a match
- * @param {number} matchIndex - Index of the match
- * @param {string} idPrefix - ID prefix for the panel (default: 'analysisPanel')
- * @returns {string} HTML string for the analysis panel
- */
-function renderAnalysisPanel(matchIndex, idPrefix = 'analysisPanel') {
-    const match = state.matches[matchIndex];
-    if (!match || !match.beyA || !match.beyB) {
-        return `
-            <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
-                <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
-                    <span class="analysis-toggle-icon">▶</span>
-                    <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
-                    <span class="analysis-toggle-hint">Select both Beys to see predictions</span>
-                </div>
-            </div>
-        `;
-    }
-    
-    const beyAData = getBeyData(match.beyA);
-    const beyBData = getBeyData(match.beyB);
-    
-    if (!beyAData || !beyBData) {
-        return `
-            <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
-                <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
-                    <span class="analysis-toggle-icon">▶</span>
-                    <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
-                    <span class="analysis-toggle-hint">ELO data not available</span>
-                </div>
-            </div>
-        `;
-    }
-    
-    // Check if this match is a recommended match
-    const recommendationInfo = match.recommendation || findRecommendation(match.beyA, match.beyB);
-    
-    // Use live ELOs if available and live mode is enabled, otherwise use static data
-    let eloA, eloB, livePositionA, livePositionB, offlinePositionA, offlinePositionB;
-    
-    // Always get offline positions from CSV
-    offlinePositionA = beyAData.rank || null;
-    offlinePositionB = beyBData.rank || null;
-    
-    if (state.liveMode && state.liveElos[match.beyA] && state.liveElos[match.beyB]) {
-        eloA = state.liveElos[match.beyA];
-        eloB = state.liveElos[match.beyB];
-        
-        // Get current positions from live leaderboard
-        if (state.liveLeaderboard && state.liveLeaderboard.length > 0) {
-            const entryA = state.liveLeaderboard.find(entry => entry.bey === match.beyA);
-            const entryB = state.liveLeaderboard.find(entry => entry.bey === match.beyB);
-            livePositionA = entryA ? entryA.position : null;
-            livePositionB = entryB ? entryB.position : null;
-        }
-    } else {
-        eloA = beyAData.elo || DEFAULT_ELO;
-        eloB = beyBData.elo || DEFAULT_ELO;
-        livePositionA = null;
-        livePositionB = null;
-    }
-    const eloDiff = eloA - eloB;
-    
-    // Calculate win probabilities
-    const probA = calculateExpectedScore(eloA, eloB);
-    const probB = 1 - probA;
-    
-    // Calculate expected ELO changes
-    const eloChangeAWin = calculateEloChange(eloA, eloB, 1, match.beyA);
-    const eloChangeALoss = calculateEloChange(eloA, eloB, 0, match.beyA);
-    const eloChangeBWin = calculateEloChange(eloB, eloA, 1, match.beyB);
-    const eloChangeBLoss = calculateEloChange(eloB, eloA, 0, match.beyB);
-    
-    // Get head-to-head record
-    const h2h = getHeadToHead(match.beyA, match.beyB);
-    
-    // Get predicted score
-    const predictedScore = calculatePredictedScore(probA);
-    
-    // Get likely finish types
-    const finishA = getMostLikelyFinish(match.beyA);
-    const finishB = getMostLikelyFinish(match.beyB);
-    const finishStatsA = getFinishTypeStats(match.beyA);
-    const finishStatsB = getFinishTypeStats(match.beyB);
-    
-    // Determine favored status
-    let favoredText = '';
-    if (Math.abs(eloDiff) < 50) {
-        favoredText = '<span class="favored-even">Even Match</span>';
-    } else if (eloDiff > 0) {
-        favoredText = `<span class="favored-a">${escapeHtml(match.beyA)} Favored</span>`;
-    } else {
-        favoredText = `<span class="favored-b">${escapeHtml(match.beyB)} Favored</span>`;
-    }
-    
-    // Build head-to-head display
-    let h2hDisplay = '';
-    if (h2h.matches.length > 0) {
-        h2hDisplay = `
-            <div class="analysis-section head-to-head">
-                <div class="h2h-label">Head-to-Head Record</div>
-                <div class="h2h-record">
-                    <span class="h2h-stat">
-                        <span class="h2h-bey">${escapeHtml(match.beyA)}</span>
-                        <span class="h2h-wins">${h2h.winsA}W</span>
-                    </span>
-                    <span class="h2h-separator">-</span>
-                    <span class="h2h-stat">
-                        <span class="h2h-wins">${h2h.winsB}W</span>
-                        <span class="h2h-bey">${escapeHtml(match.beyB)}</span>
-                    </span>
-                </div>
-                <div class="h2h-total">${h2h.matches.length} previous ${h2h.matches.length === 1 ? 'match' : 'matches'}</div>
-            </div>
-        `;
-    }
-    
-    // Build finish type predictions
-    const finishIcons = {
-        spin: '🔄',
-        burst: '💥',
-        pocket: '🎯',
-        extreme: '⚡'
-    };
-    
-    let finishDisplay = '';
-    if (finishStatsA.total > 0 || finishStatsB.total > 0) {
-        finishDisplay = `
-            <div class="analysis-section finish-predictions">
-                <div class="finish-label">Most Likely Finish Types</div>
-                <div class="finish-types">
-                    ${finishStatsA.total > 0 ? `
-                        <div class="finish-type-item">
-                            <span class="finish-bey">${escapeHtml(match.beyA)}</span>
-                            <span class="finish-icon">${finishIcons[finishA]} ${finishA.charAt(0).toUpperCase() + finishA.slice(1)}</span>
-                            <span class="finish-percent">${((finishStatsA[finishA] / finishStatsA.total) * 100).toFixed(0)}%</span>
-                        </div>
-                    ` : ''}
-                    ${finishStatsB.total > 0 ? `
-                        <div class="finish-type-item">
-                            <span class="finish-bey">${escapeHtml(match.beyB)}</span>
-                            <span class="finish-icon">${finishIcons[finishB]} ${finishB.charAt(0).toUpperCase() + finishB.slice(1)}</span>
-                            <span class="finish-percent">${((finishStatsB[finishB] / finishStatsB.total) * 100).toFixed(0)}%</span>
-                        </div>
-                    ` : ''}
-                </div>
-            </div>
-        `;
-    }
-    
-    // Build recommendation display if this match is recommended
-    let recommendationDisplay = '';
-    if (recommendationInfo) {
-        const categoryIcons = {
-            'meta_balance': '⚖️',
-            'high_uncertainty': '🎲',
-            'elo_clarity': '🔍',
-            'low_data_exploration': '📊',
-            'upset_testing': '⚡'
-        };
-        const categoryLabels = {
-            'meta_balance': 'Meta Balance',
-            'high_uncertainty': 'High Uncertainty',
-            'elo_clarity': 'ELO Clarity',
-            'low_data_exploration': 'Low Data Exploration',
-            'upset_testing': 'Upset Testing'
-        };
-        
-        const categoryIcon = categoryIcons[recommendationInfo.category] || '🎯';
-        const categoryLabel = categoryLabels[recommendationInfo.category] || recommendationInfo.category;
-        const infoValue = recommendationInfo.info_value || recommendationInfo.infoValue || 0;
-        
-        recommendationDisplay = `
-            <div class="analysis-section recommendation-info">
-                <div class="recommendation-badge">
-                    ${categoryIcon} <strong>Recommended Match</strong>
-                </div>
-                <div class="recommendation-details">
-                    <div class="recommendation-category">
-                        <span class="recommendation-label">Category:</span>
-                        <span class="recommendation-value">${categoryLabel}</span>
-                    </div>
-                    <div class="recommendation-score">
-                        <span class="recommendation-label">Info Value:</span>
-                        <span class="recommendation-value">${infoValue.toFixed(1)}</span>
-                    </div>
-                </div>
-                <div class="recommendation-explanation">
-                    ${escapeHtml(recommendationInfo.explanation)}
-                </div>
-            </div>
-        `;
-    }
-    
-    // Determine which tabs to show
-    const showRecommendationTab = recommendationInfo !== null;
-    const showHistoryTab = (h2hDisplay !== '' || finishDisplay !== '');
-    
-    return `
-        <div class="match-analysis-panel collapsed" id="${idPrefix}_${matchIndex}">
-            <div class="analysis-toggle" onclick="toggleAnalysisPanel('${idPrefix}_${matchIndex}')">
-                <span class="analysis-toggle-icon">▶</span>
-                <span class="analysis-toggle-text">📊 Pre-Match Analysis</span>
-                ${favoredText}
-            </div>
-            
-            <div class="analysis-content" style="display: none;">
-                <div class="analysis-tabs">
-                    <button class="analysis-tab active" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'overview')">
-                        📊 Overview
-                    </button>
-                    ${showHistoryTab ? `
-                        <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'history')">
-                            📜 History
-                        </button>
-                    ` : ''}
-                    <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'whatif')">
-                        🔮 What-If
-                    </button>
-                    ${showRecommendationTab ? `
-                        <button class="analysis-tab" onclick="switchAnalysisTab(event, '${idPrefix}_${matchIndex}', 'recommendation')">
-                            🎯 Recommended
-                        </button>
-                    ` : ''}
-                </div>
-                
-                <div class="analysis-tab-content active" id="${idPrefix}_${matchIndex}_overview">
-                    <div class="analysis-section elo-ratings">
-                        <div class="elo-rating-item elo-a">
-                            <span class="elo-bey-name">${escapeHtml(match.beyA)}</span>
-                            ${livePositionA && offlinePositionA ? `<span class="elo-position">#${offlinePositionA} → #${livePositionA}</span>` : 
-                              livePositionA ? `<span class="elo-position">#${livePositionA}</span>` :
-                              offlinePositionA ? `<span class="elo-position">#${offlinePositionA}</span>` : ''}
-                            <span class="elo-value">${Math.round(eloA)}</span>
-                        </div>
-                        <div class="elo-diff">
-                            <span class="elo-diff-label">ΔELO</span>
-                            <span class="elo-diff-value ${eloDiff >= 0 ? 'positive' : 'negative'}">${eloDiff >= 0 ? '+' : ''}${Math.round(eloDiff)}</span>
-                        </div>
-                        <div class="elo-rating-item elo-b">
-                            <span class="elo-bey-name">${escapeHtml(match.beyB)}</span>
-                            ${livePositionB && offlinePositionB ? `<span class="elo-position">#${offlinePositionB} → #${livePositionB}</span>` : 
-                              livePositionB ? `<span class="elo-position">#${livePositionB}</span>` :
-                              offlinePositionB ? `<span class="elo-position">#${offlinePositionB}</span>` : ''}
-                            <span class="elo-value">${Math.round(eloB)}</span>
-                        </div>
-                    </div>
-                    
-                    <div class="analysis-section win-probability">
-                        <div class="probability-label">Win Probability</div>
-                        <div class="probability-bars">
-                            <div class="probability-bar-container">
-                                <div class="probability-bar prob-a" style="width: ${probA * 100}%">
-                                    <span class="probability-text">${(probA * 100).toFixed(0)}%</span>
-                                </div>
-                            </div>
-                            <div class="probability-bar-container">
-                                <div class="probability-bar prob-b" style="width: ${probB * 100}%">
-                                    <span class="probability-text">${(probB * 100).toFixed(0)}%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="analysis-section predicted-score">
-                        <div class="predicted-score-label">Predicted Score</div>
-                        <div class="predicted-score-value">
-                            <span class="score-team score-a">${predictedScore.scoreA}</span>
-                            <span class="score-separator">-</span>
-                            <span class="score-team score-b">${predictedScore.scoreB}</span>
-                        </div>
-                        <div class="predicted-score-hint">Based on ${(probA * 100).toFixed(0)}% win probability</div>
-                    </div>
-                </div>
-                
-                ${showHistoryTab ? `
-                    <div class="analysis-tab-content" id="${idPrefix}_${matchIndex}_history" style="display: none;">
-                        ${h2hDisplay}
-                        ${finishDisplay}
-                    </div>
-                ` : ''}
-                
-                <div class="analysis-tab-content" id="${idPrefix}_${matchIndex}_whatif" style="display: none;">
-                    <div class="analysis-section elo-changes">
-                        <div class="elo-change-label">Expected ELO Changes</div>
-                        <div class="elo-change-outcomes">
-                            <div class="elo-outcome">
-                                <span class="outcome-label">If ${escapeHtml(match.beyA)} wins:</span>
-                                <span class="outcome-values">
-                                    <span class="elo-change ${eloChangeAWin >= 0 ? 'positive' : 'negative'}">${eloChangeAWin >= 0 ? '+' : ''}${Math.round(eloChangeAWin)}</span>
-                                    <span class="outcome-separator">/</span>
-                                    <span class="elo-change ${eloChangeBLoss >= 0 ? 'positive' : 'negative'}">${eloChangeBLoss >= 0 ? '+' : ''}${Math.round(eloChangeBLoss)}</span>
-                                </span>
-                            </div>
-                            <div class="elo-outcome">
-                                <span class="outcome-label">If ${escapeHtml(match.beyB)} wins:</span>
-                                <span class="outcome-values">
-                                    <span class="elo-change ${eloChangeALoss >= 0 ? 'positive' : 'negative'}">${eloChangeALoss >= 0 ? '+' : ''}${Math.round(eloChangeALoss)}</span>
-                                    <span class="outcome-separator">/</span>
-                                    <span class="elo-change ${eloChangeBWin >= 0 ? 'positive' : 'negative'}">${eloChangeBWin >= 0 ? '+' : ''}${Math.round(eloChangeBWin)}</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                ${showRecommendationTab ? `
-                    <div class="analysis-tab-content" id="${idPrefix}_${matchIndex}_recommendation" style="display: none;">
-                        ${recommendationDisplay}
-                    </div>
-                ` : ''}
-            </div>
-        </div>
-    `;
-}
-
-/**
- * Update analysis panel for a specific match
- * @param {number} matchIndex - Index of the match to update
- */
-function updateAnalysisPanel(matchIndex) {
-    const match = state.matches[matchIndex];
-    if (!match) return;
-    
-    // Update table row analysis panel
-    const panel = document.getElementById(`analysisPanel_${matchIndex}`);
-    if (panel) {
-        panel.outerHTML = renderAnalysisPanel(matchIndex);
-    }
-    
-    // Update card view analysis panel
-    const cardPanel = document.getElementById(`cardAnalysisPanel_${matchIndex}`);
-    if (cardPanel) {
-        cardPanel.outerHTML = renderAnalysisPanel(matchIndex, 'cardAnalysisPanel');
-    }
-}
-
-// ============================================
 // RENDERING
 // ============================================
 function renderMatches() {
@@ -1853,7 +1540,7 @@ function renderRoundsList(match, matchIndex) {
                 <span class="round-number">R${round.roundIndex + 1}</span>
                 <span class="round-winner">${escapeHtml(winnerLabel)}</span>
                 <span class="round-finish">${escapeHtml(finishType.label)}</span>
-                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex})" title="Remove round">×</button>
+                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex})" aria-label="Remove round" title="Remove round"><i class="ic ic-close" aria-hidden="true"></i></button>
             </div>
         `;
     }).join('');
@@ -1868,19 +1555,19 @@ function renderQuickAddButtons(matchIndex, match) {
         <div class="quick-add-rounds">
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyAName} wins:</span>
-                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)">🔄</button>
-                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)">💥</button>
-                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)">🎯</button>
-                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)">🥏</button>
-                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)">⚡</button>
+                <button class="quick-add-btn spin-a" onclick="addRound(${matchIndex}, 'A', 'spin')" title="Spin Finish (+1)">${finishIcon('spin')}<span class="qa-name">Spin</span><span class="qa-pts">+1</span></button>
+                <button class="quick-add-btn burst-a" onclick="addRound(${matchIndex}, 'A', 'burst')" title="Burst Finish (+2)">${finishIcon('burst')}<span class="qa-name">Burst</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn pocket-a" onclick="addRound(${matchIndex}, 'A', 'pocket')" title="Pocket Finish (+2)">${finishIcon('pocket')}<span class="qa-name">Pocket</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn stadium-exit-a" onclick="addRound(${matchIndex}, 'A', 'stadium_exit')" title="Stadium Exit (+2)">${finishIcon('stadium_exit')}<span class="qa-name">Stadium Exit</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn extreme-a" onclick="addRound(${matchIndex}, 'A', 'extreme')" title="Extreme Finish (+3)">${finishIcon('extreme')}<span class="qa-name">Extreme</span><span class="qa-pts">+3</span></button>
             </div>
             <div class="quick-add-group">
                 <span class="quick-add-label">${beyBName} wins:</span>
-                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)">🔄</button>
-                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)">💥</button>
-                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)">🎯</button>
-                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)">🥏</button>
-                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)">⚡</button>
+                <button class="quick-add-btn spin-b" onclick="addRound(${matchIndex}, 'B', 'spin')" title="Spin Finish (+1)">${finishIcon('spin')}<span class="qa-name">Spin</span><span class="qa-pts">+1</span></button>
+                <button class="quick-add-btn burst-b" onclick="addRound(${matchIndex}, 'B', 'burst')" title="Burst Finish (+2)">${finishIcon('burst')}<span class="qa-name">Burst</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn pocket-b" onclick="addRound(${matchIndex}, 'B', 'pocket')" title="Pocket Finish (+2)">${finishIcon('pocket')}<span class="qa-name">Pocket</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn stadium-exit-b" onclick="addRound(${matchIndex}, 'B', 'stadium_exit')" title="Stadium Exit (+2)">${finishIcon('stadium_exit')}<span class="qa-name">Stadium Exit</span><span class="qa-pts">+2</span></button>
+                <button class="quick-add-btn extreme-b" onclick="addRound(${matchIndex}, 'B', 'extreme')" title="Extreme Finish (+3)">${finishIcon('extreme')}<span class="qa-name">Extreme</span><span class="qa-pts">+3</span></button>
             </div>
         </div>
     `;
@@ -1924,44 +1611,44 @@ function renderSeasonFields(matchIndex, match) {
     const fmt = getSeasonFormat(seasonId);
 
     // Build Tier / Group / Stage options and label based on matchType
-    let tierLabel = '🎯 Tier';
+    let tierLabel = 'Tier';
     let tierOptions = '';
     let isTierDisabled = false;
 
     if (isSeasonMatch) {
-        tierLabel = '🎯 Tier';
+        tierLabel = 'Tier';
         const tierNumbers = Array.from({length: fmt.tiers}, (_, i) => String(i + 1));
         tierOptions = ['', ...tierNumbers].map(tKey =>
             `<option value="${tKey}" ${tier === tKey ? 'selected' : ''}>${tKey ? `Tier ${tKey}` : '—'}</option>`
         ).join('');
     } else if (isChallengeGroup) {
-        tierLabel = '🎯 Group';
+        tierLabel = 'Group';
         tierOptions = ['', ...fmt.challengeGroups].map(gKey =>
             `<option value="${gKey}" ${tier.toUpperCase() === gKey ? 'selected' : ''}>${gKey ? `Group ${gKey}` : '—'}</option>`
         ).join('');
     } else if (isChallengeFinal) {
-        tierLabel = '🎯 Stage';
+        tierLabel = 'Stage';
         tierOptions = `<option value="final" selected>Finals</option>`;
     } else if (isRelegation) {
-        tierLabel = '🎯 Playoff';
+        tierLabel = 'Playoff';
         tierOptions = `
             <option value="" ${tier === '' ? 'selected' : ''}>—</option>
             <option value="1" ${tier === '1' ? 'selected' : ''}>T1 Playoff (T1#7 vs T2#2)</option>
             <option value="2" ${tier === '2' ? 'selected' : ''}>T2 Playoff (T2#6 vs T3#3)</option>
         `;
     } else {
-        tierLabel = '🎯 Tier';
+        tierLabel = 'Tier';
         tierOptions = `<option value="">—</option>`;
         isTierDisabled = true;
     }
 
     // Build Matchday / Round options and label based on matchType
-    let matchdayLabel = '📆 Matchday';
+    let matchdayLabel = 'Matchday';
     let matchdayOptions = '';
     let isMatchdayDisabled = false;
 
     if (isSeasonMatch) {
-        matchdayLabel = '📆 Matchday';
+        matchdayLabel = 'Matchday';
         if (fmt.rulesVersion === 4) {
             matchdayOptions = ['', ...Array.from({length: 10}, (_, i) => i + 1)].map(mdKey => {
                 if (mdKey === '') return `<option value="">—</option>`;
@@ -1974,13 +1661,13 @@ function renderSeasonFields(matchIndex, match) {
             ).join('');
         }
     } else if (isChallengeGroup || isChallengeFinal) {
-        matchdayLabel = '📆 Round';
+        matchdayLabel = 'Round';
         const totalRounds = isChallengeGroup ? fmt.challengeGroupRounds : fmt.challengeFinalRounds;
         matchdayOptions = ['', ...Array.from({length: totalRounds}, (_, i) => i + 1)].map(rKey =>
             `<option value="${rKey}" ${String(matchday) === String(rKey) ? 'selected' : ''}>${rKey === '' ? '—' : `Round ${rKey}`}</option>`
         ).join('');
     } else {
-        matchdayLabel = '📆 Matchday';
+        matchdayLabel = 'Matchday';
         matchdayOptions = `<option value="">—</option>`;
         isMatchdayDisabled = true;
     }
@@ -1988,27 +1675,27 @@ function renderSeasonFields(matchIndex, match) {
     return `
         <div class="match-season-fields">
             <div class="season-field-group">
-                <label class="season-field-label">🏆 Match Type</label>
+                <label class="season-field-label">Match Type</label>
                 <select class="season-field-select" onchange="updateMatchType(${matchIndex}, this.value)" data-match="${matchIndex}">
                     <option value="exhibition" ${matchType === 'exhibition' ? 'selected' : ''}>Exhibition</option>
                     <option value="season" ${matchType === 'season' ? 'selected' : ''}>Season League</option>
-                    <option value="challenge_group" ${matchType === 'challenge_group' ? 'selected' : ''}>⚡ Challenge League (Group)</option>
-                    <option value="challenge_final" ${matchType === 'challenge_final' ? 'selected' : ''}>🏆 Challenge League (Final)</option>
+                    <option value="challenge_group" ${matchType === 'challenge_group' ? 'selected' : ''}>Challenge League (Group)</option>
+                    <option value="challenge_final" ${matchType === 'challenge_final' ? 'selected' : ''}>Challenge League (Final)</option>
                     <option value="relegation" ${matchType === 'relegation' ? 'selected' : ''}>Relegation Match</option>
                     <option value="qualification" ${matchType === 'qualification' ? 'selected' : ''}>Qualification Tournament</option>
                     <option value="season_cup" ${matchType === 'season_cup' ? 'selected' : ''}>Season Cup</option>
                 </select>
             </div>
             <div class="season-field-group">
-                <label class="season-field-label">🏟️ Arena</label>
+                <label class="season-field-label">Arena</label>
                 <select class="season-field-select" onchange="updateArena(${matchIndex}, this.value)" data-match="${matchIndex}">
-                    <option value="Xtreme" ${arena === 'Xtreme' ? 'selected' : ''}>⚡ Xtreme Stadium</option>
-                    <option value="DropAttack" ${arena === 'DropAttack' ? 'selected' : ''}>🎯 Drop Attack Beystadium</option>
-                    <option value="DoubleXtreme" ${arena === 'DoubleXtreme' ? 'selected' : ''}>💢 Double Xtreme Stadium</option>
+                    <option value="Xtreme" ${arena === 'Xtreme' ? 'selected' : ''}>Xtreme Stadium</option>
+                    <option value="DropAttack" ${arena === 'DropAttack' ? 'selected' : ''}>Drop Attack Beystadium</option>
+                    <option value="DoubleXtreme" ${arena === 'DoubleXtreme' ? 'selected' : ''}>Double Xtreme Stadium</option>
                 </select>
             </div>
             <div class="season-field-group ${needsSeasonId ? '' : 'field-disabled'}">
-                <label class="season-field-label">📅 Season ID</label>
+                <label class="season-field-label">Season ID</label>
                 <select class="season-field-select" onchange="updateSeasonId(${matchIndex}, this.value)" ${needsSeasonId ? '' : 'disabled'}>
                     ${seasonOptions}
                 </select>
@@ -2074,10 +1761,10 @@ function renderMatchTable() {
                 <td class="col-actions">
                     <div class="row-actions">
                         <button class="row-action-btn rounds-btn ${hasRounds ? 'has-rounds' : ''}" onclick="toggleRoundsPanel(${index})" title="Rounds (${match.rounds?.length || 0})">
-                            <span class="rounds-count">⚔️${match.rounds?.length || 0}</span>
+                            <span class="rounds-count"><i class="ic ic-rounds" aria-hidden="true"></i>${match.rounds?.length || 0}</span>
                         </button>
-                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen">⛶</button>
-                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete">🗑️</button>
+                        <button class="row-action-btn fullscreen-btn" onclick="enterFullscreenMatch(${index})" aria-label="Fullscreen mode" title="Fullscreen"><i class="ic ic-fullscreen" aria-hidden="true"></i></button>
+                        <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})" aria-label="Delete match" title="Delete"><i class="ic ic-delete" aria-hidden="true"></i></button>
                     </div>
                 </td>
             </tr>
@@ -2092,11 +1779,11 @@ function renderMatchTable() {
                         <div class="rounds-panel-header">
                             <h4>Rounds for Match ${match.matchNumber}</h4>
                             <div class="finish-legend">
-                                <span>🔄 Spin (+1)</span>
-                                <span>💥 Burst (+2)</span>
-                                <span>🎯 Pocket (+2)</span>
-                                <span>🥏 Stadium Exit (+2)</span>
-                                <span>⚡ Extreme (+3)</span>
+                                <span>${finishIcon('spin')} Spin (+1)</span>
+                                <span>${finishIcon('burst')} Burst (+2)</span>
+                                <span>${finishIcon('pocket')} Pocket (+2)</span>
+                                <span>${finishIcon('stadium_exit')} Stadium Exit (+2)</span>
+                                <span>${finishIcon('extreme')} Extreme (+3)</span>
                             </div>
                         </div>
                         ${renderSeasonFields(index, match)}
@@ -2134,7 +1821,6 @@ function renderMatchCards() {
         const isComplete = match.winner && match.beyA && match.beyB;
         const isIncomplete = !isComplete && (match.scoreA > 0 || match.scoreB > 0 || match.beyA || match.beyB);
         const cardClass = isComplete ? 'complete' : (isIncomplete ? 'incomplete' : '');
-        const hasRounds = match.rounds && match.rounds.length > 0;
         
         return `
             <div class="match-card ${cardClass}" data-index="${index}">
@@ -2142,7 +1828,7 @@ function renderMatchCards() {
                     <span class="match-card-number">Match ${match.matchNumber}</span>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
                         <button class="match-card-fullscreen-btn" onclick="enterFullscreenMatch(${index})" title="Open in fullscreen">
-                            ⛶ Fullscreen
+                            Fullscreen
                         </button>
                         <span class="match-card-winner">${renderWinnerIndicator(match)}</span>
                     </div>
@@ -2162,7 +1848,7 @@ function renderMatchCards() {
                 ${renderAnalysisPanel(index, 'cardAnalysisPanel')}
                 <div class="match-card-rounds">
                     <div class="rounds-toggle" onclick="toggleCardRounds(${index})">
-                        ⚔️ Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>
+                        Rounds (${match.rounds?.length || 0}) <span class="toggle-arrow">▼</span>
                     </div>
                     <div class="card-rounds-panel" id="cardRoundsPanel_${index}" style="display: none;">
                         ${renderSeasonFields(index, match)}
@@ -2173,7 +1859,7 @@ function renderMatchCards() {
                     </div>
                 </div>
                 <div class="match-card-actions">
-                    <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})">🗑️ Delete</button>
+                    <button class="row-action-btn delete-btn" onclick="deleteMatch(${index})">Delete</button>
                 </div>
             </div>
         `;
@@ -2310,7 +1996,6 @@ function getParticipantsForMatch(match) {
 }
 
 function renderBeySelect(selectedBey, matchIndex, player) {
-    const escapedSelectedBey = escapeHtml(selectedBey);
     const match = state.matches[matchIndex] || {};
     const groupInfo = getParticipantsForMatch(match);
     
@@ -2334,7 +2019,7 @@ function renderBeySelect(selectedBey, matchIndex, player) {
         }).join('');
         
         optionsHtml = `
-            <optgroup label="⭐ ${escapeHtml(groupInfo.title)}">
+            <optgroup label="${escapeHtml(groupInfo.title)}">
                 ${groupOptions}
             </optgroup>
             <optgroup label="All Other Beys">
@@ -2364,9 +2049,9 @@ function renderArenaSelect(selectedArena, matchIndex) {
         <select class="arena-select has-value" 
                 onchange="updateArena(${matchIndex}, this.value)"
                 data-match="${matchIndex}">
-            <option value="Xtreme" ${selectedArena === 'Xtreme' ? 'selected' : ''}>⚡ Xtreme</option>
-            <option value="DropAttack" ${selectedArena === 'DropAttack' ? 'selected' : ''}>🎯 Drop Attack</option>
-            <option value="DoubleXtreme" ${selectedArena === 'DoubleXtreme' ? 'selected' : ''}>⚡⚡ Double Xtreme</option>
+            <option value="Xtreme" ${selectedArena === 'Xtreme' ? 'selected' : ''}>Xtreme</option>
+            <option value="DropAttack" ${selectedArena === 'DropAttack' ? 'selected' : ''}>Drop Attack</option>
+            <option value="DoubleXtreme" ${selectedArena === 'DoubleXtreme' ? 'selected' : ''}>Double Xtreme</option>
         </select>
     `;
 }
@@ -2393,6 +2078,7 @@ function renderWinnerIndicator(match) {
 // STATUS BAR
 // ============================================
 function updateStatusBar() {
+    if (typeof updatePlacementPanel === 'function') updatePlacementPanel();
     const total = state.matches.length;
     const completed = state.matches.filter(m => m.winner && m.beyA && m.beyB).length;
     const incomplete = total - completed;
@@ -2406,11 +2092,11 @@ function showAutoSaveStatus() {
     const icon = document.getElementById('autoSaveIcon');
     const text = document.getElementById('autoSaveStatus');
     
-    if (icon) icon.textContent = '✓';
+    if (icon) icon.innerHTML = '<i class="ic ic-check" aria-hidden="true"></i>';
     if (text) text.textContent = 'Saved';
     
     setTimeout(() => {
-        if (icon) icon.textContent = '💾';
+        if (icon) icon.innerHTML = '<i class="ic ic-save" aria-hidden="true"></i>';
         if (text) text.textContent = 'Auto-saved';
     }, 1500);
 }
@@ -2423,467 +2109,6 @@ function toggleShortcutsLegend() {
     if (legend) {
         legend.classList.toggle('collapsed');
     }
-}
-
-// ============================================
-// SWISS PAIRING
-// ============================================
-function handleParticipantSearch(e) {
-    const query = e.target.value.toLowerCase();
-    const dropdown = document.getElementById('participantDropdown');
-    if (!dropdown) return;
-    
-    if (query.length === 0 && e.type !== 'focus') {
-        dropdown.classList.remove('active');
-        return;
-    }
-    
-    const filtered = state.beyblades.filter(bey => 
-        bey.name.toLowerCase().includes(query) &&
-        !state.participants.includes(bey.name)
-    ).slice(0, 10);
-    
-    if (filtered.length === 0) {
-        dropdown.innerHTML = '<div class="participant-option" style="color: var(--text-light)">No matches found</div>';
-    } else {
-        dropdown.innerHTML = filtered.map(bey => {
-            const escapedName = escapeHtml(bey.name);
-            return `
-            <div class="participant-option" onclick="addParticipant('${escapedName}')">
-                <span>${escapedName}</span>
-                <span class="elo-badge">${bey.elo} ELO</span>
-            </div>
-        `}).join('');
-    }
-    
-    dropdown.classList.add('active');
-}
-
-function addParticipant(name) {
-    if (!state.participants.includes(name)) {
-        state.participants.push(name);
-        saveToStorage();
-        renderSelectedParticipants();
-    }
-    
-    const search = document.getElementById('participantSearch');
-    const dropdown = document.getElementById('participantDropdown');
-    if (search) search.value = '';
-    if (dropdown) dropdown.classList.remove('active');
-}
-
-function removeParticipant(name) {
-    state.participants = state.participants.filter(p => p !== name);
-    saveToStorage();
-    renderSelectedParticipants();
-}
-
-function renderSelectedParticipants() {
-    const container = document.getElementById('selectedParticipants');
-    if (!container) return;
-    
-    if (state.participants.length === 0) {
-        container.innerHTML = '<span style="color: var(--text-light); font-size: 0.875rem;">No participants selected</span>';
-        return;
-    }
-    
-    container.innerHTML = state.participants.map(name => {
-        const escapedName = escapeHtml(name);
-        return `
-        <div class="participant-chip">
-            <span>${escapedName}</span>
-            <button class="remove-participant" onclick="removeParticipant('${escapedName}')" aria-label="Remove ${escapedName}">×</button>
-        </div>
-    `}).join('');
-}
-
-function generateSwissPairings() {
-    if (state.participants.length < 2) {
-        showToast('Need at least 2 participants', 'error');
-        return;
-    }
-    
-    // Sort participants by ELO
-    const sortedParticipants = [...state.participants].sort((a, b) => {
-        const beyA = state.beyblades.find(bey => bey.name === a);
-        const beyB = state.beyblades.find(bey => bey.name === b);
-        return (beyB?.elo || 1000) - (beyA?.elo || 1000);
-    });
-    
-    const defaultMatchType = state.tournament.matchType || DEFAULT_MATCH_TYPE;
-    const defaultSeasonId = state.tournament.seasonId || (defaultMatchType !== 'exhibition' ? getLatestSeasonId() : '');
-    const defaultTier = state.tournament.tier || '';
-    const defaultMatchday = state.tournament.round || '';
-    const defaultArena = state.tournament.arena || 'Xtreme';
-
-    // Swiss pairing: pair adjacent players
-    state.matches = [];
-    for (let i = 0; i < sortedParticipants.length - 1; i += 2) {
-        state.matches.push({
-            id: generateUniqueId(),
-            matchNumber: state.matches.length + 1,
-            beyA: sortedParticipants[i],
-            beyB: sortedParticipants[i + 1],
-            rounds: [],
-            scoreA: 0,
-            scoreB: 0,
-            winner: null,
-            timestamp: null,
-            matchType: defaultMatchType,
-            seasonId: defaultSeasonId,
-            tier: defaultTier,
-            matchday: defaultMatchday,
-            arena: defaultArena
-        });
-    }
-    
-    // Handle odd participant (bye)
-    if (sortedParticipants.length % 2 === 1) {
-        showToast(`${escapeHtml(sortedParticipants[sortedParticipants.length - 1])} gets a bye`, 'warning');
-    }
-    
-    saveToStorage();
-    renderMatches();
-    updateStatusBar();
-    showToast(`Generated ${state.matches.length} Swiss pairings`, 'success');
-}
-
-function generateRandomPairings() {
-    if (state.participants.length < 2) {
-        showToast('Need at least 2 participants', 'error');
-        return;
-    }
-    
-    // Shuffle participants using Fisher-Yates algorithm
-    const shuffled = shuffleArray(state.participants);
-    
-    const defaultMatchType = state.tournament.matchType || DEFAULT_MATCH_TYPE;
-    const defaultSeasonId = state.tournament.seasonId || (defaultMatchType !== 'exhibition' ? getLatestSeasonId() : '');
-    const defaultTier = state.tournament.tier || '';
-    const defaultMatchday = state.tournament.round || '';
-    const defaultArena = state.tournament.arena || 'Xtreme';
-
-    // Create pairings
-    state.matches = [];
-    for (let i = 0; i < shuffled.length - 1; i += 2) {
-        state.matches.push({
-            id: generateUniqueId(),
-            matchNumber: state.matches.length + 1,
-            beyA: shuffled[i],
-            beyB: shuffled[i + 1],
-            rounds: [],
-            scoreA: 0,
-            scoreB: 0,
-            winner: null,
-            timestamp: null,
-            matchType: defaultMatchType,
-            seasonId: defaultSeasonId,
-            tier: defaultTier,
-            matchday: defaultMatchday,
-            arena: defaultArena
-        });
-    }
-    
-    if (shuffled.length % 2 === 1) {
-        showToast(`${escapeHtml(shuffled[shuffled.length - 1])} gets a bye`, 'warning');
-    }
-    
-    saveToStorage();
-    renderMatches();
-    updateStatusBar();
-    showToast(`Generated ${state.matches.length} random pairings`, 'success');
-}
-
-function generateRecommendedPairings() {
-    if (state.recommendedMatches.length === 0) {
-        showToast('No recommended matches available', 'error');
-        return;
-    }
-    
-    // Get the top N recommended matches that haven't been played yet
-    const count = parseInt(document.getElementById('matchCount')?.value) || 8;
-    
-    // Warn if fewer recommendations than requested
-    if (state.recommendedMatches.length < count) {
-        showToast(`Only ${state.recommendedMatches.length} recommendations available (requested ${count})`, 'warning');
-    }
-    
-    const topRecommendations = state.recommendedMatches.slice(0, count);
-    
-    // Create matches from recommendations
-    state.matches = [];
-    topRecommendations.forEach((rec, i) => {
-        state.matches.push({
-            id: generateUniqueId(),
-            matchNumber: i + 1,
-            beyA: rec.bey_a,
-            beyB: rec.bey_b,
-            rounds: [],
-            scoreA: 0,
-            scoreB: 0,
-            winner: null,
-            timestamp: null,
-            recommendation: {
-                category: rec.category,
-                infoValue: rec.info_value,
-                explanation: rec.explanation
-            }
-        });
-    });
-    
-    saveToStorage();
-    renderMatches();
-    updateStatusBar();
-    showToast(`Generated ${state.matches.length} recommended pairings`, 'success');
-}
-
-// ============================================
-// EXPORT/IMPORT
-// ============================================
-function exportJSON() {
-    const data = {
-        tournament: state.tournament,
-        matches: state.matches,
-        exportDate: new Date().toISOString(),
-        version: '2.0' // Updated version for rounds support
-    };
-    
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    
-    // filename should be: ddmmyy_session.json
-    const todayDate = new Date();
-    const filename = `${String(todayDate.getDate()).padStart(2, '0')}${String(todayDate.getMonth() + 1).padStart(2, '0')}${String(todayDate.getFullYear()).slice(-2)}_session.json`;
-    downloadFile(url, filename);
-    
-    showToast('Exported as JSON', 'success');
-}
-
-function exportCSV() {
-    // Export match-level CSV with season fields from each match
-    const headers = ['MatchID', 'Date', 'BeyA', 'BeyB', 'ScoreA', 'ScoreB', 'MatchType', 'SeasonID', 'Tier', 'Matchday', 'arena'];
-    const rows = state.matches.map((match, i) => {
-        const date = match.timestamp ? new Date(match.timestamp).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
-        return [
-            `M${String(i + 1).padStart(4, '0')}`,
-            date,
-            match.beyA || '',
-            match.beyB || '',
-            match.scoreA,
-            match.scoreB,
-            match.matchType || 'exhibition',
-            match.seasonId || '',
-            match.tier || '',
-            match.matchday || '',
-            match.arena || 'Xtreme'
-        ];
-    });
-    
-    const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    
-    // filename should be: ddmmyy_session_matches.csv
-    const todayDate = new Date();
-    const filename = `${String(todayDate.getDate()).padStart(2, '0')}${String(todayDate.getMonth() + 1).padStart(2, '0')}${String(todayDate.getFullYear()).slice(-2)}_session_matches.csv`;
-    downloadFile(url, filename);
-    
-    showToast('Exported as CSV', 'success');
-}
-
-// Export detailed rounds CSV
-function exportRoundsCSV() {
-    // Format compatible with ./data/matches/rounds.csv
-    const headers = ['MatchID', 'round_number', 'winner', 'finish_type', 'points_awarded', 'notes'];
-    const rows = [];
-    
-    state.matches.forEach((match, i) => {
-        const matchId = `M${String(i + 1).padStart(4, '0')}`;
-        if (match.rounds && match.rounds.length > 0) {
-            match.rounds.forEach(round => {
-                const winnerName = round.winner === 'A' ? match.beyA : match.beyB;
-                const finishType = round.finishType || '';
-                // Get points for the finish type
-                const finishTypeObj = Object.values(FINISH_TYPES).find(ft => ft.id === finishType);
-                const points = finishTypeObj ? finishTypeObj.points : '';
-                rows.push([
-                    matchId,
-                    round.roundIndex + 1,
-                    winnerName || round.winner,
-                    finishType,
-                    points,
-                    '' // notes column (empty by default)
-                ]);
-            });
-        }
-    });
-    
-    const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    
-    // filename should be: ddmmyy_session_rounds.csv
-    const todayDate = new Date();
-    const filename = `${String(todayDate.getDate()).padStart(2, '0')}${String(todayDate.getMonth() + 1).padStart(2, '0')}${String(todayDate.getFullYear()).slice(-2)}_session_rounds.csv`;
-    downloadFile(url, filename);
-    
-    showToast('Exported rounds as CSV', 'success');
-}
-
-function downloadFile(url, filename) {
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-function handleImport(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    
-    const reader = new FileReader();
-    
-    reader.onload = (event) => {
-        try {
-            const content = event.target.result;
-            
-            if (file.name.endsWith('.json')) {
-                importJSON(content);
-            } else if (file.name.endsWith('.csv')) {
-                importCSV(content);
-            } else {
-                showToast('Unsupported file format', 'error');
-            }
-        } catch (error) {
-            console.error('Import error:', error);
-            showToast('Error importing file', 'error');
-        }
-    };
-    
-    reader.readAsText(file);
-    e.target.value = ''; // Reset file input
-}
-
-function importJSON(content) {
-    const data = JSON.parse(content);
-
-    const mapImportedMatch = (match, i) => {
-        const rounds = Array.isArray(match.rounds) ? match.rounds : [];
-        const scoreA = parseInt(match.scoreA ?? match.score_a) || 0;
-        const scoreB = parseInt(match.scoreB ?? match.score_b) || 0;
-        const matchdayRaw = match.matchday ?? match.match_day ?? '';
-        const parsedMatchday = parseInt(matchdayRaw);
-        const matchday = Number.isFinite(parsedMatchday) ? parsedMatchday : '';
-
-        const normalizedMatchType = String(match.matchType || match.match_type || DEFAULT_MATCH_TYPE).toLowerCase();
-        const imported = {
-            id: match.id || match.match_id || generateUniqueId(),
-            matchNumber: match.matchNumber || match.match_number || i + 1,
-            beyA: match.beyA || match.bey_a || '',
-            beyB: match.beyB || match.bey_b || '',
-            rounds,
-            scoreA,
-            scoreB,
-            winner: match.winner || null,
-            timestamp: match.timestamp || null,
-            matchType: normalizedMatchType,
-            seasonId: match.seasonId || match.season_id || '',
-            tier: match.tier ?? '',
-            matchday,
-            arena: match.arena || 'Xtreme'
-        };
-        
-        // If rounds exist, recalculate scores from rounds
-        if (imported.rounds.length > 0) {
-            const { scoreA: roundScoreA, scoreB: roundScoreB } = calculateScoresFromRounds(imported);
-            imported.scoreA = roundScoreA;
-            imported.scoreB = roundScoreB;
-        }
-        imported.winner = determineWinner(imported.scoreA, imported.scoreB);
-        
-        return imported;
-    };
-    
-    if (data.tournament) {
-        state.tournament = data.tournament;
-        document.getElementById('tournamentName').value = state.tournament.name || '';
-        document.getElementById('roundNumber').value = state.tournament.round || 1;
-        document.getElementById('formatSelect').value = state.tournament.format || 'swiss';
-    }
-    
-    if (Array.isArray(data)) {
-        state.matches = data.map(mapImportedMatch);
-    } else if (data.matches && Array.isArray(data.matches)) {
-        state.matches = data.matches.map(mapImportedMatch);
-    }
-    
-    saveToStorage();
-    renderMatches();
-    updateStatusBar();
-    showToast('Imported JSON data', 'success');
-}
-
-function importCSV(content) {
-    const lines = content.trim().split(/\r?\n/);
-    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
-    const compactHeaders = headers.map(h => h.replace(/[\s_]+/g, ''));
-    
-    // Find column indices
-    const beyAIndex = compactHeaders.findIndex(h => h === 'beya');
-    const beyBIndex = compactHeaders.findIndex(h => h === 'beyb');
-    const scoreAIndex = compactHeaders.findIndex(h => h === 'scorea');
-    const scoreBIndex = compactHeaders.findIndex(h => h === 'scoreb');
-    const matchTypeIndex = compactHeaders.findIndex(h => h === 'matchtype');
-    const seasonIdIndex = compactHeaders.findIndex(h => h === 'seasonid');
-    const tierIndex = compactHeaders.findIndex(h => h === 'tier');
-    const matchdayIndex = compactHeaders.findIndex(h => h === 'matchday');
-    const arenaIndex = compactHeaders.findIndex(h => h === 'arena');
-    
-    if (beyAIndex === -1 || beyBIndex === -1) {
-        showToast('CSV must have BeyA and BeyB columns', 'error');
-        return;
-    }
-    
-    state.matches = lines.slice(1).filter(line => line.trim()).map((line, i) => {
-        // Simple CSV parsing - handles basic cases
-        const values = line.split(',').map(v => v.trim());
-        const scoreA = scoreAIndex !== -1 ? parseInt(values[scoreAIndex]) || 0 : 0;
-        const scoreB = scoreBIndex !== -1 ? parseInt(values[scoreBIndex]) || 0 : 0;
-        const matchTypeRaw = matchTypeIndex !== -1 && values[matchTypeIndex] ? values[matchTypeIndex] : '';
-        const matchType = matchTypeRaw ? matchTypeRaw.toLowerCase() : DEFAULT_MATCH_TYPE;
-        const seasonId = seasonIdIndex !== -1 && values[seasonIdIndex] ? values[seasonIdIndex] : '';
-        const tier = tierIndex !== -1 && values[tierIndex] ? values[tierIndex] : '';
-        const parsedMatchday = matchdayIndex !== -1 ? parseInt(values[matchdayIndex]) : NaN;
-        const matchday = Number.isFinite(parsedMatchday) ? parsedMatchday : '';
-        const arena = arenaIndex !== -1 && values[arenaIndex] ? values[arenaIndex] : 'Xtreme';
-        
-        const winner = determineWinner(scoreA, scoreB);
-        
-        return {
-            id: generateUniqueId(),
-            matchNumber: i + 1,
-            beyA: values[beyAIndex] || '',
-            beyB: values[beyBIndex] || '',
-            rounds: [], // Start with empty rounds for CSV imports
-            scoreA,
-            scoreB,
-            winner,
-            timestamp: new Date().toISOString(),
-            matchType,
-            seasonId,
-            tier,
-            matchday,
-            arena
-        };
-    });
-    
-    saveToStorage();
-    renderMatches();
-    updateStatusBar();
-    showToast(`Imported ${state.matches.length} matches from CSV`, 'success');
 }
 
 // ============================================
@@ -2949,325 +2174,6 @@ function validateMatches() {
     }
     
     return warnings;
-}
-
-// ============================================
-// LIVE ELO TRACKING
-// ============================================
-
-/**
- * Initialize live ELO ratings from baseline
- * @param {boolean} forceReset - Force reset even if live ELOs exist
- */
-function initializeLiveElos(forceReset = false) {
-    // If we have saved live ELOs and they're not empty, we're resuming (unless forced reset)
-    if (!forceReset && Object.keys(state.liveElos).length > 0) {
-        console.log('Resuming live tournament with existing ELOs');
-        return;
-    }
-    
-    // Otherwise, initialize from baseline
-    state.liveElos = { ...state.baselineElos };
-    state.liveStats = {};
-    state.liveEloHistory = [];
-    
-    // Initialize stats for all beyblades
-    for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
-    }
-    
-    // Generate baseline leaderboard to capture initial positions
-    const baselineLeaderboard = generateLeaderboard(
-        state.liveElos,
-        state.liveStats,
-        null  // No previous positions for baseline
-    );
-    
-    // Set previousPositions to baseline positions so first match shows deltas
-    state.previousPositions = getPositionMap(baselineLeaderboard);
-    
-    console.log('Initialized live ELO tracking with baseline values');
-}
-
-/**
- * Reset live tournament to baseline
- */
-function resetLiveTournament() {
-    const confirmed = confirm('Reset live tournament? This will clear all live ELO changes and match results.');
-    if (!confirmed) return;
-    
-    state.liveElos = { ...state.baselineElos };
-    state.liveStats = {};
-    state.liveLeaderboard = [];
-    state.liveEloHistory = [];
-    
-    // Initialize stats
-    for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
-    }
-    
-    // Generate baseline leaderboard to capture initial positions
-    const baselineLeaderboard = generateLeaderboard(
-        state.liveElos,
-        state.liveStats,
-        null  // No previous positions for baseline
-    );
-    
-    // Set previousPositions to baseline positions so first match shows deltas
-    state.previousPositions = getPositionMap(baselineLeaderboard);
-    
-    // Clear matches
-    state.matches = [];
-    
-    saveToStorage();
-    updateLiveLeaderboard();
-    renderMatches();
-    updateStatusBar();
-    
-    showToast('Live tournament reset successfully', 'success');
-}
-
-/**
- * Process a match and update live ELO ratings
- */
-function processMatchForLiveElo(match) {
-    if (!state.liveMode) return;
-    if (!match.beyA || !match.beyB) return;
-    if (match.scoreA === '' || match.scoreB === '') return;
-    
-    const scoreA = parseInt(match.scoreA) || 0;
-    const scoreB = parseInt(match.scoreB) || 0;
-    
-    // Ensure both beys have ELO ratings
-    if (!state.liveElos[match.beyA]) {
-        state.liveElos[match.beyA] = state.baselineElos[match.beyA] || ELO_START;
-    }
-    if (!state.liveElos[match.beyB]) {
-        state.liveElos[match.beyB] = state.baselineElos[match.beyB] || ELO_START;
-    }
-    
-    // Ensure both beys have stats
-    if (!state.liveStats[match.beyA]) {
-        state.liveStats[match.beyA] = {
-            matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0
-        };
-    }
-    if (!state.liveStats[match.beyB]) {
-        state.liveStats[match.beyB] = {
-            matches: 0, wins: 0, losses: 0, for: 0, against: 0, winrate: 0.0
-        };
-    }
-    
-    // Use the elo-calculator.js functions
-    const result = updateElo(
-        match.beyA,
-        match.beyB,
-        scoreA,
-        scoreB,
-        state.liveElos,
-        state.liveStats
-    );
-    
-    // Store in history
-    state.liveEloHistory.push({
-        matchId: match.id,
-        timestamp: Date.now(),
-        ...result
-    });
-    
-    return result;
-}
-
-/**
- * Recalculate all live ELOs from scratch
- */
-function recalculateAllLiveElos() {
-    // Reset to baseline
-    state.liveElos = { ...state.baselineElos };
-    state.liveStats = {};
-    state.liveEloHistory = [];
-    
-    // Initialize stats for all beyblades
-    for (const beyName in state.baselineElos) {
-        state.liveStats[beyName] = {
-            matches: 0,
-            wins: 0,
-            losses: 0,
-            for: 0,
-            against: 0,
-            winrate: 0.0
-        };
-    }
-    
-    // Process all completed matches in order
-    const completedMatches = state.matches.filter(m => 
-        m.beyA && m.beyB && m.scoreA !== '' && m.scoreB !== ''
-    );
-    
-    completedMatches.forEach(match => {
-        processMatchForLiveElo(match);
-    });
-    
-    console.log('Recalculated all live ELOs:', state.liveElos);
-}
-
-/**
- * Update the live leaderboard display
- * @param {boolean} savePositions - Whether to save current positions as the new baseline for future delta calculations.
- *                                   Set to true for match-level operations (add/delete/reset) but false for incremental round additions.
- */
-function updateLiveLeaderboard(savePositions = false) {
-    if (!state.liveMode) {
-        document.getElementById('liveLeaderboardPanel')?.classList.add('collapsed');
-        return;
-    }
-    
-    // Capture current positions BEFORE generating new leaderboard
-    // This ensures we can show position deltas from the previous state
-    const oldPositions = state.previousPositions || {};
-    
-    // Generate NEW leaderboard with OLD positions for delta calculation
-    state.liveLeaderboard = generateLeaderboard(
-        state.liveElos,
-        state.liveStats,
-        oldPositions
-    );
-    
-    // Only update previous positions when explicitly requested
-    // This prevents position deltas from being reset during incremental round additions
-    if (savePositions) {
-        state.previousPositions = getPositionMap(state.liveLeaderboard);
-    }
-    
-    // Render the leaderboard
-    renderLiveLeaderboard();
-    
-    // Save state
-    saveToStorage();
-}
-
-/**
- * Render the live leaderboard table
- */
-function renderLiveLeaderboard() {
-    const tbody = document.getElementById('liveLeaderboardBody');
-    if (!tbody) return;
-    
-    const leaderboard = state.liveLeaderboard;
-    
-    if (leaderboard.length === 0) {
-        tbody.innerHTML = `
-            <tr class="empty-state">
-                <td colspan="7">No beys loaded. Please check if leaderboard.csv is available.</td>
-            </tr>
-        `;
-        return;
-    }
-    
-    // Always show all beys in the leaderboard
-    tbody.innerHTML = leaderboard.map(entry => {
-        const baselineElo = state.baselineElos[entry.bey] || ELO_START;
-        const eloDelta = entry.elo - baselineElo;
-        
-        // Rank badge for top 3
-        let rankDisplay;
-        if (entry.position <= 3) {
-            rankDisplay = `<span class="rank-badge rank-${entry.position}">${entry.position}</span>`;
-        } else {
-            rankDisplay = entry.position;
-        }
-        
-        // Position delta
-        let positionDeltaDisplay = '';
-        if (entry.positionDelta > 0) {
-            positionDeltaDisplay = `<span class="position-delta up">
-                <span class="position-delta-icon">↑</span>${entry.positionDelta}
-            </span>`;
-        } else if (entry.positionDelta < 0) {
-            positionDeltaDisplay = `<span class="position-delta down">
-                <span class="position-delta-icon">↓</span>${Math.abs(entry.positionDelta)}
-            </span>`;
-        } else {
-            positionDeltaDisplay = `<span class="position-delta neutral">—</span>`;
-        }
-        
-        // ELO change
-        let eloChangeDisplay;
-        const roundedEloDelta = Math.round(eloDelta);
-        if (roundedEloDelta > 0) {
-            eloChangeDisplay = `<span class="elo-change positive">+${roundedEloDelta}</span>`;
-        } else if (roundedEloDelta < 0) {
-            eloChangeDisplay = `<span class="elo-change negative">${roundedEloDelta}</span>`;
-        } else {
-            eloChangeDisplay = `<span class="elo-change neutral">—</span>`;
-        }
-        
-        // Record
-        const recordDisplay = `<span class="record-display">
-            <span class="record-wins">${entry.wins}</span>-<span class="record-losses">${entry.losses}</span>
-        </span>`;
-        
-        // Winrate
-        const winratePercent = (entry.winrate * 100).toFixed(0);
-        let winrateClass = 'winrate-medium';
-        if (entry.winrate >= 0.6) winrateClass = 'winrate-high';
-        else if (entry.winrate < 0.4) winrateClass = 'winrate-low';
-        
-        const winrateDisplay = `<span class="winrate-display ${winrateClass}">${winratePercent}%</span>`;
-        
-        return `
-            <tr class="leaderboard-row" data-bey="${escapeHtml(entry.bey)}">
-                <td class="col-rank">${rankDisplay}</td>
-                <td class="col-delta">${positionDeltaDisplay}</td>
-                <td class="col-bey">${escapeHtml(entry.bey)}</td>
-                <td class="col-elo">${Math.round(entry.elo)}</td>
-                <td class="col-elo-change">${eloChangeDisplay}</td>
-                <td class="col-record">${recordDisplay}</td>
-                <td class="col-winrate">${winrateDisplay}</td>
-            </tr>
-        `;
-    }).join('');
-}
-
-/**
- * Toggle live leaderboard panel
- */
-function toggleLiveLeaderboard() {
-    const panel = document.getElementById('liveLeaderboardPanel');
-    if (panel) {
-        panel.classList.toggle('collapsed');
-    }
-}
-
-/**
- * Toggle live mode on/off
- */
-function toggleLiveMode() {
-    state.liveMode = !state.liveMode;
-    saveToStorage();
-    
-    if (state.liveMode) {
-        recalculateAllLiveElos();
-        updateLiveLeaderboard();
-        updateSeasonTierLeaderboard();
-        showToast('Live mode enabled', 'success');
-    } else {
-        showToast('Live mode disabled', 'info');
-    }
 }
 
 // ============================================
@@ -3503,676 +2409,6 @@ function sortTierStandings(standings) {
     });
 }
 
-/**
- * Update the season tier leaderboard display
- */
-function updateSeasonTierLeaderboard() {
-    const panel = document.getElementById('seasonTierLeaderboardPanel');
-    if (!panel) return;
-    
-    if (!state.seasonData) {
-        panel.style.display = 'none';
-        return;
-    }
-    
-    panel.style.display = 'block';
-    
-    // Calculate standings
-    state.seasonTierStandings = calculateSeasonTierStandings();
-    
-    // Render
-    renderSeasonTierLeaderboard();
-}
-
-/**
- * Render the season tier leaderboard
- */
-function renderSeasonTierLeaderboard() {
-    const container = document.getElementById('seasonTiersContainer');
-    if (!container) return;
-    
-    const standingsData = state.seasonTierStandings;
-    const currentSeasonId = standingsData.seasonId || getLatestSeasonId();
-    const isS4 = currentSeasonId === 'S4';
-    const tierStandings = standingsData.tiers || {};
-    const tiers = Object.keys(tierStandings).map(n => parseInt(n)).sort((a, b) => a - b);
-    
-    const clGroups = standingsData.challengeGroups || {};
-    const groupKeys = Object.keys(clGroups).sort();
-    const clFinals = standingsData.challengeFinals || {};
-    const hasFinals = Object.keys(clFinals).length > 0;
-    
-    if (tiers.length === 0 && groupKeys.length === 0) {
-        container.innerHTML = '<div class="empty-state-message">Enter season matches to see live tier standings!</div>';
-        return;
-    }
-    
-    let html = '';
-    
-    // 1. Regular Tiers
-    html += `<div class="season-section-title" style="margin: 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">🏆 Regular League Tiers (${escapeHtml(currentSeasonId)})</div>`;
-    
-    tiers.forEach(tier => {
-        const standings = sortTierStandings(tierStandings[tier]);
-        const activeStandings = standings;
-        const matchCount = Math.round(activeStandings.reduce((sum, s) => sum + s.matches, 0) / 2);
-        const matchesString = matchCount === 1 ? '1 match' : `${matchCount} matches`;
-        
-        html += `
-            <div class="tier-section" data-tier="${tier}">
-                <div class="tier-header" onclick="toggleTierSection('${tier}')">
-                    <span class="tier-title">Tier ${tier}</span>
-                    <span class="tier-subtitle">${activeStandings.length} beys • ${matchesString}</span>
-                    <button class="tier-toggle">▼</button>
-                </div>
-                <div class="tier-content">
-                    <div class="tier-table-wrapper">
-                        <table class="season-tier-table">
-                            <thead>
-                                <tr>
-                                    <th class="col-pos">Pos</th>
-                                    <th class="col-bey">Bey</th>
-                                    <th class="col-played">P</th>
-                                    <th class="col-wins">W</th>
-                                    <th class="col-losses">L</th>
-                                    <th class="col-points">Pts</th>
-                                    <th class="col-for">PF</th>
-                                    <th class="col-against">PA</th>
-                                    <th class="col-diff">+/-</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${activeStandings.map((stat, index) => {
-                                    const position = index + 1;
-                                    let rowClass = '';
-                                    
-                                    if (isS4) {
-                                        if (tier === 1) {
-                                            if (position === 7) rowClass = 'playoff-zone';
-                                            else if (position === 8) rowClass = 'relegation-zone';
-                                        } else if (tier === 2) {
-                                            if (position === 1) rowClass = 'promotion-zone';
-                                            else if (position === 2 || position === 6) rowClass = 'playoff-zone';
-                                            else if (position >= 7) rowClass = 'relegation-zone';
-                                        } else if (tier === 3) {
-                                            if (position <= 2) rowClass = 'promotion-zone';
-                                            else if (position === 3) rowClass = 'playoff-zone';
-                                            else if (position >= 4) rowClass = 'qualification-zone';
-                                        }
-                                    } else {
-                                        // Legacy S1 / S2 / S3 rules
-                                        if (tier === 1) {
-                                            if (position === 7) rowClass = 'playoff-zone';
-                                            else if (position === 8) rowClass = 'relegation-zone';
-                                        } else if (tier === 2) {
-                                            if (position === 1) rowClass = 'promotion-zone';
-                                            else if (position === 2 || position === 6) rowClass = 'playoff-zone';
-                                            else if (position >= 7) rowClass = 'relegation-zone';
-                                        } else if (tier === 3) {
-                                            if (position <= 2) rowClass = 'promotion-zone';
-                                            else if (position === 3 || position === 6) rowClass = 'playoff-zone';
-                                            else if (position >= 7) rowClass = 'relegation-zone';
-                                        } else if (tier === 4) {
-                                            if (position <= 2) rowClass = 'promotion-zone';
-                                            else if (position === 3) rowClass = 'playoff-zone';
-                                            else if (position >= 5) rowClass = 'relegation-zone';
-                                        }
-                                    }
-                                    
-                                    return `
-                                        <tr class="season-row ${rowClass}" data-bey="${escapeHtml(stat.bey)}">
-                                            <td class="col-pos">${position}</td>
-                                            <td class="col-bey">${escapeHtml(stat.bey)}</td>
-                                            <td class="col-played">${stat.matches}</td>
-                                            <td class="col-wins">${stat.wins}</td>
-                                            <td class="col-losses">${stat.losses}</td>
-                                            <td class="col-points"><strong>${stat.seasonPoints}</strong></td>
-                                            <td class="col-for">${stat.pointsFor}</td>
-                                            <td class="col-against">${stat.pointsAgainst}</td>
-                                            <td class="col-diff ${stat.pointDiff >= 0 ? 'positive' : 'negative'}">${stat.pointDiff >= 0 ? '+' : ''}${stat.pointDiff}</td>
-                                        </tr>
-                                    `;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="tier-legend">
-                        ${tier === 1 ? '' : `<span class="legend-item"><span class="legend-color promotion-color"></span>Promotion</span>`}
-                        <span class="legend-item"><span class="legend-color playoff-color"></span>Playoff</span>
-                        ${tier === 3 && isS4 ? `<span class="legend-item"><span class="legend-color qualification-color"></span>Qualification Pool</span>` : `<span class="legend-item"><span class="legend-color relegation-color"></span>Relegation</span>`}
-                    </div>
-                </div>
-            </div>
-        `;
-    });
-    
-    // 2. Challenge League (Groups A, B, C, D)
-    if (isS4 && groupKeys.length > 0) {
-        html += `<div class="season-section-title" style="margin: 1.5rem 0 0.5rem 0; font-weight: 700; color: var(--primary, #0ea5e9);">⚡ Challenge League (Groups A–D)</div>`;
-        
-        groupKeys.forEach(groupKey => {
-            const standings = sortTierStandings(clGroups[groupKey]);
-            const activeStandings = standings;
-            const matchCount = Math.round(activeStandings.reduce((sum, s) => sum + s.matches, 0) / 2);
-            const matchesString = matchCount === 1 ? '1 match' : `${matchCount} matches`;
-            const sectionId = `CL-${groupKey}`;
-            
-            html += `
-                <div class="tier-section" data-tier="${sectionId}">
-                    <div class="tier-header" onclick="toggleTierSection('${sectionId}')">
-                        <span class="tier-title">Group ${groupKey}</span>
-                        <span class="tier-subtitle">${activeStandings.length} beys • ${matchesString}</span>
-                        <button class="tier-toggle">▼</button>
-                    </div>
-                    <div class="tier-content">
-                        <div class="tier-table-wrapper">
-                            <table class="season-tier-table">
-                                <thead>
-                                    <tr>
-                                        <th class="col-pos">Pos</th>
-                                        <th class="col-bey">Bey</th>
-                                        <th class="col-played">P</th>
-                                        <th class="col-wins">W</th>
-                                        <th class="col-losses">L</th>
-                                        <th class="col-points">Pts</th>
-                                        <th class="col-for">PF</th>
-                                        <th class="col-against">PA</th>
-                                        <th class="col-diff">+/-</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${activeStandings.map((stat, index) => {
-                                        const position = index + 1;
-                                        const rowClass = position <= 2 ? 'promotion-zone' : '';
-                                        return `
-                                            <tr class="season-row ${rowClass}" data-bey="${escapeHtml(stat.bey)}">
-                                                <td class="col-pos">${position}</td>
-                                                <td class="col-bey">${escapeHtml(stat.bey)}</td>
-                                                <td class="col-played">${stat.matches}</td>
-                                                <td class="col-wins">${stat.wins}</td>
-                                                <td class="col-losses">${stat.losses}</td>
-                                                <td class="col-points"><strong>${stat.seasonPoints}</strong></td>
-                                                <td class="col-for">${stat.pointsFor}</td>
-                                                <td class="col-against">${stat.pointsAgainst}</td>
-                                                <td class="col-diff ${stat.pointDiff >= 0 ? 'positive' : 'negative'}">${stat.pointDiff >= 0 ? '+' : ''}${stat.pointDiff}</td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="tier-legend">
-                            <span class="legend-item"><span class="legend-color promotion-color"></span>Top 2 Advance to Finals</span>
-                            <span class="legend-item"><span class="legend-color" style="background: rgba(100, 116, 139, 0.3); border-color: rgba(100, 116, 139, 0.5);"></span>Positions 3–6 Return to Pool</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        });
-        
-        // 3. Challenge League Final Stage
-        if (hasFinals) {
-            const standings = sortTierStandings(clFinals);
-            const activeStandings = standings;
-            const matchCount = Math.round(activeStandings.reduce((sum, s) => sum + s.matches, 0) / 2);
-            const matchesString = matchCount === 1 ? '1 match' : `${matchCount} matches`;
-            const sectionId = `CL-Final`;
-            
-            html += `
-                <div class="tier-section" data-tier="${sectionId}">
-                    <div class="tier-header" onclick="toggleTierSection('${sectionId}')">
-                        <span class="tier-title">Challenge League • Final Swiss Stage</span>
-                        <span class="tier-subtitle">${activeStandings.length} finalists • ${matchesString}</span>
-                        <button class="tier-toggle">▼</button>
-                    </div>
-                    <div class="tier-content">
-                        <div class="tier-table-wrapper">
-                            <table class="season-tier-table">
-                                <thead>
-                                    <tr>
-                                        <th class="col-pos">Pos</th>
-                                        <th class="col-bey">Bey</th>
-                                        <th class="col-played">P</th>
-                                        <th class="col-wins">W</th>
-                                        <th class="col-losses">L</th>
-                                        <th class="col-points">Pts</th>
-                                        <th class="col-for">PF</th>
-                                        <th class="col-against">PA</th>
-                                        <th class="col-diff">+/-</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${activeStandings.map((stat, index) => {
-                                        const position = index + 1;
-                                        const rowClass = position <= 5 ? 'promotion-zone' : 'qualification-zone';
-                                        return `
-                                            <tr class="season-row ${rowClass}" data-bey="${escapeHtml(stat.bey)}">
-                                                <td class="col-pos">${position}</td>
-                                                <td class="col-bey">${escapeHtml(stat.bey)}</td>
-                                                <td class="col-played">${stat.matches}</td>
-                                                <td class="col-wins">${stat.wins}</td>
-                                                <td class="col-losses">${stat.losses}</td>
-                                                <td class="col-points"><strong>${stat.seasonPoints}</strong></td>
-                                                <td class="col-for">${stat.pointsFor}</td>
-                                                <td class="col-against">${stat.pointsAgainst}</td>
-                                                <td class="col-diff ${stat.pointDiff >= 0 ? 'positive' : 'negative'}">${stat.pointDiff >= 0 ? '+' : ''}${stat.pointDiff}</td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="tier-legend">
-                            <span class="legend-item"><span class="legend-color promotion-color"></span>Top 5 Promoted to Tier III</span>
-                            <span class="legend-item"><span class="legend-color qualification-color"></span>Positions 6–8 Return to Pool</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-    }
-    
-    container.innerHTML = html;
-}
-
-/**
- * Toggle a tier section
- */
-function toggleTierSection(tier) {
-    const section = document.querySelector(`.tier-section[data-tier="${tier}"]`);
-    if (section) {
-        section.classList.toggle('collapsed');
-    }
-}
-
-/**
- * Toggle season tier leaderboard panel
- */
-function toggleSeasonTierLeaderboard() {
-    const panel = document.getElementById('seasonTierLeaderboardPanel');
-    if (panel) {
-        panel.classList.toggle('collapsed');
-    }
-}
-
-/**
- * Show a post-match summary modal with ELO changes
- */
-function showPostMatchSummary(eloResult) {
-    if (!eloResult) return;
-    
-    const summary = `
-        <div class="post-match-summary">
-            <h3>Match Complete!</h3>
-            <div class="summary-row">
-                <span class="summary-label">${escapeHtml(eloResult.beyA)}</span>
-                <span class="summary-value">${Math.round(eloResult.eloA)} → ${Math.round(eloResult.newEloA)}</span>
-                <span class="summary-delta ${eloResult.eloChangeA >= 0 ? 'positive' : 'negative'}">
-                    ${eloResult.eloChangeA >= 0 ? '+' : ''}${Math.round(eloResult.eloChangeA)}
-                </span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label">${escapeHtml(eloResult.beyB)}</span>
-                <span class="summary-value">${Math.round(eloResult.eloB)} → ${Math.round(eloResult.newEloB)}</span>
-                <span class="summary-delta ${eloResult.eloChangeB >= 0 ? 'positive' : 'negative'}">
-                    ${eloResult.eloChangeB >= 0 ? '+' : ''}${Math.round(eloResult.eloChangeB)}
-                </span>
-            </div>
-        </div>
-    `;
-    
-    // You could show this in a toast or modal
-    // For now, we'll just log it
-    console.log('Post-match summary:', eloResult);
-}
-
-// ============================================
-// FULLSCREEN MODE FOR MOBILE
-// ============================================
-
-/**
- * Enter fullscreen mode for a specific match
- * Provides larger touch-friendly interface for mobile devices
- */
-function enterFullscreenMatch(matchIndex) {
-    const match = state.matches[matchIndex];
-    if (!match) return;
-    
-    const overlay = document.getElementById('fullscreenMatchOverlay');
-    if (!overlay) return;
-    
-    const isComplete = match.winner && match.beyA && match.beyB;
-    const hasRounds = match.rounds && match.rounds.length > 0;
-    
-    // Get sorted beyblade names
-    const sortedBeyNames = [...state.beyblades].sort((a, b) => a.name.localeCompare(b.name)).map(bey => bey.name);
-    
-    // Build fullscreen content
-    overlay.innerHTML = `
-        <div class="fullscreen-header">
-            <span class="fullscreen-title">Match ${match.matchNumber}</span>
-            <button class="fullscreen-close-btn" onclick="exitFullscreenMatch()">
-                ✕ Exit
-            </button>
-        </div>
-        
-        <div class="fullscreen-match-content">
-            <!-- Bey A Selection -->
-            <div class="fullscreen-bey-section">
-                <label class="fullscreen-bey-label">Player A</label>
-                <button class="fullscreen-bey-picker-btn" onclick="openBeyPicker(${matchIndex}, 'A')">
-                    ${match.beyA ? `
-                        <img src="./data/beys/${match.beyA}.png" 
-                             alt="${escapeHtml(match.beyA)}" 
-                             class="fullscreen-bey-picker-img"
-                             onerror="this.style.display='none'">
-                        <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyA)}</span>
-                    ` : `
-                        <span class="fullscreen-bey-picker-placeholder">📸 Tap to Select Bey</span>
-                    `}
-                </button>
-            </div>
-            
-            <!-- Scores Display -->
-            <div class="fullscreen-scores-section">
-                <div class="fullscreen-scores-display">
-                    <div class="fullscreen-score-value score-a ${match.winner === 'A' ? 'score-winner' : ''}">${match.scoreA}</div>
-                    <span class="fullscreen-score-separator">:</span>
-                    <div class="fullscreen-score-value score-b ${match.winner === 'B' ? 'score-winner' : ''}">${match.scoreB}</div>
-                </div>
-                ${isComplete ? `<div class="fullscreen-winner-display">🏆 Winner: ${match.winner === 'A' ? match.beyA : match.beyB}</div>` : ''}
-            </div>
-            
-            <!-- Bey B Selection -->
-            <div class="fullscreen-bey-section">
-                <label class="fullscreen-bey-label">Player B</label>
-                <button class="fullscreen-bey-picker-btn" onclick="openBeyPicker(${matchIndex}, 'B')">
-                    ${match.beyB ? `
-                        <img src="./data/beys/${match.beyB}.png" 
-                             alt="${escapeHtml(match.beyB)}" 
-                             class="fullscreen-bey-picker-img"
-                             onerror="this.style.display='none'">
-                        <span class="fullscreen-bey-picker-name">${escapeHtml(match.beyB)}</span>
-                    ` : `
-                        <span class="fullscreen-bey-picker-placeholder">📸 Tap to Select Bey</span>
-                    `}
-                </button>
-            </div>
-            
-            <!-- Match Data Section -->
-            ${renderSeasonFields(matchIndex, match)}
-            
-            <!-- Rounds Section -->
-            <div class="fullscreen-rounds-section">
-                <div class="fullscreen-rounds-header">
-                    ⚔️ Rounds (${match.rounds?.length || 0})
-                </div>
-                
-                ${match.beyA && match.beyB ? renderFullscreenQuickAddButtons(matchIndex, match) : '<div style="padding: 1rem; text-align: center; color: var(--text-light);">Select both Beys to add rounds</div>'}
-                
-                ${hasRounds ? `
-                    <div class="fullscreen-rounds-list">
-                        ${renderFullscreenRoundsList(match, matchIndex)}
-                    </div>
-                ` : ''}
-            </div>
-            
-            <!-- Actions -->
-            <div class="fullscreen-actions">
-                <button class="fullscreen-action-btn btn-delete" onclick="deleteMatch(${matchIndex}); exitFullscreenMatch();">
-                    🗑️ Delete Match
-                </button>
-            </div>
-        </div>
-    `;
-    
-    // Close hamburger menu if open to ensure clean state before entering fullscreen
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navMenu');
-    if (hamburger && navMenu && hamburger.classList.contains('active')) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-    }
-    
-    // Show overlay
-    overlay.classList.add('active');
-    
-    // Prevent body scroll
-    document.body.style.overflow = 'hidden';
-}
-
-/**
- * Exit fullscreen mode and return to normal view
- */
-function exitFullscreenMatch() {
-    const overlay = document.getElementById('fullscreenMatchOverlay');
-    if (!overlay) return;
-    
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
-    
-    // Re-render matches to update any changes
-    renderMatches();
-}
-
-/**
- * Re-render the fullscreen overlay if it is currently active
- */
-function refreshFullscreenIfActive(matchIndex) {
-    const overlay = document.getElementById('fullscreenMatchOverlay');
-    if (overlay && overlay.classList.contains('active')) {
-        enterFullscreenMatch(matchIndex);
-    }
-}
-
-/**
- * Render quick add buttons for fullscreen mode
- */
-function renderFullscreenQuickAddButtons(matchIndex, match) {
-    const MAX_BEY_NAME_LENGTH_FULLSCREEN = 10; // Maximum characters to display for Bey names in fullscreen buttons
-    const beyAName = match.beyA ? escapeHtml(match.beyA.substring(0, MAX_BEY_NAME_LENGTH_FULLSCREEN)) : 'A';
-    const beyBName = match.beyB ? escapeHtml(match.beyB.substring(0, MAX_BEY_NAME_LENGTH_FULLSCREEN)) : 'B';
-    
-    return `
-        <div class="fullscreen-quick-add">
-            ${Object.values(FINISH_TYPES).map(finish => `
-                <button class="fullscreen-quick-add-btn" onclick="handleFullscreenRoundClick(this, ${matchIndex}, 'A', '${finish.id}');">
-                    <span class="btn-player">${beyAName}</span>
-                    <span class="btn-finish">${finish.emoji} ${finish.label}</span>
-                </button>
-                <button class="fullscreen-quick-add-btn" onclick="handleFullscreenRoundClick(this, ${matchIndex}, 'B', '${finish.id}');">
-                    <span class="btn-player">${beyBName}</span>
-                    <span class="btn-finish">${finish.emoji} ${finish.label}</span>
-                </button>
-            `).join('')}
-        </div>
-    `;
-}
-
-/**
- * Handle fullscreen round button click with visual feedback
- */
-function handleFullscreenRoundClick(button, matchIndex, winner, finishType) {
-    // Add success class for visual feedback
-    button.classList.add('btn-success');
-    
-    // Add the round
-    addRound(matchIndex, winner, finishType);
-    
-    // Remove success class after animation completes
-    setTimeout(() => {
-        button.classList.remove('btn-success');
-    }, 400);
-    
-    // Update fullscreen view after a brief delay to show the feedback
-    setTimeout(() => {
-        updateFullscreenRounds(matchIndex);
-    }, 100);
-}
-
-/**
- * Render rounds list for fullscreen mode
- */
-function renderFullscreenRoundsList(match, matchIndex) {
-    if (!match.rounds || match.rounds.length === 0) {
-        return '<div style="padding: 1rem; text-align: center; color: var(--text-light);">No rounds recorded</div>';
-    }
-    
-    return match.rounds.map((round, roundIndex) => {
-        const winnerLabel = round.winner === 'A' ? (match.beyA || 'A') : (match.beyB || 'B');
-        const finishType = FINISH_TYPES[round.finishType?.toUpperCase()] || { label: round.finishType || 'Win' };
-        
-        return `
-            <div class="fullscreen-round-item">
-                <span class="round-number">R${roundIndex + 1}</span>
-                <span class="round-winner">${escapeHtml(winnerLabel)}</span>
-                <span class="round-finish">${escapeHtml(finishType.label)}</span>
-                <button class="round-remove-btn" onclick="removeRound(${matchIndex}, ${roundIndex}); updateFullscreenRounds(${matchIndex});">×</button>
-            </div>
-        `;
-    }).join('');
-}
-
-/**
- * Update the rounds section in fullscreen mode after changes
- */
-function updateFullscreenRounds(matchIndex) {
-    const match = state.matches[matchIndex];
-    if (!match) return;
-    
-    // Re-render the entire fullscreen view to reflect changes
-    enterFullscreenMatch(matchIndex);
-}
-
-// ============================================
-// BEY PICKER MODAL (for touch-friendly selection)
-// ============================================
-
-/**
- * Open the bey picker modal for selecting a bey
- * @param {number} matchIndex - Index of the match
- * @param {string} player - 'A' or 'B' to indicate which player's bey is being selected
- */
-function openBeyPicker(matchIndex, player) {
-    const match = state.matches[matchIndex];
-    if (!match) return;
-    
-    const currentSelection = player === 'A' ? match.beyA : match.beyB;
-    
-    // Get bey data with images
-    const sortedBeys = [...state.beyblades].sort((a, b) => a.name.localeCompare(b.name));
-    
-    // Create modal HTML
-    const modalHTML = `
-        <div class="bey-picker-backdrop" onclick="closeBeyPicker()"></div>
-        <div class="bey-picker-modal">
-            <div class="bey-picker-header">
-                <h3 class="bey-picker-title">Select Bey for Player ${player}</h3>
-                <button class="bey-picker-close" onclick="closeBeyPicker()">✕</button>
-            </div>
-            <div class="bey-picker-search">
-                <input 
-                    type="text" 
-                    id="beyPickerSearch" 
-                    class="bey-picker-search-input" 
-                    placeholder="Search beys..." 
-                    oninput="filterBeyPicker(this.value)"
-                />
-            </div>
-            <div class="bey-picker-grid" id="beyPickerGrid">
-                ${sortedBeys.map(bey => {
-                    const imagePath = `./data/beys/${bey.name}.png`;
-                    const isSelected = currentSelection === bey.name;
-                    const escapedName = escapeHtml(bey.name);
-                    return `
-                        <div class="bey-picker-item ${isSelected ? 'selected' : ''}" 
-                             onclick="selectBeyFromPicker(${matchIndex}, '${player}', '${bey.name}')"
-                             data-bey-name="${escapedName.toLowerCase()}">
-                            <div class="bey-picker-item-image">
-                                <img src="${imagePath}" alt="${escapedName}" onerror="this.src='${BEY_IMAGE_FALLBACK}'">
-                            </div>
-                            <div class="bey-picker-item-name">${escapedName}</div>
-                            ${isSelected ? '<div class="bey-picker-item-check">✓</div>' : ''}
-                        </div>
-                    `;
-                }).join('')}
-            </div>
-            <div class="bey-picker-footer">
-                <button class="bey-picker-cancel" onclick="closeBeyPicker()">Cancel</button>
-            </div>
-        </div>
-    `;
-    
-    // Create or get the picker container
-    let pickerContainer = document.getElementById('beyPickerContainer');
-    if (!pickerContainer) {
-        pickerContainer = document.createElement('div');
-        pickerContainer.id = 'beyPickerContainer';
-        pickerContainer.className = 'bey-picker-container';
-        document.body.appendChild(pickerContainer);
-    }
-    
-    pickerContainer.innerHTML = modalHTML;
-    pickerContainer.classList.add('active');
-    
-    // Prevent body scroll
-    document.body.style.overflow = 'hidden';
-    
-    // Do not auto-focus the search input — on mobile this would immediately
-    // pop up the on-screen keyboard before the user requests it.
-}
-
-/**
- * Close the bey picker modal
- */
-function closeBeyPicker() {
-    const pickerContainer = document.getElementById('beyPickerContainer');
-    if (pickerContainer) {
-        pickerContainer.classList.remove('active');
-        // Restore body scroll if fullscreen is still active, otherwise let exitFullscreenMatch handle it
-        const overlay = document.getElementById('fullscreenMatchOverlay');
-        if (overlay && overlay.classList.contains('active')) {
-            document.body.style.overflow = 'hidden'; // Keep scroll disabled while fullscreen is active
-        } else {
-            document.body.style.overflow = '';
-        }
-    }
-}
-
-/**
- * Select a bey from the picker and update the match
- * @param {number} matchIndex - Index of the match
- * @param {string} player - 'A' or 'B'
- * @param {string} beyName - Name of the selected bey
- */
-function selectBeyFromPicker(matchIndex, player, beyName) {
-    updateBey(matchIndex, player, beyName);
-    closeBeyPicker();
-    // Refresh the fullscreen view to show the updated selection
-    enterFullscreenMatch(matchIndex);
-}
-
-/**
- * Filter bey picker grid based on search input
- * @param {string} searchTerm - The search term entered by user
- */
-function filterBeyPicker(searchTerm) {
-    const grid = document.getElementById('beyPickerGrid');
-    if (!grid) return;
-    
-    const items = grid.querySelectorAll('.bey-picker-item');
-    const lowerSearch = searchTerm.toLowerCase().trim();
-    
-    items.forEach(item => {
-        const beyName = item.getAttribute('data-bey-name');
-        if (beyName && beyName.includes(lowerSearch)) {
-            item.style.display = '';
-        } else {
-            item.style.display = 'none';
-        }
-    });
-}
 
 // Export for Node.js unit testing environments
 if (typeof module !== 'undefined' && module.exports) {
