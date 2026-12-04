@@ -26,13 +26,13 @@ jobs:
 
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.ref}}
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.15'
 
@@ -76,15 +76,14 @@ jobs:
         run: echo "now=$(date -u +'%Y-%m-%d %H:%M UTC')" >> $GITHUB_OUTPUT
 
       - name: Delete existing release
-        uses: dev-drprasad/delete-tag-and-release@v1.0
         continue-on-error: true
-        with:
-          tag_name: latest-matches
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete latest-matches --cleanup-tag --yes --repo "${{ github.repository }}"
 
       - name: Create release
         if: steps.collect_files.outputs.files != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-matches
           name: "Latest Match Plans"
