@@ -5,8 +5,8 @@ Farben ohne Verlaeufe, Neon (#a6ff00) als Leitfarbe. Alle Icons sind reine
 Geometrie (keine Fonts), damit sie auch als <img> korrekt rendern.
 
 Aufruf:  python src/utils/generate_icons.py
-Erzeugt: docs/icons/ranks/*.svg, docs/icons/badges/tournament/*.svg,
-         docs/icons/badges/season/season-tier-*.svg, docs/icons/ui/*.svg
+Erzeugt: docs/icons/ranks, archetypes, badges/prestige, badges/tournament,
+         badges/season/season-tier-*.svg und ui (alle *.svg)
 """
 
 import math
@@ -242,10 +242,83 @@ def build_ui():
             '%s</svg>' % body))
 
 
+# --------------------------------------------------------------------------
+# Archetypen (Farben wie ARCHETYPE_DEFINITIONS in src/analytics/rpg_stats.py)
+# --------------------------------------------------------------------------
+def _stroke(path, width=4.5, extra=""):
+    return '<path d="%s" fill="none" stroke="%s" stroke-width="%s"%s/>' % (path, VOID, width, extra)
+
+
+ARCHETYPES = [
+    # Datei = Name in Kleinbuchstaben, Leerzeichen -> '-' (wie das Frontend sie ableitet)
+    ("glass-cannon", "Glass Cannon", "#ef4444", lambda c: (
+        '<path d="M32 13L47 30L32 47L17 30Z" fill="%s"/>'
+        '<path d="M32 13L27.5 25L35 30.5L29.5 47" fill="none" stroke="%s" stroke-width="2.6"/>' % (VOID, c))),
+    ("berserker", "Berserker", "#dc2626", lambda c: "".join(
+        '<path d="M%d 15H%d L%d 45H%d Z" fill="%s"/>' % (x, x + 6, x + 8, x + 2, VOID)
+        for x in (14, 23, 32))),
+    ("chaser", "Chaser", "#f97316", lambda c: _stroke("M17 17L31 30L17 43M31 17L45 30L31 43", 5.5)),
+    ("iron-wall", "Iron Wall", "#3b82f6", lambda c: (
+        '<rect x="15" y="15" width="34" height="30" fill="%s"/>'
+        '<path d="M15 25H49M15 35H49M32 15V25M23.5 25V35M40.5 25V35M32 35V45" '
+        'fill="none" stroke="%s" stroke-width="2.4"/>' % (VOID, c))),
+    ("counter-shield", "Counter Shield", "#6366f1", lambda c: (
+        _stroke("M32 13L46 18.5V31C46 39 40 44 32 47C24 44 18 39 18 31V18.5Z", 4.2)
+        + _stroke("M25 34L32 26.5L39 34", 4.5))),
+    ("endurance-core", "Endurance Core", "#10b981", lambda c: (
+        _stroke("M32 13L46.5 21.5V38.5L32 47L17.5 38.5V21.5Z", 4.5)
+        + '<rect x="27" y="25" width="10" height="10" fill="%s"/>' % VOID)),
+    ("spin-tank", "Spin Tank", "#14b8a6", lambda c: (
+        _stroke("M44 30A12 12 0 1 1 39.5 20.6", 5)
+        + '<path d="M33 17L47 17L41 26Z" fill="%s"/>' % VOID
+        + '<rect x="28" y="26" width="8" height="8" fill="%s"/>' % VOID)),
+    ("tempo-controller", "Tempo Controller", "#f59e0b", lambda c: (
+        _stroke("M15 41A17 17 0 0 1 49 41", 4.5)
+        + _stroke("M32 41L41 25", 4.5)
+        + '<rect x="14" y="43" width="36" height="4" fill="%s"/>' % VOID)),
+    ("adaptive-fighter", "Adaptive Fighter", "#8b5cf6", lambda c: (
+        _stroke("M24 18L36 30L24 42L12 30Z", 4) + _stroke("M40 18L52 30L40 42L28 30Z", 4))),
+    ("meta-anchor", "Meta Anchor", "#eab308", lambda c: (
+        _stroke("M32 11.5A4.5 4.5 0 1 1 31.9 11.5Z", 4)
+        + _stroke("M32 20V46M24 27H40", 4.5)
+        + _stroke("M18.5 35C19.5 43 26 47 32 47C38 47 44.5 43 45.5 35", 4.5))),
+]
+
+
+def build_archetypes():
+    for slug, name, color, glyph in ARCHETYPES:
+        write("archetypes/%s.svg" % slug, svg64(name, plate(color) + "\n" + glyph(color)))
+    write("archetypes/unknown.svg", svg64(
+        "Unknown archetype",
+        '<path d="%s" fill="none" stroke="#5f7168" stroke-width="3" stroke-dasharray="6 4"/>\n'
+        '<path d="M25 23C25 15 39 15 39 23C39 29 32 29 32 36" fill="none" stroke="#5f7168" stroke-width="4.5"/>'
+        '<rect x="29.5" y="40" width="5" height="5" fill="#5f7168"/>' % PLATE))
+
+
+# --------------------------------------------------------------------------
+# Prestige (Level-System, Stufe 1 bis 5): Stern + Rauten entsprechend der Stufe
+# --------------------------------------------------------------------------
+PRESTIGE_COLORS = {1: "#c98a5a", 2: "#b9c6bf", 3: "#ffc83d", 4: "#38bdf8", 5: NEON}
+
+
+def build_prestige():
+    for level, color in PRESTIGE_COLORS.items():
+        pips = ""
+        step = 7.0 if level < 4 else 6.4
+        start = 32 - step * (level - 1) / 2
+        for i in range(level):
+            x = start + i * step
+            pips += '<path d="M%.1f 39.5L%.1f 43.5L%.1f 47.5L%.1f 43.5Z" fill="%s"/>' % (x, x + 3.2, x, x - 3.2, VOID)
+        glyph = '<path d="%s" fill="%s"/>' % (star4(32, 21.5, 14, 4.6), VOID) + pips
+        write("badges/prestige/prestige%d.svg" % level, svg64("Prestige %d" % level, plate(color) + "\n" + glyph))
+
+
 def main():
     build_ranks()
     build_season_badges()
     build_trophies()
+    build_archetypes()
+    build_prestige()
     build_ui()
     print("Icons geschrieben nach", os.path.normpath(ROOT))
 

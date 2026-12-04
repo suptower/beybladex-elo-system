@@ -245,7 +245,12 @@ function showHoverCard(beyData, targetElement, leaderboardEntry, archetypeData) 
         // Create and append icon
         const iconSpan = document.createElement('span');
         iconSpan.className = 'hover-card-archetype-icon';
-        iconSpan.textContent = archetypeData.icon || '';
+        const iconImg = document.createElement('img');
+        iconImg.className = 'arch-ic';
+        iconImg.alt = '';
+        iconImg.src = 'icons/archetypes/' + String(archetypeData.name).toLowerCase().replace(/[^a-z]+/g, '-') + '.svg';
+        iconImg.onerror = () => iconImg.remove();
+        iconSpan.appendChild(iconImg);
         archetypeEl.appendChild(iconSpan);
         
         // Create and append name

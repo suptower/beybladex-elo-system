@@ -820,7 +820,7 @@ async function loadFeaturedBey() {
                         </div>
                     </div>
                     <div class="featured-bey-archetype-badge">
-                        <span class="archetype-emoji">${archetypeEmoji}</span>
+                        <span class="archetype-emoji"><img class="arch-ic" src="icons/archetypes/${String(archetype).toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" onerror="this.remove()"></span>
                         <span class="archetype-name">${archetype}</span>
                     </div>
                 </div>

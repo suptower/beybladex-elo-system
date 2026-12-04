@@ -2475,3 +2475,13 @@ body.dark summary:focus-visible, body.dark [tabindex]:focus-visible { outline: 2
 /* Patch 29: Glicko-2 Karte auf der Bey-Seite */
 body.dark .key-stat-card.glicko-card .key-stat-value { display: flex; align-items: center; justify-content: center; gap: .6rem; }
 body.dark .glicko-tier-icon { width: 2.1rem; height: 2.1rem; flex: none; }
+
+/* Patch 30: drei Kennzahlen in einer Reihe, Archetyp- und Prestige-Icons */
+body.dark .key-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { body.dark .key-stats-grid { grid-template-columns: 1fr; } }
+body.dark .arch-ic { width: 1.6em; height: 1.6em; vertical-align: middle; flex: none; }
+body.dark .archetype-card .archetype-icon .arch-ic { width: 2.6rem; height: 2.6rem; }
+body.dark .wiki-card-archetype .arch-ic { width: 1.5rem; height: 1.5rem; }
+body.dark .hover-card-archetype-icon .arch-ic { width: 1.35rem; height: 1.35rem; }
+body.dark .featured-bey-archetype-badge .arch-ic { width: 1.5rem; height: 1.5rem; }
+body.dark .prestige-badge-img { width: 2rem; height: 2rem; vertical-align: middle; }
