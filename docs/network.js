@@ -29,12 +29,13 @@
 
     // Archetype colours for node backgrounds
     const TYPE_COLORS = {
-        Attack:  { bg: '#ef4444', border: '#b91c1c', font: '#ffffff' },
-        Defense: { bg: '#3b82f6', border: '#1d4ed8', font: '#ffffff' },
-        Stamina: { bg: '#10b981', border: '#047857', font: '#ffffff' },
-        Balance: { bg: '#f59e0b', border: '#b45309', font: '#ffffff' },
+        // font = text on a filled type color (info panel header), dark for contrast
+        Attack:  { bg: '#ef4444', border: '#b91c1c', font: '#0b0f0d' },
+        Defense: { bg: '#3b82f6', border: '#1d4ed8', font: '#0b0f0d' },
+        Stamina: { bg: '#10b981', border: '#047857', font: '#0b0f0d' },
+        Balance: { bg: '#f59e0b', border: '#b45309', font: '#0b0f0d' },
     };
-    const DEFAULT_NODE_COLOR = { bg: '#6b7280', border: '#374151', font: '#ffffff' };
+    const DEFAULT_NODE_COLOR = { bg: '#6b7280', border: '#374151', font: '#0b0f0d' };
 
     // ELO range used to scale node sizes
     const NODE_SIZE_MIN = 18;
@@ -247,9 +248,11 @@
                     hover:      { background: tc.bg, border: '#ffffff' },
                 },
                 font: {
-                    color: tc.font,
-                    size:  12,
-                    face:  'Inter, sans-serif',
+                    color: '#eef4ef',
+                    size:  18,
+                    face:  'Hanken Grotesk, sans-serif',
+                    strokeWidth: 5,
+                    strokeColor: '#0d1411',
                 },
                 // store extra data for the info panel
                 _bey: bey,
@@ -273,7 +276,7 @@
                 label,
                 title: `${type}: ${label}`,
                 color: { color: col.color, highlight: col.highlight, hover: col.highlight },
-                width: 2,
+                width: 1.5,
                 smooth: { type: 'dynamic' },
                 _type: type,
             });
@@ -348,7 +351,7 @@
                 width: 2,
                 shadow: false,
                 font: {
-                    size: 10,
+                    size: 0,   // labels only on the edges of the selected Bey
                     align: 'middle',
                     color: isDark ? '#e5e7eb' : '#1f2937',
                     strokeWidth: 2,
@@ -450,6 +453,9 @@
                     ? { color: col.highlight, highlight: col.highlight, hover: col.highlight }
                     : { color: 'rgba(200,200,200,0.15)', highlight: 'rgba(200,200,200,0.3)' },
                 width: connected ? 3 : 1,
+                font: connected
+                    ? { size: 12, color: '#eef4ef', strokeWidth: 4, strokeColor: '#0d1411', align: 'middle' }
+                    : { size: 0 },
             };
         });
         edgesDataSet.update(updates);
@@ -463,7 +469,8 @@
             return {
                 id:    edge.id,
                 color: { color: col.color, highlight: col.highlight, hover: col.highlight },
-                width: 2,
+                width: 1.5,
+                font: { size: 0 },
             };
         });
         edgesDataSet.update(updates);
@@ -556,7 +563,7 @@
 
     function clearInfoPanel() {
         const panel = el('info-panel');
-        panel.innerHTML = '<p class="info-placeholder">Click a node to see details</p>';
+        panel.innerHTML = '<p class="info-placeholder"><strong>Select a Bey</strong>Click a node to see its parts and connections. Drag to move it, scroll to zoom.</p>';
         panel.classList.remove('visible');
     }
 

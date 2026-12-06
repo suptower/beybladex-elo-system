@@ -2532,3 +2532,20 @@ body.dark .stadium-buttons { justify-content: flex-start !important; }
 body.dark .stadium-button.active { box-shadow: none !important; }
 body.dark .stadium-stats-page .data-table td .arch-ic { width: 1.4rem; height: 1.4rem; margin-right: .5rem; vertical-align: middle; }
 body.dark .stadium-button.active { background: var(--neon) !important; border-color: var(--neon) !important; color: var(--on-neon) !important; }
+
+/* ---- Patch 38: Network Graph --------------------------------------------- */
+body.dark .network-hero { background: none !important; color: var(--text) !important; text-align: left !important; padding: 1.25rem 0 .75rem !important; }
+body.dark .network-hero h2 { color: var(--text) !important; }
+body.dark .network-hero p { color: var(--text-light) !important; opacity: 1 !important; }
+body.dark .network-controls { border: 1px solid var(--border); border-bottom: 0; }
+body.dark .stats-bar { border: 1px solid var(--border); border-bottom: 1px solid var(--border); border-top: 1px solid var(--border); }
+body.dark #graph-wrapper { border: 1px solid var(--border); border-top: 0; }
+body.dark #network-canvas { background: var(--void) !important; }
+body.dark .info-placeholder { text-align: left !important; margin-top: 0 !important; line-height: 1.5; }
+body.dark .info-placeholder strong { display: block; color: var(--text); margin-bottom: .25rem; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .02em; }
+body.dark .info-rel { color: #0b0f0d !important; }
+body.dark .info-rel-family { background: #c4b5fd !important; }
+body.dark .info-rel-suffix { background: #f9a8d4 !important; }
+body.dark .info-rel-ratchet { background: #93c5fd !important; }
+body.dark .info-rel-bit { background: #fcd34d !important; }
+body.dark .info-rel-archetype { background: #6ee7b7 !important; }
