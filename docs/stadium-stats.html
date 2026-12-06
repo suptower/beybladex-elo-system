@@ -69,6 +69,11 @@
             <span class="tooltip-icon">i</span>
             <span>Scores are shown as <strong>winner score – loser score</strong>. A 4-0 means the winner scored 4 and the loser scored 0.</span>
         </p>
+        <ul class="chart-key" aria-label="Bar colors">
+            <li><i style="background:#a6ff00"></i>Shutout (loser scored 0)</li>
+            <li><i style="background:#ffc83d"></i>One-point margin</li>
+            <li><i style="background:#5f7a6c"></i>Other results</li>
+        </ul>
         <div class="score-dist-layout">
             <div class="score-dist-chart-container">
                 <canvas id="scoreDistChart"></canvas>
@@ -249,6 +254,8 @@ function displayScoreDistribution(stadium) {
     const percentages = scores.map(s => s.percentage);
 
     if (scoreDistChart) { scoreDistChart.destroy(); }
+    // One row per result, so every label stays readable.
+    ctx.parentElement.style.height = Math.max(240, labels.length * 26 + 70) + 'px';
     const isDark = document.body.classList.contains('dark');
     const textColor = isDark ? '#e0e0e0' : '#333';
     const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
@@ -264,9 +271,9 @@ function displayScoreDistribution(stadium) {
                     const parts = l.split('-');
                     const winnerScore = parseInt(parts[0]);
                     const loserScore = parseInt(parts[1]);
-                    if (loserScore === 0) return 'rgba(34,197,94,0.8)';
-                    if (winnerScore - loserScore === 1) return 'rgba(239,68,68,0.8)';
-                    return 'rgba(59,130,246,0.8)';
+                    if (loserScore === 0) return '#a6ff00';
+                    if (winnerScore - loserScore === 1) return '#ffc83d';
+                    return '#5f7a6c';
                 }),
                 borderRadius: 4
             }]
@@ -293,12 +300,14 @@ function displayScoreDistribution(stadium) {
                     title: { display: true, text: 'Number of matches', color: textColor }
                 },
                 y: {
-                    ticks: { color: textColor, font: { family: 'monospace', size: 12 } },
+                    ticks: { color: textColor, autoSkip: false, font: { family: 'monospace', size: 12 } },
                     grid: { display: false }
                 }
             }
         }
     });
+
+    scoreDistChart.resize();
 
     tableContainer.innerHTML = `
         <table class="data-table score-dist-table">
@@ -396,13 +405,10 @@ function displayFinishStats(stadium) {
                     finishStats.finish_percentages.stadium_exit,
                     finishStats.finish_percentages.extreme
                 ],
-                backgroundColor: [
-                    'rgba(59, 130, 246, 0.8)',
-                    'rgba(239, 68, 68, 0.8)',
-                    'rgba(234, 179, 8, 0.8)',
-                    'rgba(34, 197, 94, 0.8)',
-                    'rgba(168, 85, 247, 0.8)'
-                ]
+                // Same colors as the finish badges on Matches and Seasons.
+                backgroundColor: ['#10b981', '#f87171', '#f59e0b', '#06b6d4', '#a78bfa'],
+                borderColor: '#0d1411',
+                borderWidth: 2
             }]
         },
         options: {
@@ -410,7 +416,8 @@ function displayFinishStats(stadium) {
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'bottom'
+                    position: 'bottom',
+                    labels: { color: '#c9d6cd', usePointStyle: true, padding: 16 }
                 },
                 tooltip: {
                     callbacks: {
@@ -494,6 +501,15 @@ function displayTopPerformers(stadium) {
     `).join('');
 }
 
+function archIcon(name) {
+    const slug = String(name).toLowerCase().replace(/[^a-z]+/g, '-');
+    return '<img class="arch-ic" src="icons/archetypes/' + slug + '.svg" alt="" onerror="this.remove()"> ';
+}
+
+function deltaClass(delta) {
+    return delta > 0 ? 'delta-pos' : (delta < 0 ? 'delta-neg' : '');
+}
+
 function displayArchetypeEffectiveness(stadium) {
     const effectiveness = stadiumData.archetype_effectiveness[stadium];
     const container = document.getElementById('archetypeTable');
@@ -520,7 +536,7 @@ function displayArchetypeEffectiveness(stadium) {
             <tbody>
                 ${archetypes.map(([name, stats]) => `
                     <tr>
-                        <td><strong>${name}</strong></td>
+                        <td><strong>${archIcon(name)}${name}</strong></td>
                         <td>${stats.matches}</td>
                         <td>${(stats.winrate * 100).toFixed(1)}%</td>
                         <td>${stats.avg_dominance}</td>
@@ -556,7 +572,7 @@ function displayComparativeAnalysis() {
                         <strong>Significant Bey Changes:</strong>
                         <ul>
                             ${Object.entries(comp.bey_winrate_deltas).slice(0, 5).map(([bey, delta]) => `
-                                <li>${bey}: ${delta > 0 ? '+' : ''}${(delta * 100).toFixed(1)}% WR</li>
+                                <li class="${deltaClass(delta)}">${bey}: ${delta > 0 ? '+' : ''}${(delta * 100).toFixed(1)}% WR</li>
                             `).join('')}
                         </ul>
                     </div>
@@ -567,7 +583,7 @@ function displayComparativeAnalysis() {
                         <strong>Archetype Shifts:</strong>
                         <ul>
                             ${Object.entries(comp.archetype_shifts).map(([arch, delta]) => `
-                                <li>${arch}: ${delta > 0 ? '+' : ''}${(delta * 100).toFixed(1)}% WR</li>
+                                <li class="${deltaClass(delta)}">${archIcon(arch)}${arch}: ${delta > 0 ? '+' : ''}${(delta * 100).toFixed(1)}% WR</li>
                             `).join('')}
                         </ul>
                     </div>
@@ -821,6 +837,11 @@ section h3 {
     margin: 20px 0;
 }
 
+.chart-key { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; margin: 0 0 .75rem; padding: 0; font-size: .85rem; color: var(--text-light); }
+.chart-key i { display: inline-block; width: .8rem; height: .8rem; margin-right: .4rem; vertical-align: -1px; }
+.comparison-section li.delta-pos { color: #a6ff00; }
+.comparison-section li.delta-neg { color: #ff8a98; }
+.comparison-section .arch-ic { width: 1.2em; height: 1.2em; vertical-align: -.2em; margin-right: .25rem; }
 .score-dist-chart-container {
     height: 420px;
     position: relative;

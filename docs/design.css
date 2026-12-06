@@ -2336,7 +2336,7 @@ body.dark .alert-box, body.dark .polarization-alert, body.dark [class*="alert"]:
 
 /* Platzhalter: gestrichelt statt leerer Kasten, Charts haben Mindesthoehe statt riesiger Leere */
 body.dark .loading-placeholder { background: transparent !important; border: 1px dashed #2a3d32 !important; border-radius: 0 !important; color: var(--muted); font-style: normal; text-align: center; padding: 1.5rem; }
-.score-distribution-section .chart-container, .score-distribution-section canvas { max-height: 420px; }
+.score-distribution-section .chart-container { max-height: 420px; }
 
 /* Stats-Table: Auswahl als Werkzeugleiste */
 #stat-selector-container { margin: 0 0 1.25rem; }
@@ -2524,3 +2524,10 @@ body.dark .matrix-cell.wr-0-20, body.dark .matrix-cell.wr-0-20 .cell-matches { c
 body.dark .matrix-cell.wr-20-40, body.dark .matrix-cell.wr-20-40 .cell-matches { color: #fff !important; }
 body.dark .matrix-cell.wr-40-60, body.dark .matrix-cell.wr-40-60 .cell-matches { color: #1a1a1a !important; }
 body.dark .matrix-cell.wr-60-80, body.dark .matrix-cell.wr-60-80 .cell-matches { color: #fff !important; }
+
+
+/* ---- Patch 36: Stadium Stats ---------------------------------------------- */
+body.dark .stadium-stats-page { padding: 0 !important; max-width: none !important; }
+body.dark .stadium-buttons { justify-content: flex-start !important; }
+body.dark .stadium-button.active { box-shadow: none !important; }
+body.dark .stadium-stats-page .data-table td .arch-ic { width: 1.4rem; height: 1.4rem; margin-right: .5rem; vertical-align: middle; }
