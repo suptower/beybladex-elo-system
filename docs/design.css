@@ -2531,3 +2531,4 @@ body.dark .stadium-stats-page { padding: 0 !important; max-width: none !importan
 body.dark .stadium-buttons { justify-content: flex-start !important; }
 body.dark .stadium-button.active { box-shadow: none !important; }
 body.dark .stadium-stats-page .data-table td .arch-ic { width: 1.4rem; height: 1.4rem; margin-right: .5rem; vertical-align: middle; }
+body.dark .stadium-button.active { background: var(--neon) !important; border-color: var(--neon) !important; color: var(--on-neon) !important; }
