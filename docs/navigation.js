@@ -86,9 +86,11 @@
         `;
         
         // Insert breadcrumb after header, before main content
+        // Own bar in the site frame, so the position does not depend on the
+        // padding of the page container.
         const main = document.querySelector('main');
         if (main) {
-            main.insertAdjacentHTML('afterbegin', breadcrumbHTML);
+            main.insertAdjacentHTML('beforebegin', '<div class="breadcrumb-bar">' + breadcrumbHTML + '</div>');
         }
     }
     

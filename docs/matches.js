@@ -120,10 +120,10 @@ function getArchetypeData(beyBladeName) {
 // Finish type styling configuration
 const FINISH_TYPE_STYLES = {
     spin: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Spin', icon: '<span class="ic ic-spin"></span>', points: 1 },
-    burst: { color: '#ef4444', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '<span class="ic ic-burst"></span>', points: 2 },
+    burst: { color: '#f87171', bgColor: 'rgba(239, 68, 68, 0.15)', label: 'Burst', icon: '<span class="ic ic-burst"></span>', points: 2 },
     pocket: { color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)', label: 'Pocket', icon: '<span class="ic ic-pocket"></span>', points: 2 },
     stadium_exit: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Stadium Exit', icon: '<span class="ic ic-stadium-exit"></span>', points: 2 },
-    extreme: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '<span class="ic ic-extreme"></span>', points: 3 }
+    extreme: { color: '#a78bfa', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Extreme', icon: '<span class="ic ic-extreme"></span>', points: 3 }
 };
 
 // Match type styling configuration

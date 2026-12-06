@@ -2491,3 +2491,36 @@ body.dark .arch-name-cell { display: inline-flex; align-items: center; gap: .6re
 body.dark .insight-icon:not(:empty) { display: flex; align-items: center; justify-content: center; flex: none; }
 body.dark .insight-icon .arch-ic { width: 2.75rem; height: 2.75rem; }
 body.dark .archetype-detail-icon .arch-ic { width: 2.5rem; height: 2.5rem; display: block; }
+
+
+/* ---- Patch 35: Breadcrumb in fester Position ------------------------------ */
+.breadcrumb-bar {
+    width: var(--frame);
+    margin-inline: auto;
+    padding: 1.5rem 0 0;
+}
+body.dark .breadcrumb-bar .breadcrumb {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0.5rem;
+    min-height: 1.5rem;
+}
+body.dark .breadcrumb-bar .breadcrumb a {
+    padding: 0 !important;
+    background: none !important;
+}
+.breadcrumb-bar + main {
+    padding-top: 0.5rem;
+}
+
+
+/* ---- Patch 35: Kontrast auf kleinen Badges und in der Matchup-Matrix ------ */
+body.dark .elo-delta-badge.delta-down { color: #f87171 !important; }
+body.dark .news-category-season,
+body.dark .match-type-badge.match-type-season { color: #93c5fd !important; }
+body.dark .bey-a-label { color: #f87171 !important; }
+body.dark .bey-b-label { color: #93c5fd !important; }
+body.dark .matrix-cell.wr-0-20, body.dark .matrix-cell.wr-0-20 .cell-matches { color: #fff !important; }
+body.dark .matrix-cell.wr-20-40, body.dark .matrix-cell.wr-20-40 .cell-matches { color: #fff !important; }
+body.dark .matrix-cell.wr-40-60, body.dark .matrix-cell.wr-40-60 .cell-matches { color: #1a1a1a !important; }
+body.dark .matrix-cell.wr-60-80, body.dark .matrix-cell.wr-60-80 .cell-matches { color: #fff !important; }
