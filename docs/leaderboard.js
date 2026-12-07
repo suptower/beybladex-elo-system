@@ -3,6 +3,21 @@ let leaderboardHeaders = [];
 let currentSort = { column: null, asc: true };
 let currentSearchQuery = ""; // Track the current search query
 let isAdvancedMode = false; // Track which leaderboard is being displayed
+
+// Advanced view: by default a compact set of columns, all columns on demand
+let showAllColumns = false;
+try { showAllColumns = localStorage.getItem("leaderboardAllColumns") === "1"; } catch (e) { /* storage unavailable */ }
+
+function applyColumnMode() {
+    const table = document.getElementById("leaderboardTable");
+    const btn = document.getElementById("columnsToggle");
+    if (table) table.classList.toggle("adv-compact", isAdvancedMode && !showAllColumns);
+    if (btn) {
+        btn.hidden = !isAdvancedMode;
+        btn.textContent = showAllColumns ? "Fewer columns" : "All columns";
+        btn.setAttribute("aria-pressed", showAllColumns ? "true" : "false");
+    }
+}
 let currentArena = "xtreme"; // Track currently selected arena
 let currentVersion = "v3"; // Track currently selected ELO version (v1, v2, v3)
 
@@ -264,6 +279,7 @@ function renderTable(headers, rows) {
             headerText = getAbbreviatedHeader(h);
         }
         th.textContent = headerText;
+        th.setAttribute("data-col", h);
 
         // Add arena data attribute for comparison view visual grouping
         if (currentArena === "all_arenas") {
@@ -300,7 +316,8 @@ function renderTable(headers, rows) {
 
         displayHeaders.forEach((h, colIndex) => {
             const td = document.createElement("td");
-            
+            td.setAttribute("data-col", h);
+
             // Add arena data attribute for comparison view visual grouping
             if (currentArena === "all_arenas") {
                 if (h.includes("Xtreme") && !h.includes("Double")) {
@@ -401,6 +418,8 @@ function renderTable(headers, rows) {
 
         body.appendChild(tr);
     });
+
+    applyColumnMode();
 }
 
 
@@ -982,6 +1001,15 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             loadLeaderboard(isAdvancedMode);
+        });
+    }
+
+    const columnsToggle = document.getElementById("columnsToggle");
+    if (columnsToggle) {
+        columnsToggle.addEventListener("click", () => {
+            showAllColumns = !showAllColumns;
+            try { localStorage.setItem("leaderboardAllColumns", showAllColumns ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+            applyColumnMode();
         });
     }
 

@@ -2554,3 +2554,45 @@ body.dark .info-rel-archetype { background: #6ee7b7 !important; }
 body.dark .archetype-dashboard-page, body.dark .meta-balance-page, body.dark .stats-container, body.dark .recommended-matches-page { max-width: none !important; }
 body.dark .compare-page, body.dark .simulator-page, body.dark .predictor-page, body.dark .analytics-page { max-width: none !important; }
 body.dark .tournaments-page { max-width: none !important; width: var(--frame) !important; padding-inline: 0 !important; }
+
+/* ---- Patch 40: Hamburger-Kreuz, Sortierpfeile, Saisontabellen, Leaderboard -- */
+/* Hamburger: Balkenabstand 8 px (3 px Balken + 5 px Luecke), Kreuz mittig statt schief */
+.hamburger { gap: 5px; }
+.hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Sortierpfeile: direkt hinter dem Spaltennamen, besser sichtbar */
+body.dark table:not(#matchesTable) th.sortable { padding-right: 0.6rem; white-space: nowrap; }
+body.dark table:not(#matchesTable) th.sortable::after {
+    position: static; transform: none; display: inline-block;
+    margin-left: 0.45rem; opacity: 0.65; font-size: 0.8rem; line-height: 1;
+    color: var(--text-light);
+}
+body.dark table:not(#matchesTable) th.sortable.sorted-asc::after,
+body.dark table:not(#matchesTable) th.sortable.sorted-desc::after { opacity: 1; color: var(--neon); }
+body.dark table:not(#matchesTable) th.sortable:hover::after { opacity: 1; color: var(--neon); }
+body.dark .stats-table th.sortable::after { margin-left: 0.25rem; opacity: 0.65; }
+
+/* Saisontabellen: Spaltenbreiten hängen an Klassen, nicht an der Position (mit und ohne Delta-Spalte) */
+.league-table th:nth-child(2):not(.bey-name-header) { text-align: center; min-width: 0; max-width: none; }
+.league-table th.bey-name-header { text-align: left; min-width: 8rem; width: 24%; }
+.league-table th:not(.bey-name-header):not(:first-child):not([style]),
+.league-table td:not(.bey-name):not(:first-child) { width: auto; min-width: 3.4rem; }
+
+/* Leaderboard: kompakte Advanced-Ansicht, feste Bey-Spalte beim Scrollen */
+body.dark #leaderboardTable.adv-compact [data-col="PointsFor"],
+body.dark #leaderboardTable.adv-compact [data-col="PointsAgainst"],
+body.dark #leaderboardTable.adv-compact [data-col="MaxΔELO"],
+body.dark #leaderboardTable.adv-compact [data-col="MinΔELO"],
+body.dark #leaderboardTable.adv-compact [data-col="CredibilityScore"] { display: none; }
+body.dark #leaderboardTable th, body.dark #leaderboardTable td { padding: 0.65rem 0.6rem; white-space: nowrap; }
+body.dark #leaderboardTable td:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--card); }
+body.dark #leaderboardTable th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--void); }
+.columns-toggle {
+    margin-left: 1rem; padding: 0.4rem 0.8rem; background: transparent; color: var(--text);
+    border: 1px solid var(--border-dark, var(--border)); cursor: pointer; font: inherit; font-size: 0.85rem;
+}
+.columns-toggle:hover { border-color: var(--neon); color: var(--neon); }
+.columns-toggle[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: var(--on-neon); }
+.columns-toggle[hidden] { display: none; }
