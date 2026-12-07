@@ -785,8 +785,7 @@ function renderLeaderboardStats() {
         { key: 'Losses', label: 'Losses', format: 'number', higherBetter: false },
         { key: 'PointsFor', label: 'Points Scored', format: 'number', higherBetter: true },
         { key: 'PointsAgainst', label: 'Points Against', format: 'number', higherBetter: false },
-        { key: 'AvgPointDiff', label: 'Avg Point Diff', format: 'decimal', higherBetter: true },
-        { key: 'PowerIndex', label: 'Power Index', format: 'decimal', higherBetter: true }
+        { key: 'AvgPointDiff', label: 'Avg Point Diff', format: 'decimal', higherBetter: true }
     ];
     
     container.innerHTML = statsToCompare.map(stat => {

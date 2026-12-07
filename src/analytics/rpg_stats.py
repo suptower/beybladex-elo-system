@@ -617,7 +617,6 @@ def load_advanced_leaderboard() -> dict[str, dict[str, Any]]:
             leaderboard[row["Bey"]] = {
                 "rank": int(row["Platz"]),
                 "elo": int(row["ELO"]),
-                "power_index": float(row["PowerIndex"]),
                 "matches": int(row["Matches"]),
                 "wins": int(row["Wins"]),
                 "losses": int(row["Losses"]),
@@ -1090,10 +1089,10 @@ def calculate_meta_impact_metrics(
     """
     metrics: dict[str, dict] = {}
 
-    # Get top 5 beys by power index
+    # Get top 5 beys by ELO
     sorted_beys = sorted(
         [b for b in all_beys if b in advanced_lb],
-        key=lambda b: advanced_lb[b].get("power_index", 0),
+        key=lambda b: advanced_lb[b]["elo"],
         reverse=True
     )
     top5_beys = set(sorted_beys[:5])

@@ -115,12 +115,12 @@
 
     <!-- Power Rankings & Meta Stats -->
     <section class="power-rankings-section">
-        <h2 class="section-title">Power Rankings & Meta Insights</h2>
+        <h2 class="section-title">Rankings & Meta Insights</h2>
         <div class="power-rankings-grid">
             <!-- Power Rankings -->
             <div class="snapshot-card power-rankings-card">
-                <h3>Power Rankings</h3>
-                <p class="card-subtitle">Top Beys by Power Index</p>
+                <h3>Top Rankings</h3>
+                <p class="card-subtitle">Top Beys by ELO</p>
                 <div id="powerRankingsList" class="power-rankings-list">
                     <div class="loading-placeholder">Loading...</div>
                 </div>
@@ -188,7 +188,7 @@
             
             <div class="info-card">
                 <h3>How to Interpret Stats</h3>
-                <p>Higher ELO means stronger performance. Win rate shows consistency. Power Index combines multiple factors into a single score. Check the leaderboard for detailed breakdowns including volatility, trend, and head-to-head records.</p>
+                <p>Higher ELO means stronger performance. Win rate shows consistency. Credibility shows how reliable a rating is. Check the leaderboard for detailed breakdowns including volatility, trend, and head-to-head records.</p>
             </div>
         </div>
     </section>
@@ -365,48 +365,49 @@ async function loadGiantKillers() {
     }
 }
 
-// Load and display power rankings (by Power Index)
+// Load and display top rankings (by ELO)
 async function loadPowerRankings() {
     try {
         const response = await fetch(DATA_PATHS.ADVANCED_LEADERBOARD_CSV);
         const text = await response.text();
         const data = parseCSV(text);
         
-        // Get top 3 by PowerIndex
+        // Get top 3 by ELO
         const topPower = data
             .map(bey => ({
                 ...bey,
-                powerIndexNum: parseFloat(bey.PowerIndex)
+                eloNum: parseFloat(bey.ELO)
             }))
-            .filter(bey => !isNaN(bey.powerIndexNum))
-            .sort((a, b) => b.powerIndexNum - a.powerIndexNum)
+            .filter(bey => !isNaN(bey.eloNum))
+            .sort((a, b) => b.eloNum - a.eloNum)
             .slice(0, 3);
         
         const container = document.getElementById('powerRankingsList');
         
         if (topPower.length === 0) {
-            container.innerHTML = '<p class="no-data-text">No power data available</p>';
+            container.innerHTML = '<p class="no-data-text">No ranking data available</p>';
             return;
         }
         
         container.innerHTML = topPower.map((bey, index) => {
             const rank = index + 1;
-            const powerIndex = bey.powerIndexNum.toFixed(1);
-            const credibility = bey.CredibilityLabel || 'N/A';
+            const eloText = Math.round(bey.eloNum);
+            const credScore = parseFloat(bey.CredibilityScore);
+            const credibility = isNaN(credScore) ? 'N/A' : credScore.toFixed(2);
             
             return `
                 <a href="bey.html?name=${encodeURIComponent(bey.Bey)}" class="power-ranking-item">
                     <span class="pr-rank">${getRankMedal(rank)}</span>
                     <div class="pr-details">
                         <span class="pr-name">${bey.Bey}</span>
-                        <span class="pr-credibility">${credibility} Credibility</span>
+                        <span class="pr-credibility">Credibility ${credibility}</span>
                     </div>
-                    <span class="pr-power">${powerIndex}</span>
+                    <span class="pr-power">${eloText}</span>
                 </a>
             `;
         }).join('');
     } catch (error) {
-        console.error('Error loading power rankings:', error);
+        console.error('Error loading top rankings:', error);
         document.getElementById('powerRankingsList').innerHTML = '<p class="error-text">Failed to load data</p>';
     }
 }
@@ -482,7 +483,7 @@ async function loadQuickStats() {
         
         // Find highest credibility Bey
         const highestCredibility = leaderboard
-            .filter(bey => bey.CredibilityLabel === 'High')
+            .filter(bey => parseInt(bey.Matches) >= 15 && parseFloat(bey.CredibilityScore) >= 0.7)
             .sort((a, b) => parseFloat(b.CredibilityScore) - parseFloat(a.CredibilityScore))[0];
         
         // Find most upset-prone

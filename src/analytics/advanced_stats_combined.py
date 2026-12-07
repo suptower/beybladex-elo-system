@@ -26,76 +26,6 @@ CYAN = "\033[36m"
 HISTORY_FILE = ELO_HISTORY_CSV
 ADVANCED_FILE = ADVANCED_LEADERBOARD_COMBINED_CSV
 
-# --- Power Index Weights ---
-POWER_INDEX_WEIGHTS = {
-    "elo": 0.40,           # Base skill rating
-    "winrate": 0.25,       # Consistent performance
-    "trend": 0.15,         # Current form/momentum
-    "activity": 0.10,      # Match engagement
-    "consistency": 0.10    # Reliability (inverse of volatility)
-}
-
-
-def calculate_power_index(elo, winrate, trend, matches, volatility,
-                          max_elo, min_elo, max_trend, min_trend,
-                          max_matches, max_volatility):
-    """
-    Calculate the Power Index (Meta Score) for a Beyblade.
-
-    The Power Index is a composite score (0-100) that combines multiple factors:
-    - ELO rating (40%): Base skill level
-    - Winrate (25%): Consistent performance percentage
-    - ELO Trend (15%): Recent form/momentum
-    - Activity (10%): Match engagement level
-    - Consistency (10%): Performance reliability (inverse of volatility)
-
-    Args:
-        elo: Current ELO rating
-        winrate: Win rate as decimal (0.0-1.0)
-        trend: ELO trend (sum of all ELO changes)
-        matches: Number of matches played
-        volatility: Standard deviation of ELO changes
-        max_elo: Maximum ELO in the dataset (for normalization)
-        min_elo: Minimum ELO in the dataset (for normalization)
-        max_trend: Maximum trend value in the dataset
-        min_trend: Minimum trend value in the dataset
-        max_matches: Maximum matches played by any Bey
-        max_volatility: Maximum volatility in the dataset
-
-    Returns:
-        float: Power Index score from 0 to 100
-    """
-    # Normalize ELO (0-1 scale)
-    elo_range = max_elo - min_elo if max_elo != min_elo else 1
-    normalized_elo = (elo - min_elo) / elo_range
-
-    # Winrate is already 0-1
-    normalized_winrate = winrate
-
-    # Normalize trend (handle negative values with a shift to 0-1 scale)
-    trend_range = max_trend - min_trend if max_trend != min_trend else 1
-    normalized_trend = (trend - min_trend) / trend_range
-
-    # Normalize activity (matches played)
-    normalized_activity = matches / max_matches if max_matches > 0 else 0
-
-    # Normalize consistency (inverse of volatility - lower volatility = better)
-    # Use 1 - (vol / max_vol) so lower volatility gives higher score
-    normalized_consistency = 1 - (volatility / max_volatility) if max_volatility > 0 else 1
-
-    # Calculate weighted Power Index
-    power_index = (
-        POWER_INDEX_WEIGHTS["elo"] * normalized_elo
-        + POWER_INDEX_WEIGHTS["winrate"] * normalized_winrate
-        + POWER_INDEX_WEIGHTS["trend"] * normalized_trend
-        + POWER_INDEX_WEIGHTS["activity"] * normalized_activity
-        + POWER_INDEX_WEIGHTS["consistency"] * normalized_consistency
-    )
-
-    # Scale to 0-100
-    return round(power_index * 100, 1)
-
-
 def calculate_credibility_score(matches, opponent_elos, volatility, max_matches, max_volatility):
     """
     Calculate the Credibility Score (Ranking Confidence) for a Beyblade.
@@ -114,14 +44,8 @@ def calculate_credibility_score(matches, opponent_elos, volatility, max_matches,
         max_volatility: Maximum volatility in the dataset (for normalization)
 
     Returns:
-        tuple: (credibility_score, credibility_label)
-            - credibility_score: float from 0.0 to 1.0
-            - credibility_label: str, one of "Low", "Medium", "High"
+        float: credibility score from 0.0 to 1.0
     """
-    # Minimum thresholds for credibility
-    MIN_MATCHES_FOR_HIGH = 15  # Need at least 15 matches for high confidence
-    MIN_MATCHES_FOR_MEDIUM = 6  # Need at least 6 matches for medium confidence
-
     # Weight factors for credibility calculation
     MATCH_COUNT_WEIGHT = 0.50  # Match experience is most important
     DIVERSITY_WEIGHT = 0.30    # Opponent diversity
@@ -166,21 +90,7 @@ def calculate_credibility_score(matches, opponent_elos, volatility, max_matches,
     # Clamp to 0.0-1.0 range
     credibility_score = max(0.0, min(1.0, credibility_score))
 
-    # Determine categorical label based on thresholds
-    if matches < MIN_MATCHES_FOR_MEDIUM:
-        # Not enough matches for reliable rating
-        credibility_label = "Low"
-    elif matches < MIN_MATCHES_FOR_HIGH or credibility_score < 0.5:
-        # Some matches but still building reliability
-        credibility_label = "Medium"
-    elif credibility_score >= 0.7:
-        # Well-established rating with good stability and diversity
-        credibility_label = "High"
-    else:
-        # Between thresholds
-        credibility_label = "Medium"
-
-    return round(credibility_score, 3), credibility_label
+    return round(credibility_score, 3)
 
 
 # --- Datenstrukturen ---
@@ -285,38 +195,18 @@ for bey, s in sorted_stats:
         "opponent_elos": s["opponent_elos"]  # For credibility calculation
     })
 
-# --- Phase 2: Calculate normalization parameters for Power Index ---
-all_elos = [d["elo"] for d in intermediate_data]
-all_trends = [d["elo_trend"] for d in intermediate_data]
+# --- Phase 2: Calculate normalization parameters for the Credibility Score ---
 all_matches = [d["matches"] for d in intermediate_data]
 all_volatilities = [d["volatility"] for d in intermediate_data]
 
-max_elo = max(all_elos) if all_elos else 1000
-min_elo = min(all_elos) if all_elos else 1000
-max_trend = max(all_trends) if all_trends else 0
-min_trend = min(all_trends) if all_trends else 0
 max_matches = max(all_matches) if all_matches else 1
 max_volatility = max(all_volatilities) if all_volatilities else 1
 
-# --- Phase 3: Calculate Power Index and Credibility Score, build final data ---
+# --- Phase 3: Calculate Credibility Score, build final data ---
 advanced_data = []
 for d in intermediate_data:
-    power_index = calculate_power_index(
-        elo=d["elo"],
-        winrate=d["winrate"],
-        trend=d["elo_trend"],
-        matches=d["matches"],
-        volatility=d["volatility"],
-        max_elo=max_elo,
-        min_elo=min_elo,
-        max_trend=max_trend,
-        min_trend=min_trend,
-        max_matches=max_matches,
-        max_volatility=max_volatility
-    )
-
     # Calculate credibility score
-    credibility_score, credibility_label = calculate_credibility_score(
+    credibility_score = calculate_credibility_score(
         matches=d["matches"],
         opponent_elos=d["opponent_elos"],
         volatility=d["volatility"],
@@ -341,9 +231,7 @@ for d in intermediate_data:
         "upset_wins": d["upset_wins"],
         "upset_losses": d["upset_losses"],
         "elo_trend": round(d["elo_trend"], 2),
-        "power_index": power_index,
-        "credibility_score": credibility_score,
-        "credibility_label": credibility_label
+        "credibility_score": credibility_score
     })
 
 # --- Phase 4: Sort by ELO and assign ranks ---
@@ -351,12 +239,12 @@ advanced_data_sorted = sorted(advanced_data, key=lambda x: -x["elo"])
 for rank, d in enumerate(advanced_data_sorted, start=1):
     d["rank"] = rank
 
-# --- CSV speichern (nach Power Index sortiert) ---
+# --- CSV speichern (nach ELO sortiert) ---
 header = [
-    "Platz", "Bey", "ELO", "PowerIndex", "Matches", "Wins", "Losses", "Winrate",
+    "Platz", "Bey", "ELO", "Matches", "Wins", "Losses", "Winrate",
     "PointsFor", "PointsAgainst", "AvgPointDiff", "Volatility",
     "AvgΔELO", "MaxΔELO", "MinΔELO", "UpsetWins", "UpsetLosses", "ELOTrend",
-    "CredibilityScore", "CredibilityLabel"
+    "CredibilityScore"
 ]
 
 with open(ADVANCED_FILE, "w", newline="", encoding="utf-8") as f:
@@ -364,12 +252,12 @@ with open(ADVANCED_FILE, "w", newline="", encoding="utf-8") as f:
     writer.writerow(header)
     for d in advanced_data_sorted:
         writer.writerow([
-            d["rank"], d["bey"], d["elo"], d["power_index"], d["matches"],
+            d["rank"], d["bey"], d["elo"], d["matches"],
             d["wins"], d["losses"], d["winrate"], d["points_for"],
             d["points_against"], d["avg_point_diff"], d["volatility"],
             d["avg_delta"], d["max_delta"], d["min_delta"],
             d["upset_wins"], d["upset_losses"], d["elo_trend"],
-            d["credibility_score"], d["credibility_label"]
+            d["credibility_score"]
         ])
 
 # No need to copy to docs folder since ADVANCED_FILE already points to docs/data
@@ -395,4 +283,3 @@ print(f"{GREEN} Advanced Leaderboard erstellt: {ADVANCED_FILE}")
 # | **UpsetWins**     | Anzahl der Siege gegen Gegner, die vor dem Match eine höhere ELO hatten. Zeigt „Überraschungssiege“.                                |
 # | **UpsetLosses**   | Anzahl der Niederlagen gegen Gegner, die vor dem Match eine niedrigere ELO hatten. Zeigt unerwartete Niederlagen.                   |
 # | **ELOTrend**      | Gesamte ELO-Änderung über alle Matches (`sum(PostELO-PreELO)`). Zeigt, ob der Bey insgesamt stärker oder schwächer geworden ist.    |
-# | **PowerIndex**    | Composite score (0-100) combining ELO (40%), Winrate (25%), Trend (15%), Activity (10%), and Consistency (10%).                     |

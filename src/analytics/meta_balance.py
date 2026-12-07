@@ -178,8 +178,7 @@ def load_advanced_leaderboard():
                 "matches": int(row["Matches"]),
                 "wins": int(row["Wins"]),
                 "losses": int(row["Losses"]),
-                "winrate": float(row["Winrate"].replace("%", "")) / 100,
-                "power_index": float(row["PowerIndex"])
+                "winrate": float(row["Winrate"].replace("%", "")) / 100
             })
     return data
 

@@ -2797,7 +2797,7 @@ body.dark .wiki-card-rank.rank-bronze {
     line-height: 1;
 }
 
-/* Wiki Card Stats (ELO and Power Index) */
+/* Wiki Card Stats (ELO) */
 .wiki-card-stats {
     display: flex;
     gap: 1rem;
@@ -3847,7 +3847,7 @@ body.dark .wiki-card-rank.rank-bronze {
     padding: 1rem 1.25rem;
 }
 
-/* Key Stats Grid (ELO and Power Index) */
+/* Key Stats Grid (ELO) */
 .key-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -4546,7 +4546,7 @@ body.dark .hover-card-rank.rank-bronze {
     overflow: hidden;
 }
 
-/* Hover Card Stats (ELO and Power Index) */
+/* Hover Card Stats (ELO) */
 .hover-card-stats {
     display: flex;
     gap: 0.75rem;

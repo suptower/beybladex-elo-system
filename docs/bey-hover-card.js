@@ -28,7 +28,7 @@ async function loadBeysData() {
     }
 }
 
-// Load leaderboard data for ELO and Power Index
+// Load leaderboard data for ELO
 async function loadLeaderboardData() {
     if (leaderboardDataCache) return leaderboardDataCache;
     
@@ -175,16 +175,6 @@ function getHoverEloClass(elo) {
     return 'trend-very-negative';
 }
 
-// Get color class for Power Index value
-function getHoverPowerIndexClass(pwr) {
-    if (isNaN(pwr)) return '';
-    if (pwr >= 80) return 'trend-very-positive';
-    if (pwr >= 60) return 'trend-positive';
-    if (pwr >= 40) return 'trend-neutral';
-    if (pwr >= 20) return 'trend-negative';
-    return 'trend-very-negative';
-}
-
 // Show hover card with bey data
 function showHoverCard(beyData, targetElement, leaderboardEntry, archetypeData) {
     if (!beyData) return;
@@ -266,13 +256,12 @@ function showHoverCard(beyData, targetElement, leaderboardEntry, archetypeData) 
     
     card.querySelector('.hover-card-description').textContent = beyData.description || '';
     
-    // Build stats section (ELO and Power Index)
+    // Build stats section (ELO)
     const statsContainer = card.querySelector('.hover-card-stats');
     statsContainer.innerHTML = '';
     
     if (leaderboardEntry) {
         const elo = parseInt(leaderboardEntry.ELO);
-        const powerIndex = parseFloat(leaderboardEntry.PowerIndex);
         
         // Get the ELO class for the glow effect
         const eloClass = getHoverEloClass(elo);
@@ -289,10 +278,6 @@ function showHoverCard(beyData, targetElement, leaderboardEntry, archetypeData) 
             <div class="hover-card-stat">
                 <span class="hover-stat-label">ELO</span>
                 <span class="hover-stat-value ${eloClass}">${leaderboardEntry.ELO || '-'}</span>
-            </div>
-            <div class="hover-card-stat">
-                <span class="hover-stat-label">PWR</span>
-                <span class="hover-stat-value ${getHoverPowerIndexClass(powerIndex)}">${leaderboardEntry.PowerIndex || '-'}</span>
             </div>
         `;
         statsContainer.style.display = 'flex';

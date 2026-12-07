@@ -86,10 +86,10 @@
                 </div>
             </div>
             
-            <!-- Key Stats Section (ELO and Power Index) -->
+            <!-- Key Stats Section (ELO) -->
             <div class="profile-section" id="keyStatsSection" style="display: none;">
                 <div id="keyStatsGrid" class="key-stats-grid">
-                    <!-- Key stats (ELO, Power Index) will be dynamically added -->
+                    <!-- Key stats (ELO) will be dynamically added -->
                 </div>
             </div>
             
@@ -822,7 +822,7 @@ function renderProfile() {
     // Render season champion badges
     renderSeasonBadges();
     
-    // Render key stats (ELO and Power Index)
+    // Render key stats (ELO)
     renderKeyStats();
     
     // Render archetype
@@ -1101,7 +1101,7 @@ function renderSeasonSection() {
     `;
 }
 
-// Render key stats (ELO and Power Index) - highlighted prominently
+// Render key stats (ELO) - highlighted prominently
 function renderKeyStats() {
     const keyStatsGrid = document.getElementById('keyStatsGrid');
     const keyStatsSection = document.getElementById('keyStatsSection');
@@ -1658,7 +1658,7 @@ function renderStats() {
     // restrict pointdiff to three digits
     const pointdiff = Math.round(leaderboardData.AvgPointDiff * 10) / 10;
     
-    // Define stats to display (ELO and Power Index are shown in key stats section)
+    // Define stats to display (ELO is shown in key stats section)
     const stats = [
         { label: 'Rank', value: leaderboardData.Platz, icon: '', highlight: 'rank' },
         { label: 'Matches', value: leaderboardData.Matches || leaderboardData.Spiele, icon: '' },

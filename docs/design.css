@@ -2584,8 +2584,7 @@ body.dark .stats-table th.sortable::after { margin-left: 0.25rem; opacity: 0.65;
 body.dark #leaderboardTable.adv-compact [data-col="PointsFor"],
 body.dark #leaderboardTable.adv-compact [data-col="PointsAgainst"],
 body.dark #leaderboardTable.adv-compact [data-col="MaxΔELO"],
-body.dark #leaderboardTable.adv-compact [data-col="MinΔELO"],
-body.dark #leaderboardTable.adv-compact [data-col="CredibilityScore"] { display: none; }
+body.dark #leaderboardTable.adv-compact [data-col="MinΔELO"] { display: none; }
 body.dark #leaderboardTable th, body.dark #leaderboardTable td { padding: 0.65rem 0.6rem; white-space: nowrap; }
 body.dark #leaderboardTable td:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--card); }
 body.dark #leaderboardTable th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--void); }
