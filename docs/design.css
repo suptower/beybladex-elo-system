@@ -103,7 +103,7 @@ body.dark {
     --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
     --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-    --frame: min(1240px, 100% - 2rem);
+    --frame: min(1440px, 100% - 2rem);
     --header-h: 64px;
 }
 
@@ -210,7 +210,7 @@ body.dark header {
     border-bottom: 1px solid var(--border);
     box-shadow: none;
     min-height: var(--header-h);
-    padding: 0 max(1rem, calc((100% - 1240px) / 2));
+    padding: 0 max(1rem, calc((100% - 1440px) / 2));
     gap: 1rem;
 }
 
@@ -2256,7 +2256,7 @@ main > p:first-of-type, main .page-description, main .page-intro, main > .intro,
 }
 main:has(.milestones-section, #milestonesContainer), main.recommended-matches-page, main:has(.archetype-stats-table),
 main:has(#matrixTable), main:has(.stadium-selector, #stadiumSelect), main:has(.simulator-container, .predictor-container) {
-    width: min(1240px, 100% - 2rem); max-width: none; margin-inline: auto;
+    width: min(1440px, 100% - 2rem); max-width: none; margin-inline: auto;
 }
 
 /* Dekorative leere Icon-Container ausblenden (Emojis entfernt) */
@@ -2359,7 +2359,7 @@ body.dark .win-prob-bar-a { background: var(--loss) !important; }
 body.dark .win-prob-bar-b { background: #5b8cff !important; }
 body.dark .win-prob-bar-container { border-radius: 0 !important; }
 body.dark .win-prob-bar { color: #fff; font-family: var(--font-display); font-size: 1.3rem; }
-body.dark #stat-selector-container, body.dark #stats-table-container, body.dark #page-header, body.dark #stat-content { max-width: 1240px !important; width: 100%; margin-inline: auto; }
+body.dark #stat-selector-container, body.dark #stats-table-container, body.dark #page-header, body.dark #stat-content { max-width: 1440px !important; width: 100%; margin-inline: auto; }
 
 /* ===== Patch 23: Navigation ===== */
 .ic-n-archetype { --ic: url(icons/ui/n-archetype.svg); }
@@ -2448,7 +2448,7 @@ body.dark .nav-dropdown-toggle .nav-arrow {
 body.dark .nav-dropdown:hover .nav-arrow, body.dark .nav-dropdown.active .nav-arrow { border-color: #a6ff00 !important; transform: translateY(1px) rotate(225deg); }
 .nav-search-box input::-webkit-search-cancel-button { display: none; }
 
-/* Patch 24: einheitliche Seitenbreite (Frame 1240 px); elo-system bleibt als Lesetext schmaler */
+/* Patch 24: einheitliche Seitenbreite (Frame jetzt 1440 px, siehe Patch 39); elo-system bleibt als Lesetext schmaler */
 body.dark main.quick-entry-page, body.dark main.h2h-page, body.dark .quick-entry-page, body.dark .h2h-page {
     max-width: none !important; width: var(--frame) !important; margin-inline: auto !important;
 }
@@ -2549,3 +2549,8 @@ body.dark .info-rel-suffix { background: #f9a8d4 !important; }
 body.dark .info-rel-ratchet { background: #93c5fd !important; }
 body.dark .info-rel-bit { background: #fcd34d !important; }
 body.dark .info-rel-archetype { background: #6ee7b7 !important; }
+
+/* ---- Patch 39: breiterer Rahmen (1440 px), keine festen 1200/1400-Grenzen mehr --- */
+body.dark .archetype-dashboard-page, body.dark .meta-balance-page, body.dark .stats-container, body.dark .recommended-matches-page { max-width: none !important; }
+body.dark .compare-page, body.dark .simulator-page, body.dark .predictor-page, body.dark .analytics-page { max-width: none !important; }
+body.dark .tournaments-page { max-width: none !important; width: var(--frame) !important; padding-inline: 0 !important; }

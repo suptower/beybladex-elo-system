@@ -142,7 +142,7 @@ function displayChallengeLeague(challengeLeague) {
             </div>
 
             <h3 style="margin: 1.5rem 0 1rem 0; color: var(--text);">Phase 1: Group Stage (4 Groups of 6)</h3>
-            <div class="cl-groups-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="cl-groups-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
     `;
     
     const groupNames = ['A', 'B', 'C', 'D'];
