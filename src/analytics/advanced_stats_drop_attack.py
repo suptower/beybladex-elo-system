@@ -26,6 +26,7 @@ CYAN = "\033[36m"
 HISTORY_FILE = ELO_HISTORY_CSV
 ADVANCED_FILE = ADVANCED_LEADERBOARD_DROP_ATTACK_CSV
 
+
 def calculate_credibility_score(matches, opponent_elos, volatility, max_matches, max_volatility):
     """
     Calculate the Credibility Score (Ranking Confidence) for a Beyblade.
