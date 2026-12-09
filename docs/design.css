@@ -2256,7 +2256,7 @@ main > p:first-of-type, main .page-description, main .page-intro, main > .intro,
 }
 main:has(.milestones-section, #milestonesContainer), main.recommended-matches-page, main:has(.archetype-stats-table),
 main:has(#matrixTable), main:has(.stadium-selector, #stadiumSelect), main:has(.simulator-container, .predictor-container) {
-    width: min(1440px, 100% - 2rem); max-width: none; margin-inline: auto;
+    width: var(--frame); max-width: none; margin-inline: auto;
 }
 
 /* Dekorative leere Icon-Container ausblenden (Emojis entfernt) */
@@ -2595,3 +2595,34 @@ body.dark #leaderboardTable th:nth-child(2) { position: sticky; left: 0; z-index
 .columns-toggle:hover { border-color: var(--neon); color: var(--neon); }
 .columns-toggle[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: var(--on-neon); }
 .columns-toggle[hidden] { display: none; }
+
+/* ---- Patch 42: einheitlicher Seitenrand und robustes Hamburger-Kreuz auf Mobil ---- */
+@media (max-width: 768px) {
+    /* Alle Seiten nutzen den Rahmen (--frame) ohne eigenes Seitenpadding,
+       damit Breadcrumb, Titel und Inhalt buendig mit dem Logo stehen */
+    body.dark main#main-content,
+    body.dark main#main-content[class] { padding-inline: 0 !important; }
+    body.dark main .page-intro,
+    body.dark main .stats-container,
+    body.dark main .analytics-hero,
+    body.dark main .archetype-hero { padding-inline: 0 !important; margin-inline: 0 !important; }
+}
+
+@media (max-width: 768px) { main:has(#matchesTable) { width: var(--frame); } }
+
+/* Hamburger: Balken absolut zur Mitte des Buttons, Kreuz nur per rotate (keine Abstandsrechnung) */
+.hamburger { position: relative; width: 44px; height: 44px; padding: 0; gap: 0; }
+.hamburger span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    margin: -1.5px 0 0 -12px;
+    transform-origin: 50% 50%;
+}
+.hamburger span:nth-child(1) { transform: translateY(-8px); }
+.hamburger span:nth-child(2) { transform: none; }
+.hamburger span:nth-child(3) { transform: translateY(8px); }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg); }

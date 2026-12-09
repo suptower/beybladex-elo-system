@@ -66,7 +66,9 @@
             'predictor.html': { title: 'Predictor', category: 'Tools' },
             'recommended-matches.html': { title: 'Recommended Matches', category: 'Tools' },
             'elo-system.html': { title: 'How Elo Works', category: 'Info' },
-            'changelog.html': { title: 'Changelog', category: 'Info' }
+            'changelog.html': { title: 'Changelog', category: 'Info' },
+            'ruleset-archive.html': { title: 'Ruleset Archive', category: 'Matches & Seasons' },
+            'season-stats.html': { title: 'Season Statistics', category: 'Matches & Seasons' }
         };
         
         const info = pageInfo[currentPage];
@@ -79,7 +81,7 @@
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="index.html">Home</a>
                 <span class="breadcrumb-separator">›</span>
-                ${info.category ? `<span class="breadcrumb-current">${info.category}</span>
+                ${info.category && info.category !== info.title ? `<span class="breadcrumb-current">${info.category}</span>
                 <span class="breadcrumb-separator">›</span>` : ''}
                 <span class="breadcrumb-current">${info.title}</span>
             </nav>
