@@ -258,7 +258,7 @@ function displayChallengeLeague(challengeLeague) {
                                 const isPromoted = idx < 5;
                                 const rowClass = isPromoted ? 'promotion-zone' : 'qualification-zone';
                                 const outcomeBadge = isPromoted 
-                                    ? '<span style="color:#22c55e;font-weight:bold;">↑ Promoted to Tier III</span>' 
+                                    ? '<span style="color:#22c55e;font-weight:bold;"><span class="trend-ic up" aria-hidden="true"></span> Promoted to Tier III</span>' 
                                     : '<span style="color:var(--text-light);">Returns to Pool</span>';
                                 const beyLink = `<a href="bey.html?name=${encodeURIComponent(entry.bey)}" class="bey-link">${addSoftHyphens(entry.bey)}</a>`;
                                 return `

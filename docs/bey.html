@@ -2747,7 +2747,7 @@ function renderHistorySection() {
         document.getElementById('positionWorst').textContent = `Worst: #${worstPos}`;
         
         const changeEl = document.getElementById('positionTrendChange');
-        changeEl.textContent = posChange >= 0 ? `↑${posChange}` : `↓${Math.abs(posChange)}`;
+        changeEl.innerHTML = posChange >= 0 ? `<span class="trend-ic up" aria-hidden="true"></span>${posChange}` : `<span class="trend-ic down" aria-hidden="true"></span>${Math.abs(posChange)}`;
         changeEl.className = `trend-change ${posChange >= 0 ? 'positive' : 'negative'}`;
     } else {
         document.getElementById('positionTrendCard').style.display = 'none';

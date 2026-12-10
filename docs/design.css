@@ -2644,3 +2644,10 @@ body.dark #leaderboardTable th:nth-child(2) { position: sticky; left: 0; z-index
     body.dark .nav-menu .nav-dropdown-content a .ic { flex: none; }
     body.dark .nav-menu .nav-dropdown-content .nav-item-text { flex: 1 1 auto; align-items: flex-start; text-align: left; }
 }
+
+/* ---- Patch 44: Trend-Pfeile als gezeichnete Dreiecke (iOS ersetzt Pfeil-Zeichen teils durch Emojis) ---- */
+.trend-ic { display: inline-block; width: .62em; height: .62em; margin-right: .18em; background: currentColor; vertical-align: baseline; }
+.trend-ic.up { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.trend-ic.down { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.trend-ic.same { width: .7em; height: .2em; margin-right: 0; vertical-align: .22em; }
+.position-delta .trend-ic { margin-right: .12em; }

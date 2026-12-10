@@ -573,3 +573,9 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Vergleichstabelle mit vier Spalten: Spalten gleich breit, Text umbrechen */
+body.dark .ruleset-compare-table { table-layout: fixed; min-width: 720px; }
+body.dark .ruleset-compare-table th:first-child { width: 20%; }
+body.dark .ruleset-compare-table th,
+body.dark .ruleset-compare-table td { white-space: normal; overflow-wrap: break-word; }

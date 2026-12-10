@@ -368,12 +368,12 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
                 positionIndicator = ' ↕';
             } else if (idx === 7) {
                 positionClass = 'relegation-zone';
-                positionIndicator = ' ↓';
+                positionIndicator = ' <span class="trend-ic down" aria-hidden="true"></span>';
             }
         } else if (tier === 2) {
             if (idx === 0) {
                 positionClass = 'promotion-zone';
-                positionIndicator = ' ↑';
+                positionIndicator = ' <span class="trend-ic up" aria-hidden="true"></span>';
             } else if (idx === 1) {
                 positionClass = 'playoff-zone';
                 positionIndicator = ' ↕';
@@ -382,12 +382,12 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
                 positionIndicator = ' ↕';
             } else if (idx >= 6) {
                 positionClass = 'relegation-zone';
-                positionIndicator = ' ↓';
+                positionIndicator = ' <span class="trend-ic down" aria-hidden="true"></span>';
             }
         } else if (tier === 3) {
             if (idx < 2) {
                 positionClass = 'promotion-zone';
-                positionIndicator = ' ↑';
+                positionIndicator = ' <span class="trend-ic up" aria-hidden="true"></span>';
             } else if (idx === 2) {
                 positionClass = 'playoff-zone';
                 positionIndicator = ' ↕';
@@ -400,7 +400,7 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
         // Legacy S1 rules (10 beys per tier, 3 tiers)
         if (tier > 1 && idx < 2) {
             positionClass = 'promotion-zone';
-            positionIndicator = ' ↑';
+            positionIndicator = ' <span class="trend-ic up" aria-hidden="true"></span>';
         } else if (tier > 1 && idx === 2) {
             positionClass = 'playoff-zone';
             positionIndicator = ' ↕';
@@ -409,7 +409,7 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
             positionIndicator = ' ↕';
         } else if (tier < 3 && idx >= 8) {
             positionClass = 'relegation-zone';
-            positionIndicator = ' ↓';
+            positionIndicator = ' <span class="trend-ic down" aria-hidden="true"></span>';
         } else if (tier === 3 && idx >= 6) {
             positionClass = 'qualification-zone';
             positionIndicator = ' Q';
@@ -419,7 +419,7 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
         // Promotion zone (top 1 for Tier II, else top 2, except Tier I)
         if ((tier > 2 && idx < 2) || (tier === 2 && idx < 1)) {
             positionClass = 'promotion-zone';
-            positionIndicator = ' ↑';
+            positionIndicator = ' <span class="trend-ic up" aria-hidden="true"></span>';
         }
         // Promotion playoff zone (2nd place in Tier II, 3rd place in Tiers III & IV)
         else if ((tier > 2 && idx === 2) || (tier === 2 && idx === 1)) {
@@ -434,7 +434,7 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
         // Relegation zone (bottom 2 for Tiers II-III, last rank for Tier I)
         else if ((tier < 4 && tier > 1 && idx >= 6) || (tier === 1 && idx === 7)) {
             positionClass = 'relegation-zone';
-            positionIndicator = ' ↓';
+            positionIndicator = ' <span class="trend-ic down" aria-hidden="true"></span>';
         }
         // Qualification zone (Tier IV positions 5-8 enter qualification)
         else if (tier === 4 && idx >= 4) {
@@ -461,13 +461,13 @@ function createTableRow(entry, idx, tier, hasSnapshots = false, tierSize = 8, ti
         
         if (delta > 0) {
             deltaClass = 'delta-up';
-            deltaSymbol = `↑${delta}`;
+            deltaSymbol = `<span class="trend-ic up" aria-hidden="true"></span>${delta}`;
         } else if (delta < 0) {
             deltaClass = 'delta-down';
-            deltaSymbol = `↓${Math.abs(delta)}`;
+            deltaSymbol = `<span class="trend-ic down" aria-hidden="true"></span>${Math.abs(delta)}`;
         } else {
             deltaClass = 'delta-same';
-            deltaSymbol = '━';
+            deltaSymbol = '<span class="trend-ic same" aria-hidden="true"></span>';
         }
         
         deltaCell = `<td class="position-delta ${deltaClass}" style="width:2.0rem;min-width:0;">${deltaSymbol}</td>`;

@@ -28,7 +28,7 @@ const RULESET_CATALOGUE = {
     },
     S2: {
         version: 2,
-        versionLabel: 'v2 (Current)',
+        versionLabel: 'v2',
         headline: '4-tier pyramid with Qualification Pool',
         summary:
             'Season 2 introduced a major reformat: a fourth tier (Tier IV) for new and ' +
@@ -45,7 +45,7 @@ const RULESET_CATALOGUE = {
     },
     S3: {
         version: 2,
-        versionLabel: 'v2 (Current)',
+        versionLabel: 'v2',
         headline: 'Continuation of the v2 format',
         summary:
             'Season 3 continues the v2 format without structural changes. Tier composition ' +
@@ -61,21 +61,23 @@ const RULESET_CATALOGUE = {
         ]
     },
     S4: {
-        version: 3,
-        versionLabel: 'v3 (Proposed)',
-        headline: 'Proposed addition of championship rounds',
+        version: 4,
+        versionLabel: 'v4',
+        headline: '3 tiers with Round Robin + Swiss, Qualification Pool and Challenge League',
         summary:
-            'Season 4 is a proposed reformat that builds on the v2 structure with the addition ' +
-            'of championship rounds depending on tier. The proposal is still being refined and has not been implemented yet. ' +
-            'The general idea is that Tier I will play a full double round-robin (14 matches per bey) to determine the champion. ' +
-            'Tier II will split into a championship group (top 4) and a relegation group (bottom 4) after a single round-robin in order to determine promotion/relegation slots in a more exciting manner. ' +
-            'Tier III will feature a top five round robin after the regular single round-robin to determine the champion and promotion slots, while Tier IV will remain unchanged as a pure round-robin with no playoffs. ',
-        structure: { tiers: 4, beysPerTier: 8, totalBeys: 32, totalMatches: 'TBD', matchdaysPerTier: 'TBD' },
-        league: { format: 'Single round-robin within each tier with championship rounds depending on tier', matchesPerBey: '7-14', pointsWin: 3, pointsDominant: 4, pointsLoss: 0, dominantThreshold: 'Shutout with score >= 4 (e.g. 4-0, 5-0, 6-0) - unchanged' },
-        promotionRelegation: { qualificationPool: 'TBD' },
-        seasonCup: { held: true, slots: { 1: 4, 2: 2, 3: 1, 4: 1 }, format: 'Double-elimination (winners/losers brackets + grand final)', note: '8 qualifiers total: 4 (T1) + 2 (T2) + 1 (T3) + 1 (T4).' },
+            'Season 4 is the second big reformat. Tier IV is gone: three regular tiers of 8 beys each play ' +
+            'a single round-robin followed by three Swiss rounds, and their points are added together. ' +
+            'Every bey outside the three tiers sits in the Qualification Pool. Each season 24 of them are drawn ' +
+            '(weighted towards beys with fewer relevant matches) into the Challenge League, which decides ' +
+            'five of the eight Tier III places for the next season.',
+        structure: { tiers: 3, beysPerTier: 8, totalBeys: '24 + 24', totalMatches: '120 + 48', matchdaysPerTier: 'Challonge' },
+        league: { format: 'Round robin (28 matches per tier) followed by 3 Swiss rounds (12 matches per tier); both phases count towards the same table', matchesPerBey: '10 (7 round robin + 3 Swiss)', pointsWin: 3, pointsDominant: 4, pointsLoss: 0, dominantThreshold: 'Shutout with score >= 4 (e.g. 4-0, 5-0, 6-0) - unchanged' },
+        promotionRelegation: { qualificationPool: 'Tier III positions 4-8 and every bey outside the three tiers (about 34 beys). 24 of them are drawn each season for the Challenge League.' },
+        seasonCup: { held: false, slots: {}, format: '', note: 'The Season 4 specification does not define a Season Cup yet. The earlier 4-2-1-1 qualification relied on Tier IV, which no longer exists.' },
         notes: [
-            'This proposed format is still being refined and has not been implemented yet.',
+            'Swiss round 1 pairs the round-robin standings 1v2, 3v4, 5v6, 7v8; the next rounds pair by the current Swiss record and avoid rematches where possible. Pairings and schedules come from Challonge.',
+            'Draw weight per pool bey: 1 / (1 + relevant matches), where only Challenge League and qualification matches count, so beys that played in the regular tiers are not penalised. Optional bonuses for beys that missed the previous Challenge League or several seasons are configurable.',
+            'Season 4 matches in total: 120 in the tiers (3 x 40) plus 48 in the Challenge League = 168.'
         ]
     }
 };
@@ -95,12 +97,24 @@ const V1_TIER_RULES = {
     3: { autoPromotions: 2, autoRelegations: 0, playoff: 'No lower tier - bottom 4 (7-10) drop to qualification pool' }
 };
 
-const V3_CHAMPIONSHIP_ROUNDS = {
-    1: 'Full double round-robin (14 matches per bey)',
-    2: 'Split into championship group (top 4) and relegation group (bottom 4) after a single round-robin',
-    3: 'Top five round robin after the regular single round-robin to determine the champion and promotion slots',
-    4: 'No championship round - pure round-robin with no playoffs'
+const V4_TIER_RULES = {
+    1: { autoPromotions: 0, autoRelegations: 1, playoff: 'T1 #7 plays T2 #2 (relegation playoff)' },
+    2: { autoPromotions: 1, autoRelegations: 2, playoff: 'T2 #2 plays T1 #7; T2 #6 plays T3 #3' },
+    3: { autoPromotions: 2, autoRelegations: 0, playoff: 'T3 #3 plays T2 #6; positions 4-8 drop to the Qualification Pool' }
 };
+
+const V4_FORMAT_PHASES = [
+    { title: 'Phase 1: Round Robin', text: 'Every bey plays every other bey in its tier once: 7 matches per bey, 28 per tier. The standings seed Phase 2.' },
+    { title: 'Phase 2: Swiss', text: 'Three Swiss rounds with all 8 beys (12 matches per tier). Round 1 pairs 1v2, 3v4, 5v6, 7v8 by the Phase 1 standings; later rounds pair by current record without rematches where possible.' },
+    { title: 'Final standings', text: 'Points from both phases are added up. All 10 matches per bey decide promotion, relegation and playoffs. Scoring is unchanged: 3 / 4 / 0.' }
+];
+
+const V4_CHALLENGE_LEAGUE = [
+    { title: 'Qualification Pool', text: 'All beys outside Tiers I-III (about 34). 24 are drawn each season by weighted random sampling without replacement.' },
+    { title: 'Group stage', text: '4 groups of 6, 3 Swiss rounds each (36 matches). Groups are seeded by ELO (snake draw). The top 2 of every group advance.' },
+    { title: 'Final Swiss', text: 'The 8 qualifiers start again at 0 points and play 3 Swiss rounds (12 matches). Group points do not carry over.' },
+    { title: 'Outcome', text: 'Positions 1-5 join Tier III next season. Positions 6-8 return to the Qualification Pool.' }
+];
 
 /* --- Date helpers --- */
 
@@ -271,9 +285,13 @@ function renderSeasonCard(seasonId, seasonData, isCurrent) {
         '</ul>' +
         '</div>' +
 
-        (cat.version === 3 ? '<div>' +
-        '<h4>Championship Rounds</h4>' +
-        renderChampionshipRounds(cat) +
+        (cat.version === 4 ? '<div>' +
+        '<h4>Tier format</h4>' +
+        renderPhaseCards(V4_FORMAT_PHASES) +
+        '</div>' : '') +
+        (cat.version === 4 ? '<div>' +
+        '<h4>Challenge League</h4>' +
+        renderPhaseCards(V4_CHALLENGE_LEAGUE) +
         '</div>' : '') +
 
         '<div>' +
@@ -299,31 +317,22 @@ function renderSeasonCard(seasonId, seasonData, isCurrent) {
     );
 }
 
-function renderChampionshipRounds(cat) {
-    const rounds = V3_CHAMPIONSHIP_ROUNDS;
-    const tierKeys = Object.keys(rounds)
-        .map((n) => parseInt(n, 10))
-        .sort((a, b) => a - b);
-
-    const cards = tierKeys
-        .map((tier) => {
-            const r = rounds[tier];
-            return (
-                '<div class="ruleset-tier-card t' + tier + '">' +
-                '<div class="ruleset-tier-name">Tier ' + tier + '</div>' +
-                '<div class="ruleset-tier-rules">' + r + '</div>' +
-                '</div>'
-            );
-        })
+function renderPhaseCards(phases) {
+    const cards = phases
+        .map((p) =>
+            '<div class="ruleset-tier-card">' +
+            '<div class="ruleset-tier-name">' + p.title + '</div>' +
+            '<div class="ruleset-tier-rules">' + p.text + '</div>' +
+            '</div>'
+        )
         .join('');
-
     return '<div class="ruleset-tier-grid">' + cards + '</div>';
 }
 
 /* --- Promotion / relegation per-tier card grid --- */
 
 function renderPromotionRelegation(cat) {
-    const rules = cat.version === 1 ? V1_TIER_RULES : V2_TIER_RULES;
+    const rules = cat.version === 1 ? V1_TIER_RULES : cat.version === 4 ? V4_TIER_RULES : V2_TIER_RULES;
     const tierKeys = Object.keys(rules)
         .map((n) => parseInt(n, 10))
         .sort((a, b) => a - b);
@@ -333,13 +342,13 @@ function renderPromotionRelegation(cat) {
             const r = rules[tier];
             const parts = [];
             if (r.autoPromotions > 0) {
-                parts.push('<span class="auto-promo">\u2191' + r.autoPromotions + ' auto-promote</span>');
+                parts.push('<span class="auto-promo"><span class="trend-ic up" aria-hidden="true"></span>' + r.autoPromotions + ' auto-promote</span>');
             }
             if (r.autoRelegations > 0) {
-                parts.push('<span class="auto-rel">\u2193' + r.autoRelegations + ' auto-relegate</span>');
+                parts.push('<span class="auto-rel"><span class="trend-ic down" aria-hidden="true"></span>' + r.autoRelegations + ' auto-relegate</span>');
             }
             if (r.playoff) {
-                parts.push('<span class="playoff">\u2694\ufe0f ' + r.playoff + '</span>');
+                parts.push('<span class="playoff">Playoff: ' + r.playoff + '</span>');
             }
             return (
                 '<div class="ruleset-tier-card t' + tier + '">' +

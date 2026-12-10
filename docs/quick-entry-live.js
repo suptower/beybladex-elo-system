@@ -224,11 +224,11 @@ function renderLiveLeaderboard() {
         let positionDeltaDisplay = '';
         if (entry.positionDelta > 0) {
             positionDeltaDisplay = `<span class="position-delta up">
-                <span class="position-delta-icon">↑</span>${entry.positionDelta}
+                <span class="position-delta-icon"><span class="trend-ic up" aria-hidden="true"></span></span>${entry.positionDelta}
             </span>`;
         } else if (entry.positionDelta < 0) {
             positionDeltaDisplay = `<span class="position-delta down">
-                <span class="position-delta-icon">↓</span>${Math.abs(entry.positionDelta)}
+                <span class="position-delta-icon"><span class="trend-ic down" aria-hidden="true"></span></span>${Math.abs(entry.positionDelta)}
             </span>`;
         } else {
             positionDeltaDisplay = `<span class="position-delta neutral">—</span>`;
