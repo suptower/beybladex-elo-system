@@ -2626,3 +2626,21 @@ body.dark #leaderboardTable th:nth-child(2) { position: sticky; left: 0; z-index
 .hamburger.active span:nth-child(1) { transform: rotate(45deg); }
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: rotate(-45deg); }
+
+/* ---- Patch 43: Mobiles Menue: Untermenuepunkte immer linksbuendig, volle Breite ---- */
+@media (max-width: 768px) {
+    body.dark .nav-menu .nav-dropdown-content { display: none; align-items: stretch; justify-items: stretch; text-align: left; }
+    body.dark .nav-menu .nav-dropdown.active .nav-dropdown-content { display: block; }
+    body.dark .nav-menu .nav-dropdown-content a {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start !important;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        text-align: left;
+    }
+    body.dark .nav-menu .nav-dropdown-content a .ic { flex: none; }
+    body.dark .nav-menu .nav-dropdown-content .nav-item-text { flex: 1 1 auto; align-items: flex-start; text-align: left; }
+}
