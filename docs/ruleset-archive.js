@@ -73,7 +73,7 @@ const RULESET_CATALOGUE = {
         structure: { tiers: 3, beysPerTier: 8, totalBeys: '24 + 24', totalMatches: '120 + 48', matchdaysPerTier: 'Challonge' },
         league: { format: 'Round robin (28 matches per tier) followed by 3 Swiss rounds (12 matches per tier); both phases count towards the same table', matchesPerBey: '10 (7 round robin + 3 Swiss)', pointsWin: 3, pointsDominant: 4, pointsLoss: 0, dominantThreshold: 'Shutout with score >= 4 (e.g. 4-0, 5-0, 6-0) - unchanged' },
         promotionRelegation: { qualificationPool: 'Tier III positions 4-8 and every bey outside the three tiers (about 34 beys). 24 of them are drawn each season for the Challenge League.' },
-        seasonCup: { held: false, slots: {}, format: '', note: 'The Season 4 specification does not define a Season Cup yet. The earlier 4-2-1-1 qualification relied on Tier IV, which no longer exists.' },
+        seasonCup: { held: true, slots: { 1: 4, 2: 2, 3: 1, challenge_league: 1 }, format: 'Double-elimination (winners/losers brackets + grand final), 8 participants', note: '8 qualifiers total: 4 (T1) + 2 (T2) + 1 (T3) + the Challenge League winner. Seeded in that order, so the Challenge League winner is seed 8. Qualification uses the final league standings, so a relegation playoff does not change a Cup place. The Cup is played after the Challenge League and the playoffs.' },
         notes: [
             'Swiss round 1 pairs the round-robin standings 1v2, 3v4, 5v6, 7v8; the next rounds pair by the current Swiss record and avoid rematches where possible. Pairings and schedules come from Challonge.',
             'Draw weight per pool bey: 1 / (1 + relevant matches), where only Challenge League and qualification matches count, so beys that played in the regular tiers are not penalised. Optional bonuses for beys that missed the previous Challenge League or several seasons are configurable.',
@@ -375,12 +375,13 @@ function renderSeasonCup(cat) {
         return '<p style="color:var(--text-light);margin:0;">' + cat.seasonCup.note + '</p>';
     }
     const slots = cat.seasonCup.slots || {};
-    const slotKeys = Object.keys(slots).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+    const slotRank = (k) => (/^\d+$/.test(k) ? parseInt(k, 10) : Infinity);
+    const slotKeys = Object.keys(slots).sort((a, b) => slotRank(a) - slotRank(b));
     const total = slotKeys.reduce((acc, k) => acc + (slots[k] || 0), 0);
     const slotCards = slotKeys
         .map((t) =>
             '<div class="ruleset-cup-slot">' +
-            '<div class="ruleset-cup-tier">Tier ' + t + '</div>' +
+            '<div class="ruleset-cup-tier">' + (/^\d+$/.test(t) ? 'Tier ' + t : 'Challenge League') + '</div>' +
             '<div class="ruleset-cup-count">' + slots[t] + ' slot' + (slots[t] === 1 ? '' : 's') + '</div>' +
             '</div>'
         )

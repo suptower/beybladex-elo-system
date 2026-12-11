@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'season'
 
 from season_cup import (
     get_qualified_beys,
+    get_challenge_league_winner,
     generate_double_elimination_bracket,
     update_bracket_with_match,
     get_cup_winner,
@@ -109,6 +110,55 @@ class TestQualification:
 
         # Should only qualify 2 from Tier 1 (not 4)
         assert len(tier1_qualified) == 2
+
+
+class TestSeason4Qualification:
+    """Season 4: no Tier IV, the Challenge League winner takes the 8th slot."""
+
+    @staticmethod
+    def _tables():
+        return {
+            tier: [{"bey": f"T{tier}-{i}", "elo": 1500 - i} for i in range(1, 9)]
+            for tier in (1, 2, 3)
+        }
+
+    def test_s4_slots_and_seeding(self):
+        qualified = get_qualified_beys(self._tables(), season_id="S4", challenge_league_winner="CL-Winner")
+
+        assert [q["bey"] for q in qualified] == [
+            "T1-1", "T1-2", "T1-3", "T1-4", "T2-1", "T2-2", "T3-1", "CL-Winner"
+        ]
+        assert [q["seed"] for q in qualified] == list(range(1, 9))
+        assert qualified[-1]["source"] == "challenge_league"
+
+    def test_s4_bracket_can_be_generated(self):
+        qualified = get_qualified_beys(self._tables(), season_id="S4", challenge_league_winner="CL-Winner")
+        bracket = generate_double_elimination_bracket(qualified)
+
+        first_match = bracket["winners_bracket"]["round_1"][0]
+        assert (first_match["bey_a"], first_match["bey_b"]) == ("T1-1", "CL-Winner")
+
+    def test_s4_without_winner_has_seven(self):
+        qualified = get_qualified_beys(self._tables(), season_id="S4")
+
+        assert len(qualified) == 7
+
+    def test_earlier_seasons_unchanged(self):
+        tables = self._tables()
+        tables[4] = [{"bey": f"T4-{i}", "elo": 1200 - i} for i in range(1, 9)]
+
+        for season_id in (None, "S2", "S3"):
+            qualified = get_qualified_beys(tables, season_id=season_id, challenge_league_winner="CL-Winner")
+            assert len(qualified) == 8
+            assert qualified[-1]["bey"] == "T4-1"
+
+    def test_challenge_league_winner_lookup(self):
+        table = [{"bey": "Alpha", "matches": 3}, {"bey": "Beta", "matches": 3}]
+
+        assert get_challenge_league_winner({"final_swiss": table}) == "Alpha"
+        assert get_challenge_league_winner({"final_swiss": [{"bey": "Alpha", "matches": 0}]}) is None
+        assert get_challenge_league_winner({}) is None
+        assert get_challenge_league_winner(None) is None
 
 
 class TestBracketGeneration:

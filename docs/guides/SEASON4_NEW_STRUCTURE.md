@@ -408,3 +408,18 @@ The following details should be confirmed during implementation rather than sile
 * The handling of missing Beys, forfeits, or incomplete match results.
 * The scheduling and tie-breaking procedure for relegation matches.
 * Whether relegation matches are played as standalone matches or use an existing match format.
+
+## Season Cup (Season 4)
+
+The Season Cup stays a double-elimination tournament with 8 participants (Challonge). Tier IV no longer exists, so its slot goes to the Challenge League winner:
+
+| Source | Slots | Seeds |
+|---|---|---|
+| Tier I, positions 1-4 | 4 | 1-4 |
+| Tier II, positions 1-2 | 2 | 5-6 |
+| Tier III, position 1 | 1 | 7 |
+| Challenge League winner (rank 1 of the Final Swiss) | 1 | 8 |
+
+* Qualification uses the **final league standings**. A relegation playoff (for example Tier II #2 against Tier I #7) does not change a Cup place.
+* The Cup is played after the relegation playoffs and the Challenge League, because the Challenge League winner has to be known.
+* Implementation: `season_manager.SEASON_FORMATS["S4"]["season_cup"]`, `season_cup.get_qualified_beys(league_tables, season_id="S4", challenge_league_winner=...)` and `season_cup.get_challenge_league_winner(challenge_league)`.

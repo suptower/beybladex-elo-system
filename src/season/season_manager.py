@@ -74,7 +74,7 @@ from src.config.paths import SEASON_DIR, MATCHES_CSV  # noqa: E402
 # Per-season league format configuration.
 # This allows legacy seasons (e.g., Season 1 with 3×10 structure) to coexist
 # with Season 2+ (4×8) without being affected by global constant changes.
-SEASON_FORMATS: Dict[str, Dict[str, int]] = {
+SEASON_FORMATS: Dict[str, Dict] = {
     # Legacy Season 1: 3 tiers, 10 Beys per tier, no Tier IV.
     "S1": {
         "tiers": 3,
@@ -108,6 +108,13 @@ SEASON_FORMATS: Dict[str, Dict[str, int]] = {
             "final_swiss_rounds": 3,
             "promotions_to_tier3": 5,
         },
+        # Season Cup (double elimination, 8 participants): no Tier IV any more,
+        # the Challenge League winner takes the 8th slot.
+        "season_cup": {
+            "participants": 8,
+            "tier_slots": {1: 4, 2: 2, 3: 1},
+            "challenge_league_slots": 1,
+        },
     },
 }
 
@@ -121,7 +128,7 @@ TOTAL_BEYS_IN_LEAGUE = _DEFAULT_FORMAT["total_beys_in_league"]  # Beys in active
 TOTAL_BEYS = 40  # Total Beys in system (for backward compatibility)
 
 
-def get_season_format(season_id: Optional[str]) -> Dict[str, int]:
+def get_season_format(season_id: Optional[str]) -> Dict:
     """
     Return the league format configuration for a given season.
 
