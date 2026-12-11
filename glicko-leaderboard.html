@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glicko-2 Ranking – suptower Beyblade X</title>
+    <link rel="icon" type="image/svg+xml" href="x.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="glicko-leaderboard.css">
+    <link rel="stylesheet" href="design.css">
+    <script src="data-paths.js"></script>
+    <script defer src="version.js"></script>
+    <script defer src="darkmode.js"></script>
+    <script defer src="glicko-ranking.js"></script>
+    <script defer src="glicko-leaderboard.js"></script>
+    <script defer src="bey-hover-card.js"></script>
+    <script defer src="navigation-loader.js"></script>
+    <script defer src="hamburger.js"></script>
+    <script defer src="navigation.js"></script>
+</head>
+<body class="dark">
+
+<a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+<header>
+    <a href="index.html" class="header-link">
+        <h1>Glicko-2 Ranking</h1>
+    </a>
+    <nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+            <!-- Navigation menu loaded dynamically from navigation-menu.html -->
+        </div>
+    </nav>
+</header>
+
+<main id="main-content">
+
+    <p class="glicko-intro">
+        Zweite Ansicht neben dem <a href="leaderboard.html">ELO-Leaderboard</a> (Xtreme-Matches).
+        Jeder Bey hat ein Rating mit Unsicherheit (RD), eine Stufe und eine Rangspanne: der Bereich, in dem er bei
+        der heutigen Datenlage plausibel liegt. Mit jedem Match wird die Spanne enger.
+    </p>
+
+    <!-- Tier ladder -->
+    <div class="tier-ladder" id="tierLadder" aria-label="Stufen"></div>
+
+    <div class="leaderboard-controls">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Suche nach Bey…" aria-label="Suche nach Bey">
+        </div>
+
+        <div class="controls-row">
+            <div class="arena-selector-container">
+                <label for="tierFilter" class="arena-label">Stufe:</label>
+                <select id="tierFilter" class="arena-select">
+                    <option value="">Alle Stufen</option>
+                </select>
+            </div>
+            <div class="arena-selector-container">
+                <label for="statusFilter" class="arena-label">Status:</label>
+                <select id="statusFilter" class="arena-select">
+                    <option value="">Alle</option>
+                    <option value="Established">Established (ab 15 Matches)</option>
+                    <option value="Provisional">Provisional (5 bis 14 Matches)</option>
+                    <option value="Unranked">Unranked (unter 5 Matches)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historical Match Index Selector (same look as the ELO leaderboard) -->
+    <div class="match-index-controls">
+        <div class="match-index-header">
+            <span class="match-index-title"> Historical View</span>
+            <label class="match-index-toggle-label"><input type="checkbox" id="historicalToggle">
+                <span class="toggle-text-small">Time Travel Mode</span>
+            </label>
+        </div>
+        <div class="match-index-slider-container" id="matchIndexContainer" style="display: none;">
+            <div class="match-index-info">
+                <span class="match-index-label">Ranking after Match:</span>
+                <span class="match-index-value" id="matchIndexValue">0</span>
+                <span class="match-index-total"> / <span id="totalMatches">0</span></span>
+            </div>
+
+            <div class="match-details" id="matchDetails" style="display: none;">
+                <div class="match-details-header">Latest Match Played:</div>
+                <div class="match-details-content">
+                    <span class="match-id" id="matchId">-</span>
+                    <span class="match-teams">
+                        <span class="match-team-a" id="matchTeamA">-</span>
+                        <span class="match-score" id="matchScore">- : -</span>
+                        <span class="match-team-b" id="matchTeamB">-</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="slider-wrapper">
+                <input type="range" id="matchIndexSlider" class="match-index-slider" min="0" max="0" value="0" step="1">
+                <div class="slider-markers">
+                    <span class="slider-marker">Start</span>
+                    <span class="slider-marker">Latest</span>
+                </div>
+            </div>
+            <div class="match-index-buttons">
+                <button class="match-index-btn" id="prevMatchBtn" title="Previous Match">◀ Prev</button>
+                <input type="number" id="matchIndexInput" class="match-index-input" min="0" max="0" value="0" placeholder="Jump to...">
+                <button class="match-index-btn" id="nextMatchBtn" title="Next Match">Next ▶</button>
+                <button class="match-index-btn match-index-reset" id="resetMatchBtn" title="Reset to Latest">Latest</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop table -->
+    <div class="table-wrapper" id="glickoTableWrapper">
+        <table id="glickoTable">
+            <thead>
+                <tr id="glickoHeadRow"></tr>
+            </thead>
+            <tbody id="glickoBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="glicko-mobile-sort" id="glickoMobileSort">
+        <label for="glickoSortSelect">⇅ Sortieren nach</label>
+        <select id="glickoSortSelect" class="arena-select"></select>
+    </div>
+    <div id="glickoCards" class="glicko-cards"></div>
+
+    <p id="glickoMessage" class="glicko-note" role="status"></p>
+
+    <div class="legend glicko-legend">
+        <div class="legend-header">
+            <span class="legend-title"> So funktioniert das Ranking</span>
+        </div>
+        <div class="legend-content expanded">
+            <div class="legend-item"><span class="legend-abbr">Rating</span><span class="legend-desc">Glicko-2-Stärke, Start bei 1500. Gewinne gegen stärkere Gegner zählen mehr.</span></div>
+            <div class="legend-item"><span class="legend-abbr">±RD</span><span class="legend-desc">Unsicherheit des Ratings. Je kleiner, desto verlässlicher.</span></div>
+            <div class="legend-item"><span class="legend-abbr">Stufe</span><span class="legend-desc">Abgeleitet vom Rating. Aufstieg sofort, Abstieg erst 15 Punkte unter der Grenze, damit nichts flackert.</span></div>
+            <div class="legend-item"><span class="legend-abbr">Status</span><span class="legend-desc">Unranked bis 5 Matches (noch keine Stufe), Provisional bis 15 Matches, danach Established.</span></div>
+            <div class="legend-item"><span class="legend-abbr">Rangspanne</span><span class="legend-desc">Bester und schlechtester plausibler Rang (Rating ± 1 RD). Sie schrumpft mit jedem Match.</span></div>
+            <div class="legend-item"><span class="legend-abbr">Form</span><span class="legend-desc">Letzte 5 Ergebnisse, das neueste rechts. Der Trend zeigt die Ratingänderung über diese Matches.</span></div>
+        </div>
+    </div>
+
+</main>
+
+<div id="site-footer"></div>
+<script defer src="footer-loader.js"></script>
+
+</body>
+</html>

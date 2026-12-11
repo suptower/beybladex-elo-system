@@ -1,0 +1,4366 @@
+{
+  "ImpactDrake": {
+    "stats": {
+      "attack": 3.9,
+      "defense": 4.49,
+      "stamina": 3.02,
+      "control": 4.47,
+      "meta_impact": 3.94
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7069,
+        "offensive_point_efficiency": 1.8793,
+        "opening_dominance": 0.5932,
+        "burst_finish_rate": 0.1897,
+        "pocket_finish_rate": 0.3362,
+        "stadium_exit_finish_rate": 0.0086,
+        "extreme_finish_rate": 0.1724
+      },
+      "defense": {
+        "impact_resistance": 0.5638,
+        "defensive_conversion": 0.4255,
+        "round_survival_rate": 0.5524
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2931,
+        "spin_differential_index": 0.3908,
+        "long_round_win_rate": 0.5789
+      },
+      "control": {
+        "volatility_inverse": 0.5341,
+        "first_contact_advantage": 0.7714,
+        "type_versatility": 0.5249
+      },
+      "meta_impact": {
+        "elo_normalized": 1.0,
+        "elo_per_match": 2.4005,
+        "upset_rate": 0.0789,
+        "matchup_spread": 0.4407,
+        "anti_meta_score": 0.4783
+      }
+    },
+    "leaderboard": {
+      "rank": 1,
+      "elo": 1137,
+      "matches": 57
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.543,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.702,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.641,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.495,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "FoxBrush": {
+    "stats": {
+      "attack": 3.47,
+      "defense": 4.2,
+      "stamina": 3.35,
+      "control": 4.35,
+      "meta_impact": 4.02
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6737,
+        "offensive_point_efficiency": 1.8316,
+        "opening_dominance": 0.5,
+        "burst_finish_rate": 0.1895,
+        "pocket_finish_rate": 0.3158,
+        "stadium_exit_finish_rate": 0.0105,
+        "extreme_finish_rate": 0.1579
+      },
+      "defense": {
+        "impact_resistance": 0.4615,
+        "defensive_conversion": 0.4103,
+        "round_survival_rate": 0.5491
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3263,
+        "spin_differential_index": 0.4627,
+        "long_round_win_rate": 0.625
+      },
+      "control": {
+        "volatility_inverse": 0.4202,
+        "first_contact_advantage": 0.8846,
+        "type_versatility": 0.6263
+      },
+      "meta_impact": {
+        "elo_normalized": 0.9524,
+        "elo_per_match": 2.4235,
+        "upset_rate": 0.2059,
+        "matchup_spread": 0.4576,
+        "anti_meta_score": 0.4286
+      }
+    },
+    "leaderboard": {
+      "rank": 2,
+      "elo": 1124,
+      "matches": 51
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.592,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.721,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.641,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.624,
+          "name": "Iron Wall"
+        }
+      ]
+    }
+  },
+  "DranSword": {
+    "stats": {
+      "attack": 3.43,
+      "defense": 4.2,
+      "stamina": 2.62,
+      "control": 4.3,
+      "meta_impact": 4.09
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6739,
+        "offensive_point_efficiency": 1.8152,
+        "opening_dominance": 0.48,
+        "burst_finish_rate": 0.2174,
+        "pocket_finish_rate": 0.3152,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1413
+      },
+      "defense": {
+        "impact_resistance": 0.5376,
+        "defensive_conversion": 0.4086,
+        "round_survival_rate": 0.4973
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3261,
+        "spin_differential_index": 0.375,
+        "long_round_win_rate": 0.44
+      },
+      "control": {
+        "volatility_inverse": 0.4939,
+        "first_contact_advantage": 0.75,
+        "type_versatility": 0.5475
+      },
+      "meta_impact": {
+        "elo_normalized": 0.9487,
+        "elo_per_match": 2.5717,
+        "upset_rate": 0.4194,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 3,
+      "elo": 1123,
+      "matches": 48
+    },
+    "archetype": {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "description": "Extremely high Defense, high Burst Resistance, low volatility",
+      "category": "defense",
+      "icon": "",
+      "color": "#3b82f6",
+      "confidence": 0.41,
+      "candidates": [
+        {
+          "archetype": "iron_wall",
+          "score": 0.665,
+          "name": "Iron Wall"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.66,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.477,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "TuskMammoth": {
+    "stats": {
+      "attack": 2.88,
+      "defense": 3.67,
+      "stamina": 3.63,
+      "control": 4.71,
+      "meta_impact": 3.7
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6077,
+        "offensive_point_efficiency": 1.7308,
+        "opening_dominance": 0.4706,
+        "burst_finish_rate": 0.1769,
+        "pocket_finish_rate": 0.3077,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1231
+      },
+      "defense": {
+        "impact_resistance": 0.3654,
+        "defensive_conversion": 0.3942,
+        "round_survival_rate": 0.5556
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3923,
+        "spin_differential_index": 0.573,
+        "long_round_win_rate": 0.4839
+      },
+      "control": {
+        "volatility_inverse": 0.5224,
+        "first_contact_advantage": 0.875,
+        "type_versatility": 0.5563
+      },
+      "meta_impact": {
+        "elo_normalized": 0.9451,
+        "elo_per_match": 1.9343,
+        "upset_rate": 0.1707,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.4737
+      }
+    },
+    "leaderboard": {
+      "rank": 4,
+      "elo": 1122,
+      "matches": 63
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.555,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.68,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.607,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.289,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "SilverWolf": {
+    "stats": {
+      "attack": 1.75,
+      "defense": 3.92,
+      "stamina": 4.8,
+      "control": 4.48,
+      "meta_impact": 4.61
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.2035,
+        "offensive_point_efficiency": 1.2212,
+        "opening_dominance": 0.6429,
+        "burst_finish_rate": 0.0708,
+        "pocket_finish_rate": 0.115,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0177
+      },
+      "defense": {
+        "impact_resistance": 0.3692,
+        "defensive_conversion": 0.4308,
+        "round_survival_rate": 0.6348
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.7965,
+        "spin_differential_index": 0.7895,
+        "long_round_win_rate": 0.6269
+      },
+      "control": {
+        "volatility_inverse": 0.4952,
+        "first_contact_advantage": 0.7778,
+        "type_versatility": 0.5562
+      },
+      "meta_impact": {
+        "elo_normalized": 0.9194,
+        "elo_per_match": 2.7455,
+        "upset_rate": 0.5769,
+        "matchup_spread": 0.4407,
+        "anti_meta_score": 0.75
+      }
+    },
+    "leaderboard": {
+      "rank": 5,
+      "elo": 1115,
+      "matches": 42
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.597,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.832,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.783,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "SharkScale": {
+    "stats": {
+      "attack": 3.04,
+      "defense": 4.32,
+      "stamina": 3.42,
+      "control": 3.69,
+      "meta_impact": 3.51
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6104,
+        "offensive_point_efficiency": 1.7013,
+        "opening_dominance": 0.5405,
+        "burst_finish_rate": 0.2597,
+        "pocket_finish_rate": 0.2468,
+        "stadium_exit_finish_rate": 0.013,
+        "extreme_finish_rate": 0.0909
+      },
+      "defense": {
+        "impact_resistance": 0.4912,
+        "defensive_conversion": 0.4211,
+        "round_survival_rate": 0.5746
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3896,
+        "spin_differential_index": 0.5172,
+        "long_round_win_rate": 0.4524
+      },
+      "control": {
+        "volatility_inverse": 0.4499,
+        "first_contact_advantage": 0.7,
+        "type_versatility": 0.4958
+      },
+      "meta_impact": {
+        "elo_normalized": 0.8645,
+        "elo_per_match": 3.0245,
+        "upset_rate": 0.15,
+        "matchup_spread": 0.3729,
+        "anti_meta_score": 0.2222
+      }
+    },
+    "leaderboard": {
+      "rank": 6,
+      "elo": 1100,
+      "matches": 33
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.52,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.701,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.651,
+          "name": "Iron Wall"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.516,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "MummyCurse": {
+    "stats": {
+      "attack": 1.25,
+      "defense": 3.19,
+      "stamina": 4.94,
+      "control": 4.27,
+      "meta_impact": 3.93
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.1579,
+        "offensive_point_efficiency": 1.2632,
+        "opening_dominance": 0.5,
+        "burst_finish_rate": 0.0,
+        "pocket_finish_rate": 0.0526,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1053
+      },
+      "defense": {
+        "impact_resistance": 0.0,
+        "defensive_conversion": 0.8333,
+        "round_survival_rate": 0.76
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.8421,
+        "spin_differential_index": 1.0,
+        "long_round_win_rate": 0.7143
+      },
+      "control": {
+        "volatility_inverse": 0.4227,
+        "first_contact_advantage": 1.0,
+        "type_versatility": 0.5095
+      },
+      "meta_impact": {
+        "elo_normalized": 0.7582,
+        "elo_per_match": 11.8333,
+        "upset_rate": 0.6,
+        "matchup_spread": 0.1017,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 7,
+      "elo": 1071,
+      "matches": 6
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.953,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.811,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.578,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "ValkyrieVolt": {
+    "stats": {
+      "attack": 3.91,
+      "defense": 4.3,
+      "stamina": 2.17,
+      "control": 4.0,
+      "meta_impact": 3.8
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.75,
+        "offensive_point_efficiency": 1.8333,
+        "opening_dominance": 0.5385,
+        "burst_finish_rate": 0.1667,
+        "pocket_finish_rate": 0.5,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0833
+      },
+      "defense": {
+        "impact_resistance": 0.6866,
+        "defensive_conversion": 0.3582,
+        "round_survival_rate": 0.518
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.25,
+        "spin_differential_index": 0.2812,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.3284,
+        "first_contact_advantage": 0.9524,
+        "type_versatility": 0.5306
+      },
+      "meta_impact": {
+        "elo_normalized": 0.7546,
+        "elo_per_match": 2.1897,
+        "upset_rate": 0.3333,
+        "matchup_spread": 0.4407,
+        "anti_meta_score": 0.3333
+      }
+    },
+    "leaderboard": {
+      "rank": 8,
+      "elo": 1070,
+      "matches": 32
+    },
+    "archetype": {
+      "id": "meta_anchor",
+      "name": "Meta Anchor",
+      "description": "Above-average Meta Impact despite mixed stat profile",
+      "category": "balance",
+      "icon": "",
+      "color": "#eab308",
+      "confidence": 0.455,
+      "candidates": [
+        {
+          "archetype": "meta_anchor",
+          "score": 0.589,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.539,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.395,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "HellsBrave": {
+    "stats": {
+      "attack": 4.73,
+      "defense": 4.07,
+      "stamina": 1.3,
+      "control": 4.0,
+      "meta_impact": 3.61
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8605,
+        "offensive_point_efficiency": 2.0465,
+        "opening_dominance": 0.72,
+        "burst_finish_rate": 0.3023,
+        "pocket_finish_rate": 0.3488,
+        "stadium_exit_finish_rate": 0.0233,
+        "extreme_finish_rate": 0.186
+      },
+      "defense": {
+        "impact_resistance": 0.5641,
+        "defensive_conversion": 0.3333,
+        "round_survival_rate": 0.5244
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1395,
+        "spin_differential_index": 0.2143,
+        "long_round_win_rate": 0.3182
+      },
+      "control": {
+        "volatility_inverse": 0.3892,
+        "first_contact_advantage": 0.7778,
+        "type_versatility": 0.5946
+      },
+      "meta_impact": {
+        "elo_normalized": 0.7509,
+        "elo_per_match": 2.7616,
+        "upset_rate": 0.0625,
+        "matchup_spread": 0.3729,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 9,
+      "elo": 1069,
+      "matches": 25
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 0.463,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.637,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.597,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.417,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "WeissTiger": {
+    "stats": {
+      "attack": 2.94,
+      "defense": 3.86,
+      "stamina": 3.76,
+      "control": 4.25,
+      "meta_impact": 3.62
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5556,
+        "offensive_point_efficiency": 1.6914,
+        "opening_dominance": 0.6047,
+        "burst_finish_rate": 0.0988,
+        "pocket_finish_rate": 0.3086,
+        "stadium_exit_finish_rate": 0.0123,
+        "extreme_finish_rate": 0.1358
+      },
+      "defense": {
+        "impact_resistance": 0.5,
+        "defensive_conversion": 0.3333,
+        "round_survival_rate": 0.5294
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4444,
+        "spin_differential_index": 0.5,
+        "long_round_win_rate": 0.5273
+      },
+      "control": {
+        "volatility_inverse": 0.4885,
+        "first_contact_advantage": 0.8077,
+        "type_versatility": 0.4873
+      },
+      "meta_impact": {
+        "elo_normalized": 0.7473,
+        "elo_per_match": 1.6181,
+        "upset_rate": 0.4,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.1429
+      }
+    },
+    "leaderboard": {
+      "rank": 10,
+      "elo": 1068,
+      "matches": 42
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.819,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.714,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.519,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.297,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "DranBrave": {
+    "stats": {
+      "attack": 4.1,
+      "defense": 4.05,
+      "stamina": 2.06,
+      "control": 3.74,
+      "meta_impact": 3.48
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7463,
+        "offensive_point_efficiency": 1.8806,
+        "opening_dominance": 0.561,
+        "burst_finish_rate": 0.1343,
+        "pocket_finish_rate": 0.4627,
+        "stadium_exit_finish_rate": 0.0149,
+        "extreme_finish_rate": 0.1343
+      },
+      "defense": {
+        "impact_resistance": 0.5797,
+        "defensive_conversion": 0.3478,
+        "round_survival_rate": 0.4926
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2537,
+        "spin_differential_index": 0.2982,
+        "long_round_win_rate": 0.4167
+      },
+      "control": {
+        "volatility_inverse": 0.4604,
+        "first_contact_advantage": 0.6522,
+        "type_versatility": 0.5052
+      },
+      "meta_impact": {
+        "elo_normalized": 0.707,
+        "elo_per_match": 1.4315,
+        "upset_rate": 0.3043,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.2857
+      }
+    },
+    "leaderboard": {
+      "rank": 11,
+      "elo": 1057,
+      "matches": 40
+    },
+    "archetype": {
+      "id": "meta_anchor",
+      "name": "Meta Anchor",
+      "description": "Above-average Meta Impact despite mixed stat profile",
+      "category": "balance",
+      "icon": "",
+      "color": "#eab308",
+      "confidence": 0.373,
+      "candidates": [
+        {
+          "archetype": "meta_anchor",
+          "score": 0.536,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.51,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.409,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "HellsChain": {
+    "stats": {
+      "attack": 2.24,
+      "defense": 2.97,
+      "stamina": 4.71,
+      "control": 4.07,
+      "meta_impact": 3.87
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.3678,
+        "offensive_point_efficiency": 1.4368,
+        "opening_dominance": 0.7143,
+        "burst_finish_rate": 0.1724,
+        "pocket_finish_rate": 0.1264,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.069
+      },
+      "defense": {
+        "impact_resistance": 0.2115,
+        "defensive_conversion": 0.3462,
+        "round_survival_rate": 0.6259
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.6322,
+        "spin_differential_index": 0.8333,
+        "long_round_win_rate": 0.6444
+      },
+      "control": {
+        "volatility_inverse": 0.4784,
+        "first_contact_advantage": 0.7333,
+        "type_versatility": 0.501
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6996,
+        "elo_per_match": 1.3668,
+        "upset_rate": 0.4348,
+        "matchup_spread": 0.4407,
+        "anti_meta_score": 0.375
+      }
+    },
+    "leaderboard": {
+      "rank": 12,
+      "elo": 1055,
+      "matches": 40
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.496,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.761,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "endurance_core",
+          "score": 0.741,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.608,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "TyrannoRoar": {
+    "stats": {
+      "attack": 3.73,
+      "defense": 3.33,
+      "stamina": 3.13,
+      "control": 3.51,
+      "meta_impact": 3.31
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7419,
+        "offensive_point_efficiency": 1.8065,
+        "opening_dominance": 0.5263,
+        "burst_finish_rate": 0.2581,
+        "pocket_finish_rate": 0.4194,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0645
+      },
+      "defense": {
+        "impact_resistance": 0.32,
+        "defensive_conversion": 0.36,
+        "round_survival_rate": 0.5536
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2581,
+        "spin_differential_index": 0.5,
+        "long_round_win_rate": 0.6
+      },
+      "control": {
+        "volatility_inverse": 0.3104,
+        "first_contact_advantage": 0.9,
+        "type_versatility": 0.436
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6557,
+        "elo_per_match": 2.6675,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.2373,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 13,
+      "elo": 1043,
+      "matches": 16
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.456,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.664,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.635,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.561,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "ViperTail": {
+    "stats": {
+      "attack": 3.67,
+      "defense": 3.47,
+      "stamina": 2.68,
+      "control": 2.84,
+      "meta_impact": 3.8
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6949,
+        "offensive_point_efficiency": 1.7797,
+        "opening_dominance": 0.6,
+        "burst_finish_rate": 0.322,
+        "pocket_finish_rate": 0.2712,
+        "stadium_exit_finish_rate": 0.0169,
+        "extreme_finish_rate": 0.0847
+      },
+      "defense": {
+        "impact_resistance": 0.4561,
+        "defensive_conversion": 0.2807,
+        "round_survival_rate": 0.5086
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3051,
+        "spin_differential_index": 0.4091,
+        "long_round_win_rate": 0.4516
+      },
+      "control": {
+        "volatility_inverse": 0.3858,
+        "first_contact_advantage": 0.7143,
+        "type_versatility": 0.3831
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6447,
+        "elo_per_match": 1.1566,
+        "upset_rate": 0.6667,
+        "matchup_spread": 0.322,
+        "anti_meta_score": 0.4444
+      }
+    },
+    "leaderboard": {
+      "rank": 14,
+      "elo": 1040,
+      "matches": 35
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.543,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.665,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.594,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.56,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "CobaltDragoon": {
+    "stats": {
+      "attack": 3.21,
+      "defense": 3.74,
+      "stamina": 2.87,
+      "control": 3.72,
+      "meta_impact": 3.4
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6538,
+        "offensive_point_efficiency": 1.7436,
+        "opening_dominance": 0.4889,
+        "burst_finish_rate": 0.1795,
+        "pocket_finish_rate": 0.3718,
+        "stadium_exit_finish_rate": 0.0128,
+        "extreme_finish_rate": 0.0897
+      },
+      "defense": {
+        "impact_resistance": 0.4054,
+        "defensive_conversion": 0.3649,
+        "round_survival_rate": 0.5132
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3462,
+        "spin_differential_index": 0.4737,
+        "long_round_win_rate": 0.4
+      },
+      "control": {
+        "volatility_inverse": 0.478,
+        "first_contact_advantage": 0.6818,
+        "type_versatility": 0.4689
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6447,
+        "elo_per_match": 0.9233,
+        "upset_rate": 0.3182,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.3333
+      }
+    },
+    "leaderboard": {
+      "rank": 15,
+      "elo": 1040,
+      "matches": 43
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.521,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.662,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.6,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.574,
+          "name": "Iron Wall"
+        }
+      ]
+    }
+  },
+  "TriceraPress": {
+    "stats": {
+      "attack": 2.83,
+      "defense": 3.76,
+      "stamina": 3.88,
+      "control": 3.43,
+      "meta_impact": 3.67
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5357,
+        "offensive_point_efficiency": 1.5893,
+        "opening_dominance": 0.84,
+        "burst_finish_rate": 0.1607,
+        "pocket_finish_rate": 0.2679,
+        "stadium_exit_finish_rate": 0.0536,
+        "extreme_finish_rate": 0.0536
+      },
+      "defense": {
+        "impact_resistance": 0.3871,
+        "defensive_conversion": 0.3548,
+        "round_survival_rate": 0.6437
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4643,
+        "spin_differential_index": 0.6842,
+        "long_round_win_rate": 0.4444
+      },
+      "control": {
+        "volatility_inverse": 0.2488,
+        "first_contact_advantage": 0.7143,
+        "type_versatility": 0.5924
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6227,
+        "elo_per_match": 2.0206,
+        "upset_rate": 0.6,
+        "matchup_spread": 0.339,
+        "anti_meta_score": 0.3333
+      }
+    },
+    "leaderboard": {
+      "rank": 16,
+      "elo": 1034,
+      "matches": 17
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.494,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.701,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.665,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.555,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "DranStrike": {
+    "stats": {
+      "attack": 4.28,
+      "defense": 4.47,
+      "stamina": 0.31,
+      "control": 2.43,
+      "meta_impact": 3.56
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 1.0,
+        "offensive_point_efficiency": 2.2,
+        "opening_dominance": 0.3333,
+        "burst_finish_rate": 0.6,
+        "pocket_finish_rate": 0.2,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.2
+      },
+      "defense": {
+        "impact_resistance": 0.7273,
+        "defensive_conversion": 0.4545,
+        "round_survival_rate": 0.4762
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0,
+        "spin_differential_index": 0.0,
+        "long_round_win_rate": 0.2857
+      },
+      "control": {
+        "volatility_inverse": 0.1952,
+        "first_contact_advantage": 0.5,
+        "type_versatility": 0.4688
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6227,
+        "elo_per_match": 5.5883,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.1017,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 17,
+      "elo": 1034,
+      "matches": 6
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 0.885,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.754,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.537,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.344,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "LeonCrest": {
+    "stats": {
+      "attack": 3.02,
+      "defense": 3.25,
+      "stamina": 3.41,
+      "control": 3.35,
+      "meta_impact": 3.72
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5915,
+        "offensive_point_efficiency": 1.7042,
+        "opening_dominance": 0.5455,
+        "burst_finish_rate": 0.1549,
+        "pocket_finish_rate": 0.3239,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1127
+      },
+      "defense": {
+        "impact_resistance": 0.3947,
+        "defensive_conversion": 0.3158,
+        "round_survival_rate": 0.483
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4085,
+        "spin_differential_index": 0.4915,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.4022,
+        "first_contact_advantage": 0.7083,
+        "type_versatility": 0.4643
+      },
+      "meta_impact": {
+        "elo_normalized": 0.6154,
+        "elo_per_match": 0.8057,
+        "upset_rate": 0.55,
+        "matchup_spread": 0.3898,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 18,
+      "elo": 1032,
+      "matches": 40
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.61,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.723,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.634,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.612,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "CerberusFlame": {
+    "stats": {
+      "attack": 1.58,
+      "defense": 3.88,
+      "stamina": 4.71,
+      "control": 4.16,
+      "meta_impact": 3.67
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.2697,
+        "offensive_point_efficiency": 1.2921,
+        "opening_dominance": 0.5349,
+        "burst_finish_rate": 0.0787,
+        "pocket_finish_rate": 0.1685,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0225
+      },
+      "defense": {
+        "impact_resistance": 0.3944,
+        "defensive_conversion": 0.3803,
+        "round_survival_rate": 0.5563
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.7303,
+        "spin_differential_index": 0.6989,
+        "long_round_win_rate": 0.6557
+      },
+      "control": {
+        "volatility_inverse": 0.4956,
+        "first_contact_advantage": 0.7826,
+        "type_versatility": 0.4561
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5934,
+        "elo_per_match": 0.6119,
+        "upset_rate": 0.5909,
+        "matchup_spread": 0.3898,
+        "anti_meta_score": 0.3636
+      }
+    },
+    "leaderboard": {
+      "rank": 19,
+      "elo": 1026,
+      "matches": 43
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.827,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.573,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "AeroPegasus": {
+    "stats": {
+      "attack": 3.88,
+      "defense": 2.97,
+      "stamina": 2.71,
+      "control": 1.6,
+      "meta_impact": 3.13
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7333,
+        "offensive_point_efficiency": 1.9333,
+        "opening_dominance": 0.5,
+        "burst_finish_rate": 0.2667,
+        "pocket_finish_rate": 0.2667,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.2
+      },
+      "defense": {
+        "impact_resistance": 0.3333,
+        "defensive_conversion": 0.3333,
+        "round_survival_rate": 0.5
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2667,
+        "spin_differential_index": 0.4444,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.1579,
+        "first_contact_advantage": 0.6,
+        "type_versatility": 0.3081
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5678,
+        "elo_per_match": 1.936,
+        "upset_rate": 0.6,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 20,
+      "elo": 1019,
+      "matches": 10
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.41,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.63,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.614,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.378,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "ScorpioSpear": {
+    "stats": {
+      "attack": 3.28,
+      "defense": 2.99,
+      "stamina": 3.69,
+      "control": 3.54,
+      "meta_impact": 3.6
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6296,
+        "offensive_point_efficiency": 1.7531,
+        "opening_dominance": 0.5306,
+        "burst_finish_rate": 0.1975,
+        "pocket_finish_rate": 0.2963,
+        "stadium_exit_finish_rate": 0.0123,
+        "extreme_finish_rate": 0.1235
+      },
+      "defense": {
+        "impact_resistance": 0.3165,
+        "defensive_conversion": 0.3418,
+        "round_survival_rate": 0.5062
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3704,
+        "spin_differential_index": 0.5455,
+        "long_round_win_rate": 0.5556
+      },
+      "control": {
+        "volatility_inverse": 0.4487,
+        "first_contact_advantage": 0.7692,
+        "type_versatility": 0.4257
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5495,
+        "elo_per_match": 0.3167,
+        "upset_rate": 0.6,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.25
+      }
+    },
+    "leaderboard": {
+      "rank": 21,
+      "elo": 1014,
+      "matches": 45
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.538,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.709,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.653,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.571,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "BulletGriffon": {
+    "stats": {
+      "attack": 2.18,
+      "defense": 3.15,
+      "stamina": 4.36,
+      "control": 3.69,
+      "meta_impact": 3.77
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.375,
+        "offensive_point_efficiency": 1.375,
+        "opening_dominance": 0.6667,
+        "burst_finish_rate": 0.125,
+        "pocket_finish_rate": 0.125,
+        "stadium_exit_finish_rate": 0.125,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.0,
+        "defensive_conversion": 0.75,
+        "round_survival_rate": 0.6667
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.625,
+        "spin_differential_index": 1.0,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.2623,
+        "first_contact_advantage": 1.0,
+        "type_versatility": 0.5
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5495,
+        "elo_per_match": 4.6433,
+        "upset_rate": 1.0,
+        "matchup_spread": 0.0508,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 22,
+      "elo": 1014,
+      "matches": 3
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.754,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.713,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.55,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "WolfHunt": {
+    "stats": {
+      "attack": 2.63,
+      "defense": 3.85,
+      "stamina": 3.39,
+      "control": 3.19,
+      "meta_impact": 2.88
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.58,
+        "offensive_point_efficiency": 1.66,
+        "opening_dominance": 0.4643,
+        "burst_finish_rate": 0.14,
+        "pocket_finish_rate": 0.34,
+        "stadium_exit_finish_rate": 0.02,
+        "extreme_finish_rate": 0.08
+      },
+      "defense": {
+        "impact_resistance": 0.4348,
+        "defensive_conversion": 0.3696,
+        "round_survival_rate": 0.5208
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.42,
+        "spin_differential_index": 0.5122,
+        "long_round_win_rate": 0.4231
+      },
+      "control": {
+        "volatility_inverse": 0.3511,
+        "first_contact_advantage": 0.9231,
+        "type_versatility": 0.3534
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5458,
+        "elo_per_match": 0.6068,
+        "upset_rate": 0.4167,
+        "matchup_spread": 0.3559,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 23,
+      "elo": 1013,
+      "matches": 22
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.415,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.659,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.649,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.569,
+          "name": "Iron Wall"
+        }
+      ]
+    }
+  },
+  "HellsReaper": {
+    "stats": {
+      "attack": 2.93,
+      "defense": 4.11,
+      "stamina": 2.88,
+      "control": 3.36,
+      "meta_impact": 3.01
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6143,
+        "offensive_point_efficiency": 1.7286,
+        "opening_dominance": 0.4737,
+        "burst_finish_rate": 0.1,
+        "pocket_finish_rate": 0.4,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1143
+      },
+      "defense": {
+        "impact_resistance": 0.6184,
+        "defensive_conversion": 0.3553,
+        "round_survival_rate": 0.4795
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3857,
+        "spin_differential_index": 0.3649,
+        "long_round_win_rate": 0.4375
+      },
+      "control": {
+        "volatility_inverse": 0.4654,
+        "first_contact_advantage": 0.6111,
+        "type_versatility": 0.4539
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5385,
+        "elo_per_match": 0.2942,
+        "upset_rate": 0.5263,
+        "matchup_spread": 0.3898,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 24,
+      "elo": 1011,
+      "matches": 38
+    },
+    "archetype": {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "description": "Extremely high Defense, high Burst Resistance, low volatility",
+      "category": "defense",
+      "icon": "",
+      "color": "#3b82f6",
+      "confidence": 0.498,
+      "candidates": [
+        {
+          "archetype": "iron_wall",
+          "score": 0.679,
+          "name": "Iron Wall"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.634,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.409,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "LeonClaw": {
+    "stats": {
+      "attack": 3.24,
+      "defense": 3.07,
+      "stamina": 3.82,
+      "control": 3.44,
+      "meta_impact": 3.39
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6271,
+        "offensive_point_efficiency": 1.7288,
+        "opening_dominance": 0.5556,
+        "burst_finish_rate": 0.2203,
+        "pocket_finish_rate": 0.3051,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1017
+      },
+      "defense": {
+        "impact_resistance": 0.3448,
+        "defensive_conversion": 0.3276,
+        "round_survival_rate": 0.5043
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3729,
+        "spin_differential_index": 0.5238,
+        "long_round_win_rate": 0.6667
+      },
+      "control": {
+        "volatility_inverse": 0.5036,
+        "first_contact_advantage": 0.7,
+        "type_versatility": 0.3606
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5385,
+        "elo_per_match": 0.3279,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.4407,
+        "anti_meta_score": 0.2
+      }
+    },
+    "leaderboard": {
+      "rank": 25,
+      "elo": 1011,
+      "matches": 34
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.466,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.712,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.692,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.511,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "RhinoReaper": {
+    "stats": {
+      "attack": 2.06,
+      "defense": 4.47,
+      "stamina": 4.05,
+      "control": 3.63,
+      "meta_impact": 3.83
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.3846,
+        "offensive_point_efficiency": 1.4359,
+        "opening_dominance": 0.5429,
+        "burst_finish_rate": 0.141,
+        "pocket_finish_rate": 0.1923,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0513
+      },
+      "defense": {
+        "impact_resistance": 0.5294,
+        "defensive_conversion": 0.4559,
+        "round_survival_rate": 0.5342
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.6154,
+        "spin_differential_index": 0.5714,
+        "long_round_win_rate": 0.4667
+      },
+      "control": {
+        "volatility_inverse": 0.4709,
+        "first_contact_advantage": 0.7368,
+        "type_versatility": 0.4306
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5385,
+        "elo_per_match": 0.3063,
+        "upset_rate": 0.4706,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.6
+      }
+    },
+    "leaderboard": {
+      "rank": 26,
+      "elo": 1011,
+      "matches": 35
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.692,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.771,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.656,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "PhoenixFlare": {
+    "stats": {
+      "attack": 2.3,
+      "defense": 4.06,
+      "stamina": 3.98,
+      "control": 2.99,
+      "meta_impact": 2.91
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.4091,
+        "offensive_point_efficiency": 1.4545,
+        "opening_dominance": 0.6,
+        "burst_finish_rate": 0.2727,
+        "pocket_finish_rate": 0.0909,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0455
+      },
+      "defense": {
+        "impact_resistance": 0.6875,
+        "defensive_conversion": 0.25,
+        "round_survival_rate": 0.5789
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.5909,
+        "spin_differential_index": 0.5417,
+        "long_round_win_rate": 0.4667
+      },
+      "control": {
+        "volatility_inverse": 0.1186,
+        "first_contact_advantage": 0.8333,
+        "type_versatility": 0.4149
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5311,
+        "elo_per_match": 1.0333,
+        "upset_rate": 0.2,
+        "matchup_spread": 0.1525,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 27,
+      "elo": 1009,
+      "matches": 9
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.736,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "BahamutBlitz": {
+    "stats": {
+      "attack": 4.69,
+      "defense": 3.57,
+      "stamina": 1.03,
+      "control": 3.55,
+      "meta_impact": 2.84
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 1.0,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.6667,
+        "burst_finish_rate": 0.5,
+        "pocket_finish_rate": 0.5,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 1.0,
+        "defensive_conversion": 0.2,
+        "round_survival_rate": 0.4444
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0,
+        "spin_differential_index": 0.0,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.0,
+        "first_contact_advantage": 1.0,
+        "type_versatility": 0.5
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5311,
+        "elo_per_match": 2.8767,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.0508,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 28,
+      "elo": 1009,
+      "matches": 3
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.8,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.409,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "KnightMail": {
+    "stats": {
+      "attack": 1.96,
+      "defense": 3.38,
+      "stamina": 4.17,
+      "control": 3.94,
+      "meta_impact": 3.08
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5143,
+        "offensive_point_efficiency": 1.6429,
+        "opening_dominance": 0.35,
+        "burst_finish_rate": 0.1,
+        "pocket_finish_rate": 0.2857,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1286
+      },
+      "defense": {
+        "impact_resistance": 0.3226,
+        "defensive_conversion": 0.3871,
+        "round_survival_rate": 0.5303
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4857,
+        "spin_differential_index": 0.6296,
+        "long_round_win_rate": 0.5333
+      },
+      "control": {
+        "volatility_inverse": 0.473,
+        "first_contact_advantage": 0.9286,
+        "type_versatility": 0.4124
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5238,
+        "elo_per_match": 0.1718,
+        "upset_rate": 0.4211,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.25
+      }
+    },
+    "leaderboard": {
+      "rank": 29,
+      "elo": 1007,
+      "matches": 40
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.903,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.719,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.483,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "DranDagger": {
+    "stats": {
+      "attack": 3.14,
+      "defense": 4.02,
+      "stamina": 3.05,
+      "control": 3.61,
+      "meta_impact": 3.83
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6277,
+        "offensive_point_efficiency": 1.7447,
+        "opening_dominance": 0.4902,
+        "burst_finish_rate": 0.1809,
+        "pocket_finish_rate": 0.2872,
+        "stadium_exit_finish_rate": 0.0426,
+        "extreme_finish_rate": 0.117
+      },
+      "defense": {
+        "impact_resistance": 0.5155,
+        "defensive_conversion": 0.3918,
+        "round_survival_rate": 0.4921
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3723,
+        "spin_differential_index": 0.4118,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.4525,
+        "first_contact_advantage": 0.76,
+        "type_versatility": 0.4311
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5201,
+        "elo_per_match": 0.1444,
+        "upset_rate": 0.4286,
+        "matchup_spread": 0.6271,
+        "anti_meta_score": 0.6667
+      }
+    },
+    "leaderboard": {
+      "rank": 30,
+      "elo": 1006,
+      "matches": 41
+    },
+    "archetype": {
+      "id": "meta_anchor",
+      "name": "Meta Anchor",
+      "description": "Above-average Meta Impact despite mixed stat profile",
+      "category": "balance",
+      "icon": "",
+      "color": "#eab308",
+      "confidence": 0.543,
+      "candidates": [
+        {
+          "archetype": "meta_anchor",
+          "score": 0.713,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.656,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.633,
+          "name": "Iron Wall"
+        }
+      ]
+    }
+  },
+  "SamuraiSteel": {
+    "stats": {
+      "attack": 3.51,
+      "defense": 2.75,
+      "stamina": 2.83,
+      "control": 2.82,
+      "meta_impact": 2.83
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7143,
+        "offensive_point_efficiency": 1.9048,
+        "opening_dominance": 0.4,
+        "burst_finish_rate": 0.4762,
+        "pocket_finish_rate": 0.0476,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1905
+      },
+      "defense": {
+        "impact_resistance": 0.3333,
+        "defensive_conversion": 0.2857,
+        "round_survival_rate": 0.5
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2857,
+        "spin_differential_index": 0.4615,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.2317,
+        "first_contact_advantage": 1.0,
+        "type_versatility": 0.3122
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5055,
+        "elo_per_match": 0.2622,
+        "upset_rate": 0.2,
+        "matchup_spread": 0.2203,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 31,
+      "elo": 1002,
+      "matches": 9
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.405,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.648,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.64,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.609,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "GolemRock": {
+    "stats": {
+      "attack": 2.16,
+      "defense": 2.24,
+      "stamina": 4.27,
+      "control": 3.53,
+      "meta_impact": 2.87
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5211,
+        "offensive_point_efficiency": 1.5775,
+        "opening_dominance": 0.4545,
+        "burst_finish_rate": 0.2254,
+        "pocket_finish_rate": 0.2254,
+        "stadium_exit_finish_rate": 0.0141,
+        "extreme_finish_rate": 0.0563
+      },
+      "defense": {
+        "impact_resistance": 0.2,
+        "defensive_conversion": 0.2769,
+        "round_survival_rate": 0.5221
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4789,
+        "spin_differential_index": 0.7234,
+        "long_round_win_rate": 0.5333
+      },
+      "control": {
+        "volatility_inverse": 0.3976,
+        "first_contact_advantage": 0.8,
+        "type_versatility": 0.4348
+      },
+      "meta_impact": {
+        "elo_normalized": 0.5018,
+        "elo_per_match": 0.0151,
+        "upset_rate": 0.3,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.2857
+      }
+    },
+    "leaderboard": {
+      "rank": 32,
+      "elo": 1001,
+      "matches": 43
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.631,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "WizardArc": {
+    "stats": {
+      "attack": 2.22,
+      "defense": 3.81,
+      "stamina": 4.11,
+      "control": 3.32,
+      "meta_impact": 3.53
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.4328,
+        "offensive_point_efficiency": 1.4478,
+        "opening_dominance": 0.5455,
+        "burst_finish_rate": 0.1045,
+        "pocket_finish_rate": 0.3134,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0149
+      },
+      "defense": {
+        "impact_resistance": 0.3846,
+        "defensive_conversion": 0.4038,
+        "round_survival_rate": 0.563
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.5672,
+        "spin_differential_index": 0.6552,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.4068,
+        "first_contact_advantage": 0.6667,
+        "type_versatility": 0.4956
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4982,
+        "elo_per_match": -0.0108,
+        "upset_rate": 0.7692,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 33,
+      "elo": 1000,
+      "matches": 26
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 0.726,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.737,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.595,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "ShelterDrake": {
+    "stats": {
+      "attack": 4.15,
+      "defense": 3.17,
+      "stamina": 1.66,
+      "control": 2.52,
+      "meta_impact": 2.61
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8667,
+        "offensive_point_efficiency": 1.9333,
+        "opening_dominance": 0.4545,
+        "burst_finish_rate": 0.5333,
+        "pocket_finish_rate": 0.2667,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0667
+      },
+      "defense": {
+        "impact_resistance": 0.4444,
+        "defensive_conversion": 0.2778,
+        "round_survival_rate": 0.4545
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1333,
+        "spin_differential_index": 0.2,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.2631,
+        "first_contact_advantage": 0.8,
+        "type_versatility": 0.2848
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4835,
+        "elo_per_match": -0.398,
+        "upset_rate": 0.2,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 34,
+      "elo": 996,
+      "matches": 10
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.703,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.321,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "ClockMirage": {
+    "stats": {
+      "attack": 2.06,
+      "defense": 3.01,
+      "stamina": 4.82,
+      "control": 2.82,
+      "meta_impact": 2.92
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.3429,
+        "offensive_point_efficiency": 1.4,
+        "opening_dominance": 0.6471,
+        "burst_finish_rate": 0.2286,
+        "pocket_finish_rate": 0.0571,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0571
+      },
+      "defense": {
+        "impact_resistance": 0.0,
+        "defensive_conversion": 0.4545,
+        "round_survival_rate": 0.614
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.6571,
+        "spin_differential_index": 1.0,
+        "long_round_win_rate": 0.8
+      },
+      "control": {
+        "volatility_inverse": 0.3008,
+        "first_contact_advantage": 0.8182,
+        "type_versatility": 0.3135
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4615,
+        "elo_per_match": -0.7371,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.2203,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 35,
+      "elo": 990,
+      "matches": 14
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.804,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "PhoenixWing": {
+    "stats": {
+      "attack": 3.63,
+      "defense": 2.96,
+      "stamina": 1.99,
+      "control": 3.41,
+      "meta_impact": 3.7
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7541,
+        "offensive_point_efficiency": 1.8361,
+        "opening_dominance": 0.3556,
+        "burst_finish_rate": 0.1967,
+        "pocket_finish_rate": 0.4754,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.082
+      },
+      "defense": {
+        "impact_resistance": 0.3924,
+        "defensive_conversion": 0.2911,
+        "round_survival_rate": 0.4357
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2459,
+        "spin_differential_index": 0.3261,
+        "long_round_win_rate": 0.4286
+      },
+      "control": {
+        "volatility_inverse": 0.4357,
+        "first_contact_advantage": 0.75,
+        "type_versatility": 0.4152
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4505,
+        "elo_per_match": -0.3308,
+        "upset_rate": 0.7778,
+        "matchup_spread": 0.4915,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 36,
+      "elo": 987,
+      "matches": 39
+    },
+    "archetype": {
+      "id": "meta_anchor",
+      "name": "Meta Anchor",
+      "description": "Above-average Meta Impact despite mixed stat profile",
+      "category": "balance",
+      "icon": "",
+      "color": "#eab308",
+      "confidence": 0.445,
+      "candidates": [
+        {
+          "archetype": "meta_anchor",
+          "score": 0.63,
+          "name": "Meta Anchor"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.597,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.5,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "CrimsonGaruda": {
+    "stats": {
+      "attack": 3.43,
+      "defense": 2.96,
+      "stamina": 2.18,
+      "control": 3.28,
+      "meta_impact": 3.36
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7391,
+        "offensive_point_efficiency": 1.8261,
+        "opening_dominance": 0.4062,
+        "burst_finish_rate": 0.413,
+        "pocket_finish_rate": 0.2391,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.087
+      },
+      "defense": {
+        "impact_resistance": 0.386,
+        "defensive_conversion": 0.3158,
+        "round_survival_rate": 0.4466
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2609,
+        "spin_differential_index": 0.3529,
+        "long_round_win_rate": 0.4091
+      },
+      "control": {
+        "volatility_inverse": 0.4252,
+        "first_contact_advantage": 0.7692,
+        "type_versatility": 0.3872
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4322,
+        "elo_per_match": -0.6369,
+        "upset_rate": 0.6154,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 37,
+      "elo": 982,
+      "matches": 29
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.485,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.631,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.578,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "meta_anchor",
+          "score": 0.576,
+          "name": "Meta Anchor"
+        }
+      ]
+    }
+  },
+  "DranBuster": {
+    "stats": {
+      "attack": 4.16,
+      "defense": 2.41,
+      "stamina": 2.28,
+      "control": 2.48,
+      "meta_impact": 2.81
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8286,
+        "offensive_point_efficiency": 1.9714,
+        "opening_dominance": 0.4615,
+        "burst_finish_rate": 0.3143,
+        "pocket_finish_rate": 0.3714,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1429
+      },
+      "defense": {
+        "impact_resistance": 0.3636,
+        "defensive_conversion": 0.2273,
+        "round_survival_rate": 0.443
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1714,
+        "spin_differential_index": 0.2727,
+        "long_round_win_rate": 0.6
+      },
+      "control": {
+        "volatility_inverse": 0.2811,
+        "first_contact_advantage": 0.6667,
+        "type_versatility": 0.4148
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4212,
+        "elo_per_match": -0.8912,
+        "upset_rate": 0.9091,
+        "matchup_spread": 0.339,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 38,
+      "elo": 979,
+      "matches": 24
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.556,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.693,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.623,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.381,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "CobaltDrake": {
+    "stats": {
+      "attack": 4.47,
+      "defense": 3.3,
+      "stamina": 1.48,
+      "control": 2.66,
+      "meta_impact": 2.41
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8269,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.6061,
+        "burst_finish_rate": 0.3462,
+        "pocket_finish_rate": 0.2308,
+        "stadium_exit_finish_rate": 0.0769,
+        "extreme_finish_rate": 0.1731
+      },
+      "defense": {
+        "impact_resistance": 0.4286,
+        "defensive_conversion": 0.3175,
+        "round_survival_rate": 0.4522
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1731,
+        "spin_differential_index": 0.25,
+        "long_round_win_rate": 0.3548
+      },
+      "control": {
+        "volatility_inverse": 0.4529,
+        "first_contact_advantage": 0.65,
+        "type_versatility": 0.2999
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4176,
+        "elo_per_match": -0.9778,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.3729,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 39,
+      "elo": 978,
+      "matches": 23
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 0.873,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.616,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.364,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "PerseusDark": {
+    "stats": {
+      "attack": 2.56,
+      "defense": 3.45,
+      "stamina": 2.95,
+      "control": 2.43,
+      "meta_impact": 2.76
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5645,
+        "offensive_point_efficiency": 1.6452,
+        "opening_dominance": 0.4737,
+        "burst_finish_rate": 0.1613,
+        "pocket_finish_rate": 0.3226,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0806
+      },
+      "defense": {
+        "impact_resistance": 0.6125,
+        "defensive_conversion": 0.2375,
+        "round_survival_rate": 0.4366
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4355,
+        "spin_differential_index": 0.3553,
+        "long_round_win_rate": 0.3636
+      },
+      "control": {
+        "volatility_inverse": 0.4583,
+        "first_contact_advantage": 0.6111,
+        "type_versatility": 0.2499
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4139,
+        "elo_per_match": -0.6419,
+        "upset_rate": 0.6875,
+        "matchup_spread": 0.3729,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 40,
+      "elo": 977,
+      "matches": 36
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.445,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.645,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "iron_wall",
+          "score": 0.617,
+          "name": "Iron Wall"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.58,
+          "name": "Spin Tank"
+        }
+      ]
+    }
+  },
+  "HellsHammer": {
+    "stats": {
+      "attack": 1.32,
+      "defense": 3.57,
+      "stamina": 4.56,
+      "control": 3.28,
+      "meta_impact": 2.7
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.3725,
+        "offensive_point_efficiency": 1.4118,
+        "opening_dominance": 0.4,
+        "burst_finish_rate": 0.0784,
+        "pocket_finish_rate": 0.2549,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0392
+      },
+      "defense": {
+        "impact_resistance": 0.3023,
+        "defensive_conversion": 0.4651,
+        "round_survival_rate": 0.5426
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.6275,
+        "spin_differential_index": 0.7111,
+        "long_round_win_rate": 0.5938
+      },
+      "control": {
+        "volatility_inverse": 0.3033,
+        "first_contact_advantage": 0.8,
+        "type_versatility": 0.4345
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4103,
+        "elo_per_match": -0.9536,
+        "upset_rate": 0.8333,
+        "matchup_spread": 0.339,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 41,
+      "elo": 976,
+      "matches": 25
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.779,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "PhoenixRudder": {
+    "stats": {
+      "attack": 2.29,
+      "defense": 3.05,
+      "stamina": 4.07,
+      "control": 3.65,
+      "meta_impact": 2.43
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5532,
+        "offensive_point_efficiency": 1.5957,
+        "opening_dominance": 0.4333,
+        "burst_finish_rate": 0.2766,
+        "pocket_finish_rate": 0.234,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0426
+      },
+      "defense": {
+        "impact_resistance": 0.2553,
+        "defensive_conversion": 0.4043,
+        "round_survival_rate": 0.5
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4468,
+        "spin_differential_index": 0.6364,
+        "long_round_win_rate": 0.5333
+      },
+      "control": {
+        "volatility_inverse": 0.483,
+        "first_contact_advantage": 0.7692,
+        "type_versatility": 0.4025
+      },
+      "meta_impact": {
+        "elo_normalized": 0.4066,
+        "elo_per_match": -0.8173,
+        "upset_rate": 0.3571,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 42,
+      "elo": 975,
+      "matches": 30
+    },
+    "archetype": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "description": "High stamina + high defense, wins long rounds consistently",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "spin_tank",
+          "score": 0.686,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "UnicornSting": {
+    "stats": {
+      "attack": 4.31,
+      "defense": 2.08,
+      "stamina": 2.39,
+      "control": 2.43,
+      "meta_impact": 2.07
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7568,
+        "offensive_point_efficiency": 1.8919,
+        "opening_dominance": 0.6429,
+        "burst_finish_rate": 0.3243,
+        "pocket_finish_rate": 0.2973,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1351
+      },
+      "defense": {
+        "impact_resistance": 0.2791,
+        "defensive_conversion": 0.2093,
+        "round_survival_rate": 0.4625
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2432,
+        "spin_differential_index": 0.4286,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.4059,
+        "first_contact_advantage": 0.5,
+        "type_versatility": 0.374
+      },
+      "meta_impact": {
+        "elo_normalized": 0.37,
+        "elo_per_match": -1.2878,
+        "upset_rate": 0.3333,
+        "matchup_spread": 0.3559,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 43,
+      "elo": 965,
+      "matches": 27
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.72,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.744,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.607,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.36,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "MeteorDragoon": {
+    "stats": {
+      "attack": 4.05,
+      "defense": 3.55,
+      "stamina": 1.06,
+      "control": 2.92,
+      "meta_impact": 1.99
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8889,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.3333,
+        "burst_finish_rate": 0.2778,
+        "pocket_finish_rate": 0.5,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1111
+      },
+      "defense": {
+        "impact_resistance": 0.52,
+        "defensive_conversion": 0.32,
+        "round_survival_rate": 0.4186
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1111,
+        "spin_differential_index": 0.1333,
+        "long_round_win_rate": 0.25
+      },
+      "control": {
+        "volatility_inverse": 0.1789,
+        "first_contact_advantage": 1.0,
+        "type_versatility": 0.3464
+      },
+      "meta_impact": {
+        "elo_normalized": 0.3553,
+        "elo_per_match": -4.865,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 44,
+      "elo": 961,
+      "matches": 8
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 0.807,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.627,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.411,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "BrachioWhip": {
+    "stats": {
+      "attack": 4.04,
+      "defense": 3.17,
+      "stamina": 0.0,
+      "control": 3.75,
+      "meta_impact": 1.72
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 1.0,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.0,
+        "burst_finish_rate": 1.0,
+        "pocket_finish_rate": 0.0,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.9091,
+        "defensive_conversion": 0.0909,
+        "round_survival_rate": 0.0833
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0,
+        "spin_differential_index": 0.0,
+        "long_round_win_rate": 0.2
+      },
+      "control": {
+        "volatility_inverse": 0.8567,
+        "first_contact_advantage": 0.5,
+        "type_versatility": 0.5
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2894,
+        "elo_per_match": -18.8767,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.0508,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 45,
+      "elo": 943,
+      "matches": 3
+    },
+    "archetype": {
+      "id": "unknown",
+      "name": "Unknown",
+      "description": "Insufficient data or no clear archetype match",
+      "category": "unknown",
+      "icon": "",
+      "color": "#6b7280",
+      "confidence": 0.0,
+      "candidates": []
+    }
+  },
+  "BlackShell": {
+    "stats": {
+      "attack": 3.04,
+      "defense": 2.28,
+      "stamina": 2.52,
+      "control": 1.31,
+      "meta_impact": 2.98
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6364,
+        "offensive_point_efficiency": 1.7727,
+        "opening_dominance": 0.4211,
+        "burst_finish_rate": 0.2727,
+        "pocket_finish_rate": 0.2273,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1364
+      },
+      "defense": {
+        "impact_resistance": 0.3824,
+        "defensive_conversion": 0.1765,
+        "round_survival_rate": 0.3929
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3636,
+        "spin_differential_index": 0.381,
+        "long_round_win_rate": 0.2
+      },
+      "control": {
+        "volatility_inverse": 0.2907,
+        "first_contact_advantage": 0.5,
+        "type_versatility": 0.2428
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2784,
+        "elo_per_match": -3.5088,
+        "upset_rate": 0.8333,
+        "matchup_spread": 0.3051,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 46,
+      "elo": 940,
+      "matches": 17
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.494,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.587,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.516,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.272,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "WyvernHover": {
+    "stats": {
+      "attack": 3.34,
+      "defense": 1.94,
+      "stamina": 2.88,
+      "control": 1.75,
+      "meta_impact": 2.41
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.6667,
+        "offensive_point_efficiency": 1.8333,
+        "opening_dominance": 0.4583,
+        "burst_finish_rate": 0.1,
+        "pocket_finish_rate": 0.3667,
+        "stadium_exit_finish_rate": 0.0333,
+        "extreme_finish_rate": 0.1667
+      },
+      "defense": {
+        "impact_resistance": 0.2381,
+        "defensive_conversion": 0.2619,
+        "round_survival_rate": 0.4167
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.3333,
+        "spin_differential_index": 0.5,
+        "long_round_win_rate": 0.4
+      },
+      "control": {
+        "volatility_inverse": 0.4001,
+        "first_contact_advantage": 0.5455,
+        "type_versatility": 0.229
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2674,
+        "elo_per_match": -2.6288,
+        "upset_rate": 0.75,
+        "matchup_spread": 0.3051,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 47,
+      "elo": 937,
+      "matches": 24
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.818,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.662,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.452,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.349,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "SolEclipse": {
+    "stats": {
+      "attack": 2.51,
+      "defense": 2.3,
+      "stamina": 3.63,
+      "control": 1.95,
+      "meta_impact": 2.91
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5778,
+        "offensive_point_efficiency": 1.6667,
+        "opening_dominance": 0.4333,
+        "burst_finish_rate": 0.2667,
+        "pocket_finish_rate": 0.2222,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0889
+      },
+      "defense": {
+        "impact_resistance": 0.2881,
+        "defensive_conversion": 0.2881,
+        "round_survival_rate": 0.4327
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4222,
+        "spin_differential_index": 0.5278,
+        "long_round_win_rate": 0.4706
+      },
+      "control": {
+        "volatility_inverse": 0.4252,
+        "first_contact_advantage": 0.4615,
+        "type_versatility": 0.2457
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2454,
+        "elo_per_match": -2.5467,
+        "upset_rate": 0.5556,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 48,
+      "elo": 931,
+      "matches": 27
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 0.995,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.56,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.23,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "WhaleWave": {
+    "stats": {
+      "attack": 3.39,
+      "defense": 2.15,
+      "stamina": 2.54,
+      "control": 2.53,
+      "meta_impact": 2.46
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7317,
+        "offensive_point_efficiency": 1.878,
+        "opening_dominance": 0.2727,
+        "burst_finish_rate": 0.2195,
+        "pocket_finish_rate": 0.3415,
+        "stadium_exit_finish_rate": 0.0244,
+        "extreme_finish_rate": 0.1463
+      },
+      "defense": {
+        "impact_resistance": 0.2333,
+        "defensive_conversion": 0.3167,
+        "round_survival_rate": 0.4059
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2683,
+        "spin_differential_index": 0.44,
+        "long_round_win_rate": 0.4286
+      },
+      "control": {
+        "volatility_inverse": 0.429,
+        "first_contact_advantage": 0.5556,
+        "type_versatility": 0.3208
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2418,
+        "elo_per_match": -2.7058,
+        "upset_rate": 0.5556,
+        "matchup_spread": 0.4237,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 49,
+      "elo": 930,
+      "matches": 26
+    },
+    "archetype": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "description": "Moderate in all stats, excels in matchup spread",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "confidence": 0.405,
+      "candidates": [
+        {
+          "archetype": "adaptive_fighter",
+          "score": 0.658,
+          "name": "Adaptive Fighter"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.654,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.491,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "SharkEdge": {
+    "stats": {
+      "attack": 4.29,
+      "defense": 3.07,
+      "stamina": 1.03,
+      "control": 3.21,
+      "meta_impact": 2.82
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.9091,
+        "offensive_point_efficiency": 2.0227,
+        "opening_dominance": 0.4103,
+        "burst_finish_rate": 0.4091,
+        "pocket_finish_rate": 0.3636,
+        "stadium_exit_finish_rate": 0.0227,
+        "extreme_finish_rate": 0.1136
+      },
+      "defense": {
+        "impact_resistance": 0.5122,
+        "defensive_conversion": 0.2439,
+        "round_survival_rate": 0.3492
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0909,
+        "spin_differential_index": 0.087,
+        "long_round_win_rate": 0.35
+      },
+      "control": {
+        "volatility_inverse": 0.4935,
+        "first_contact_advantage": 0.6875,
+        "type_versatility": 0.3325
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2344,
+        "elo_per_match": -1.9053,
+        "upset_rate": 0.5333,
+        "matchup_spread": 0.4576,
+        "anti_meta_score": 0.1667
+      }
+    },
+    "leaderboard": {
+      "rank": 50,
+      "elo": 928,
+      "matches": 38
+    },
+    "archetype": {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "High Attack + high volatility, KO-heavy style",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "confidence": 0.838,
+      "candidates": [
+        {
+          "archetype": "berserker",
+          "score": 0.613,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.378,
+          "name": "Chaser"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "GhostCircle": {
+    "stats": {
+      "attack": 3.88,
+      "defense": 1.12,
+      "stamina": 2.09,
+      "control": 1.56,
+      "meta_impact": 1.6
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.75,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.4286,
+        "burst_finish_rate": 0.0,
+        "pocket_finish_rate": 0.5,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.25
+      },
+      "defense": {
+        "impact_resistance": 0.2308,
+        "defensive_conversion": 0.0,
+        "round_survival_rate": 0.2353
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.25,
+        "spin_differential_index": 0.25,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.3934,
+        "first_contact_advantage": 0.3333,
+        "type_versatility": 0.2377
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2234,
+        "elo_per_match": -12.54,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.0847,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 51,
+      "elo": 925,
+      "matches": 6
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.775,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.462,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.444,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "EmperorMight": {
+    "stats": {
+      "attack": 4.16,
+      "defense": 0.74,
+      "stamina": 1.03,
+      "control": 1.55,
+      "meta_impact": 1.75
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 1.0,
+        "offensive_point_efficiency": 2.0,
+        "opening_dominance": 0.4,
+        "burst_finish_rate": 0.5833,
+        "pocket_finish_rate": 0.3333,
+        "stadium_exit_finish_rate": 0.0833,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.125,
+        "defensive_conversion": 0.125,
+        "round_survival_rate": 0.3333
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0,
+        "spin_differential_index": 0.0,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.2715,
+        "first_contact_advantage": 0.6667,
+        "type_versatility": 0.2376
+      },
+      "meta_impact": {
+        "elo_normalized": 0.2088,
+        "elo_per_match": -7.949,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.2034,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 52,
+      "elo": 921,
+      "matches": 10
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.76,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.845,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.719,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.333,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "BucksAntlers": {
+    "stats": {
+      "attack": 1.69,
+      "defense": 1.41,
+      "stamina": 4.1,
+      "control": 1.88,
+      "meta_impact": 1.58
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5,
+        "offensive_point_efficiency": 1.5,
+        "opening_dominance": 0.3,
+        "burst_finish_rate": 0.1429,
+        "pocket_finish_rate": 0.3571,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.15,
+        "defensive_conversion": 0.25,
+        "round_survival_rate": 0.4118
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.5,
+        "spin_differential_index": 0.7,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.4114,
+        "first_contact_advantage": 0.0,
+        "type_versatility": 0.2812
+      },
+      "meta_impact": {
+        "elo_normalized": 0.1905,
+        "elo_per_match": -8.439,
+        "upset_rate": 0.5,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 53,
+      "elo": 916,
+      "matches": 10
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.626,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "WhaleFlame": {
+    "stats": {
+      "attack": 1.9,
+      "defense": 1.31,
+      "stamina": 4.04,
+      "control": 2.5,
+      "meta_impact": 0.88
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.5455,
+        "offensive_point_efficiency": 1.5455,
+        "opening_dominance": 0.25,
+        "burst_finish_rate": 0.4545,
+        "pocket_finish_rate": 0.0909,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.2083,
+        "defensive_conversion": 0.2083,
+        "round_survival_rate": 0.3143
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.4545,
+        "spin_differential_index": 0.5,
+        "long_round_win_rate": 0.8
+      },
+      "control": {
+        "volatility_inverse": 0.434,
+        "first_contact_advantage": 0.6667,
+        "type_versatility": 0.2812
+      },
+      "meta_impact": {
+        "elo_normalized": 0.1758,
+        "elo_per_match": -7.9764,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 54,
+      "elo": 912,
+      "matches": 11
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.609,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "PegasusBlast": {
+    "stats": {
+      "attack": 4.21,
+      "defense": 2.66,
+      "stamina": 0.0,
+      "control": 2.31,
+      "meta_impact": 1.42
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 1.0,
+        "offensive_point_efficiency": 2.1111,
+        "opening_dominance": 0.2222,
+        "burst_finish_rate": 0.4444,
+        "pocket_finish_rate": 0.4444,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.1111
+      },
+      "defense": {
+        "impact_resistance": 0.3889,
+        "defensive_conversion": 0.2778,
+        "round_survival_rate": 0.3333
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.0,
+        "spin_differential_index": 0.0,
+        "long_round_win_rate": 0.2
+      },
+      "control": {
+        "volatility_inverse": 0.3301,
+        "first_contact_advantage": 0.75,
+        "type_versatility": 0.2646
+      },
+      "meta_impact": {
+        "elo_normalized": 0.1429,
+        "elo_per_match": -8.0583,
+        "upset_rate": 0.3333,
+        "matchup_spread": 0.2373,
+        "anti_meta_score": 0.0
+      }
+    },
+    "leaderboard": {
+      "rank": 55,
+      "elo": 903,
+      "matches": 12
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.439,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.676,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.66,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.399,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "SamuraiCalibur": {
+    "stats": {
+      "attack": 0.28,
+      "defense": 2.55,
+      "stamina": 3.76,
+      "control": 2.29,
+      "meta_impact": 1.46
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.1667,
+        "offensive_point_efficiency": 1.1667,
+        "opening_dominance": 0.2,
+        "burst_finish_rate": 0.1667,
+        "pocket_finish_rate": 0.0,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0
+      },
+      "defense": {
+        "impact_resistance": 0.4444,
+        "defensive_conversion": 0.1481,
+        "round_survival_rate": 0.1818
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.8333,
+        "spin_differential_index": 0.2941,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.7872,
+        "first_contact_advantage": 0.0,
+        "type_versatility": 0.1778
+      },
+      "meta_impact": {
+        "elo_normalized": 0.1355,
+        "elo_per_match": -19.806,
+        "upset_rate": 0.0,
+        "matchup_spread": 0.1186,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 56,
+      "elo": 901,
+      "matches": 5
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 0.814,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.787,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "spin_tank",
+          "score": 0.617,
+          "name": "Spin Tank"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        }
+      ]
+    }
+  },
+  "TyrannoBeat": {
+    "stats": {
+      "attack": 3.88,
+      "defense": 1.63,
+      "stamina": 2.91,
+      "control": 2.52,
+      "meta_impact": 2.61
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.8108,
+        "offensive_point_efficiency": 1.8649,
+        "opening_dominance": 0.4333,
+        "burst_finish_rate": 0.5405,
+        "pocket_finish_rate": 0.2162,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0541
+      },
+      "defense": {
+        "impact_resistance": 0.1778,
+        "defensive_conversion": 0.2222,
+        "round_survival_rate": 0.4512
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.1892,
+        "spin_differential_index": 0.4667,
+        "long_round_win_rate": 0.7
+      },
+      "control": {
+        "volatility_inverse": 0.3599,
+        "first_contact_advantage": 0.6923,
+        "type_versatility": 0.336
+      },
+      "meta_impact": {
+        "elo_normalized": 0.0476,
+        "elo_per_match": -5.6009,
+        "upset_rate": 0.6667,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.3333
+      }
+    },
+    "leaderboard": {
+      "rank": 57,
+      "elo": 877,
+      "matches": 22
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 0.624,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.747,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.66,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.286,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "WizardRod": {
+    "stats": {
+      "attack": 1.16,
+      "defense": 2.05,
+      "stamina": 4.66,
+      "control": 2.61,
+      "meta_impact": 2.18
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.32,
+        "offensive_point_efficiency": 1.34,
+        "opening_dominance": 0.4194,
+        "burst_finish_rate": 0.2,
+        "pocket_finish_rate": 0.1,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.02
+      },
+      "defense": {
+        "impact_resistance": 0.1724,
+        "defensive_conversion": 0.2931,
+        "round_survival_rate": 0.463
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.68,
+        "spin_differential_index": 0.7727,
+        "long_round_win_rate": 0.5769
+      },
+      "control": {
+        "volatility_inverse": 0.4659,
+        "first_contact_advantage": 0.6154,
+        "type_versatility": 0.2709
+      },
+      "meta_impact": {
+        "elo_normalized": 0.0403,
+        "elo_per_match": -4.617,
+        "upset_rate": 0.375,
+        "matchup_spread": 0.4068,
+        "anti_meta_score": 0.3333
+      }
+    },
+    "leaderboard": {
+      "rank": 58,
+      "elo": 875,
+      "matches": 27
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.751,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  },
+  "SamuraiSaber": {
+    "stats": {
+      "attack": 4.15,
+      "defense": 1.01,
+      "stamina": 2.42,
+      "control": 1.33,
+      "meta_impact": 2.63
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.7727,
+        "offensive_point_efficiency": 1.8636,
+        "opening_dominance": 0.55,
+        "burst_finish_rate": 0.1818,
+        "pocket_finish_rate": 0.5,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0909
+      },
+      "defense": {
+        "impact_resistance": 0.1714,
+        "defensive_conversion": 0.1429,
+        "round_survival_rate": 0.386
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.2273,
+        "spin_differential_index": 0.4545,
+        "long_round_win_rate": 0.5
+      },
+      "control": {
+        "volatility_inverse": 0.3666,
+        "first_contact_advantage": 0.4545,
+        "type_versatility": 0.2083
+      },
+      "meta_impact": {
+        "elo_normalized": 0.011,
+        "elo_per_match": -10.2054,
+        "upset_rate": 1.0,
+        "matchup_spread": 0.2712,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 59,
+      "elo": 867,
+      "matches": 13
+    },
+    "archetype": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "Very high Attack, low Defense & low Burst Resistance",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "glass_cannon",
+          "score": 0.819,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.554,
+          "name": "Berserker"
+        },
+        {
+          "archetype": "chaser",
+          "score": 0.41,
+          "name": "Chaser"
+        }
+      ]
+    }
+  },
+  "WizardArrow": {
+    "stats": {
+      "attack": 2.17,
+      "defense": 1.56,
+      "stamina": 3.64,
+      "control": 1.2,
+      "meta_impact": 2.46
+    },
+    "sub_metrics": {
+      "attack": {
+        "aggressive_finish_rate": 0.4667,
+        "offensive_point_efficiency": 1.5333,
+        "opening_dominance": 0.5,
+        "burst_finish_rate": 0.3333,
+        "pocket_finish_rate": 0.0667,
+        "stadium_exit_finish_rate": 0.0,
+        "extreme_finish_rate": 0.0667
+      },
+      "defense": {
+        "impact_resistance": 0.2581,
+        "defensive_conversion": 0.1613,
+        "round_survival_rate": 0.3261
+      },
+      "stamina": {
+        "spin_finish_win_rate": 0.5333,
+        "spin_differential_index": 0.5,
+        "long_round_win_rate": 0.4286
+      },
+      "control": {
+        "volatility_inverse": 0.3754,
+        "first_contact_advantage": 0.1429,
+        "type_versatility": 0.1336
+      },
+      "meta_impact": {
+        "elo_normalized": 0.0,
+        "elo_per_match": -12.3682,
+        "upset_rate": 1.0,
+        "matchup_spread": 0.1695,
+        "anti_meta_score": 0.5
+      }
+    },
+    "leaderboard": {
+      "rank": 60,
+      "elo": 864,
+      "matches": 11
+    },
+    "archetype": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "description": "Stable, low volatility, high Spin Finish bias",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "confidence": 1.0,
+      "candidates": [
+        {
+          "archetype": "endurance_core",
+          "score": 0.589,
+          "name": "Endurance Core"
+        },
+        {
+          "archetype": "glass_cannon",
+          "score": 0.0,
+          "name": "Glass Cannon"
+        },
+        {
+          "archetype": "berserker",
+          "score": 0.0,
+          "name": "Berserker"
+        }
+      ]
+    }
+  }
+}

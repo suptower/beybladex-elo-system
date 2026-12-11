@@ -1,0 +1,517 @@
+{
+  "archetype_stats": {
+    "spin_tank": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "category": "stamina",
+      "icon": "",
+      "color": "#14b8a6",
+      "bey_count": 19,
+      "beys": [
+        "ImpactDrake",
+        "FoxBrush",
+        "TuskMammoth",
+        "SilverWolf",
+        "SharkScale",
+        "MummyCurse",
+        "WeissTiger",
+        "HellsChain",
+        "TriceraPress",
+        "CerberusFlame",
+        "BulletGriffon",
+        "WolfHunt",
+        "RhinoReaper",
+        "PhoenixFlare",
+        "KnightMail",
+        "WizardArc",
+        "ClockMirage",
+        "HellsHammer",
+        "PhoenixRudder"
+      ],
+      "avg_elo": 1044.58,
+      "elo_std": 53.19,
+      "avg_winrate": 0.5786,
+      "avg_dominance": 0.48,
+      "upset_rate": 0.3585,
+      "total_matches": 371
+    },
+    "iron_wall": {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "category": "defense",
+      "icon": "",
+      "color": "#3b82f6",
+      "bey_count": 2,
+      "beys": [
+        "DranSword",
+        "HellsReaper"
+      ],
+      "avg_elo": 1067,
+      "elo_std": 79.2,
+      "avg_winrate": 0.5814,
+      "avg_dominance": 0.5,
+      "upset_rate": 0.46,
+      "total_matches": 50
+    },
+    "meta_anchor": {
+      "id": "meta_anchor",
+      "name": "Meta Anchor",
+      "category": "balance",
+      "icon": "",
+      "color": "#eab308",
+      "bey_count": 4,
+      "beys": [
+        "ValkyrieVolt",
+        "DranBrave",
+        "DranDagger",
+        "PhoenixWing"
+      ],
+      "avg_elo": 1030,
+      "elo_std": 39.81,
+      "avg_winrate": 0.5263,
+      "avg_dominance": 0.1,
+      "upset_rate": 0.4211,
+      "total_matches": 95
+    },
+    "berserker": {
+      "id": "berserker",
+      "name": "Berserker",
+      "category": "offense",
+      "icon": "",
+      "color": "#dc2626",
+      "bey_count": 7,
+      "beys": [
+        "HellsBrave",
+        "DranStrike",
+        "BahamutBlitz",
+        "ShelterDrake",
+        "CobaltDrake",
+        "MeteorDragoon",
+        "SharkEdge"
+      ],
+      "avg_elo": 996.43,
+      "elo_std": 46.75,
+      "avg_winrate": 0.4867,
+      "avg_dominance": 0.27,
+      "upset_rate": 0.3333,
+      "total_matches": 63
+    },
+    "adaptive_fighter": {
+      "id": "adaptive_fighter",
+      "name": "Adaptive Fighter",
+      "category": "balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "bey_count": 10,
+      "beys": [
+        "TyrannoRoar",
+        "ViperTail",
+        "CobaltDragoon",
+        "LeonCrest",
+        "ScorpioSpear",
+        "LeonClaw",
+        "SamuraiSteel",
+        "CrimsonGaruda",
+        "PerseusDark",
+        "WhaleWave"
+      ],
+      "avg_elo": 1007.1,
+      "elo_std": 35.97,
+      "avg_winrate": 0.4856,
+      "avg_dominance": -0.02,
+      "upset_rate": 0.4762,
+      "total_matches": 168
+    },
+    "glass_cannon": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "category": "offense",
+      "icon": "",
+      "color": "#ef4444",
+      "bey_count": 10,
+      "beys": [
+        "AeroPegasus",
+        "DranBuster",
+        "UnicornSting",
+        "BlackShell",
+        "WyvernHover",
+        "GhostCircle",
+        "EmperorMight",
+        "PegasusBlast",
+        "TyrannoBeat",
+        "SamuraiSaber"
+      ],
+      "avg_elo": 933.3,
+      "elo_std": 46.19,
+      "avg_winrate": 0.3394,
+      "avg_dominance": -1.19,
+      "upset_rate": 0.5833,
+      "total_matches": 72
+    },
+    "endurance_core": {
+      "id": "endurance_core",
+      "name": "Endurance Core",
+      "category": "stamina",
+      "icon": "",
+      "color": "#10b981",
+      "bey_count": 7,
+      "beys": [
+        "GolemRock",
+        "SolEclipse",
+        "BucksAntlers",
+        "WhaleFlame",
+        "SamuraiCalibur",
+        "WizardRod",
+        "WizardArrow"
+      ],
+      "avg_elo": 914.29,
+      "elo_std": 44.82,
+      "avg_winrate": 0.3209,
+      "avg_dominance": -1.68,
+      "upset_rate": 0.3556,
+      "total_matches": 45
+    }
+  },
+  "matchup_matrix": {
+    "adaptive_fighter": {
+      "spin_tank": {
+        "winrate": 0.3431,
+        "wins": 47,
+        "losses": 90,
+        "total": 137
+      },
+      "meta_anchor": {
+        "winrate": 0.5526,
+        "wins": 21,
+        "losses": 17,
+        "total": 38
+      },
+      "glass_cannon": {
+        "winrate": 0.7059,
+        "wins": 24,
+        "losses": 10,
+        "total": 34
+      },
+      "berserker": {
+        "winrate": 0.5455,
+        "wins": 12,
+        "losses": 10,
+        "total": 22
+      },
+      "adaptive_fighter": {
+        "winrate": 0.5,
+        "wins": 31,
+        "losses": 31,
+        "total": 62
+      },
+      "endurance_core": {
+        "winrate": 0.6667,
+        "wins": 22,
+        "losses": 11,
+        "total": 33
+      },
+      "iron_wall": {
+        "winrate": 0.55,
+        "wins": 11,
+        "losses": 9,
+        "total": 20
+      }
+    },
+    "spin_tank": {
+      "adaptive_fighter": {
+        "winrate": 0.6569,
+        "wins": 90,
+        "losses": 47,
+        "total": 137
+      },
+      "glass_cannon": {
+        "winrate": 0.7018,
+        "wins": 40,
+        "losses": 17,
+        "total": 57
+      },
+      "iron_wall": {
+        "winrate": 0.375,
+        "wins": 15,
+        "losses": 25,
+        "total": 40
+      },
+      "endurance_core": {
+        "winrate": 0.7885,
+        "wins": 41,
+        "losses": 11,
+        "total": 52
+      },
+      "spin_tank": {
+        "winrate": 0.5,
+        "wins": 114,
+        "losses": 114,
+        "total": 228
+      },
+      "meta_anchor": {
+        "winrate": 0.5385,
+        "wins": 35,
+        "losses": 30,
+        "total": 65
+      },
+      "berserker": {
+        "winrate": 0.5965,
+        "wins": 34,
+        "losses": 23,
+        "total": 57
+      }
+    },
+    "glass_cannon": {
+      "spin_tank": {
+        "winrate": 0.2982,
+        "wins": 17,
+        "losses": 40,
+        "total": 57
+      },
+      "endurance_core": {
+        "winrate": 0.5,
+        "wins": 13,
+        "losses": 13,
+        "total": 26
+      },
+      "adaptive_fighter": {
+        "winrate": 0.2941,
+        "wins": 10,
+        "losses": 24,
+        "total": 34
+      },
+      "meta_anchor": {
+        "winrate": 0.381,
+        "wins": 8,
+        "losses": 13,
+        "total": 21
+      },
+      "iron_wall": {
+        "winrate": 0.5,
+        "wins": 4,
+        "losses": 4,
+        "total": 8
+      },
+      "glass_cannon": {
+        "winrate": 0.5,
+        "wins": 16,
+        "losses": 16,
+        "total": 32
+      },
+      "berserker": {
+        "winrate": 0.2105,
+        "wins": 4,
+        "losses": 15,
+        "total": 19
+      }
+    },
+    "endurance_core": {
+      "glass_cannon": {
+        "winrate": 0.5,
+        "wins": 13,
+        "losses": 13,
+        "total": 26
+      },
+      "meta_anchor": {
+        "winrate": 0.1333,
+        "wins": 2,
+        "losses": 13,
+        "total": 15
+      },
+      "spin_tank": {
+        "winrate": 0.2115,
+        "wins": 11,
+        "losses": 41,
+        "total": 52
+      },
+      "adaptive_fighter": {
+        "winrate": 0.3333,
+        "wins": 11,
+        "losses": 22,
+        "total": 33
+      },
+      "berserker": {
+        "winrate": 0.2308,
+        "wins": 3,
+        "losses": 10,
+        "total": 13
+      },
+      "iron_wall": {
+        "winrate": 0.3333,
+        "wins": 2,
+        "losses": 4,
+        "total": 6
+      },
+      "endurance_core": {
+        "winrate": 0.5,
+        "wins": 3,
+        "losses": 3,
+        "total": 6
+      }
+    },
+    "meta_anchor": {
+      "iron_wall": {
+        "winrate": 0.5,
+        "wins": 6,
+        "losses": 6,
+        "total": 12
+      },
+      "adaptive_fighter": {
+        "winrate": 0.4474,
+        "wins": 17,
+        "losses": 21,
+        "total": 38
+      },
+      "endurance_core": {
+        "winrate": 0.8667,
+        "wins": 13,
+        "losses": 2,
+        "total": 15
+      },
+      "glass_cannon": {
+        "winrate": 0.619,
+        "wins": 13,
+        "losses": 8,
+        "total": 21
+      },
+      "spin_tank": {
+        "winrate": 0.4615,
+        "wins": 30,
+        "losses": 35,
+        "total": 65
+      },
+      "meta_anchor": {
+        "winrate": 0.5,
+        "wins": 7,
+        "losses": 7,
+        "total": 14
+      },
+      "berserker": {
+        "winrate": 0.8182,
+        "wins": 9,
+        "losses": 2,
+        "total": 11
+      }
+    },
+    "iron_wall": {
+      "meta_anchor": {
+        "winrate": 0.5,
+        "wins": 6,
+        "losses": 6,
+        "total": 12
+      },
+      "spin_tank": {
+        "winrate": 0.625,
+        "wins": 25,
+        "losses": 15,
+        "total": 40
+      },
+      "glass_cannon": {
+        "winrate": 0.5,
+        "wins": 4,
+        "losses": 4,
+        "total": 8
+      },
+      "adaptive_fighter": {
+        "winrate": 0.45,
+        "wins": 9,
+        "losses": 11,
+        "total": 20
+      },
+      "endurance_core": {
+        "winrate": 0.6667,
+        "wins": 4,
+        "losses": 2,
+        "total": 6
+      },
+      "berserker": {
+        "winrate": 1.0,
+        "wins": 2,
+        "losses": 0,
+        "total": 2
+      }
+    },
+    "berserker": {
+      "adaptive_fighter": {
+        "winrate": 0.4545,
+        "wins": 10,
+        "losses": 12,
+        "total": 22
+      },
+      "spin_tank": {
+        "winrate": 0.4035,
+        "wins": 23,
+        "losses": 34,
+        "total": 57
+      },
+      "endurance_core": {
+        "winrate": 0.7692,
+        "wins": 10,
+        "losses": 3,
+        "total": 13
+      },
+      "glass_cannon": {
+        "winrate": 0.7895,
+        "wins": 15,
+        "losses": 4,
+        "total": 19
+      },
+      "meta_anchor": {
+        "winrate": 0.1818,
+        "wins": 2,
+        "losses": 9,
+        "total": 11
+      },
+      "iron_wall": {
+        "winrate": 0.0,
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "berserker": {
+        "winrate": 0.5,
+        "wins": 2,
+        "losses": 2,
+        "total": 4
+      }
+    }
+  },
+  "meta_insights": {
+    "dominant_archetype": {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "avg_elo": 1067,
+      "reason": "Highest average ELO rating"
+    },
+    "most_reliable": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "avg_winrate": 0.5786,
+      "upset_rate": 0.3585,
+      "reason": "High winrate with low upset rate"
+    },
+    "most_volatile": {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "upset_rate": 0.5833,
+      "reason": "Highest upset rate"
+    },
+    "highest_winrate": {
+      "id": "iron_wall",
+      "name": "Iron Wall",
+      "avg_winrate": 0.5814,
+      "reason": "Best overall win percentage"
+    },
+    "most_active": {
+      "id": "spin_tank",
+      "name": "Spin Tank",
+      "total_matches": 371,
+      "reason": "Most matches played"
+    }
+  },
+  "summary": {
+    "total_archetypes": 7,
+    "total_beys_classified": 59,
+    "total_matches_analyzed": 864
+  }
+}
