@@ -6,6 +6,8 @@
     <title>Newsfeed - Beyblade X ELO System</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
     <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Newsfeed</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 
 <main id="main-content">
     <div class="page-header">
-        <h2>📰 Newsfeed</h2>
+        <h2>Newsfeed</h2>
         <p class="page-description">All news and announcements for the Beyblade X ELO System</p>
     </div>
 
@@ -50,12 +46,12 @@
         
         <select id="newsfeedCategoryFilter">
             <option value="all">All Categories</option>
-            <option value="announcement">📢 Announcement</option>
-            <option value="tournament">🏆 Tournament</option>
-            <option value="season">🏅 Season</option>
-            <option value="match">⚔️ Match</option>
-            <option value="feature">✨ New Feature</option>
-            <option value="system">⚙️ System</option>
+            <option value="announcement">Announcement</option>
+            <option value="tournament">Tournament</option>
+            <option value="season">Season</option>
+            <option value="match">Match</option>
+            <option value="feature">New Feature</option>
+            <option value="system">System</option>
         </select>
 
         <div class="newsfeed-stats" id="newsfeedStats">

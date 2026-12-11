@@ -6,6 +6,8 @@
     <title>Tournament Brackets - Beyblade X ELO Analytics</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Tournament Brackets</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,7 +37,7 @@
 <main class="tournaments-page" id="main-content">
     <!-- Hero Section -->
     <section class="tournaments-hero">
-        <h2>🏅 Tournament Brackets</h2>
+        <h2>Tournament Brackets</h2>
         <p class="tournaments-description">
             View past tournament brackets and results. Select a tournament to see its bracket embedded from Challonge.
         </p>
@@ -173,11 +169,10 @@ function renderTournamentCards() {
             </div>
             <h4 class="tournament-name">${escapedName}</h4>
             <div class="tournament-card-details">
-                ${tournament.winner ? `<div class="tournament-winner"><span class="winner-label">🏆 Winner:</span> <span class="winner-name">${escapedWinner}</span></div>` : ''}
-                ${tournament.players ? `<div class="tournament-players"><span class="players-label">👥 Players:</span> ${escapedPlayers}</div>` : ''}
+                ${tournament.winner ? `<div class="tournament-winner"><span class="winner-label">Winner:</span> <span class="winner-name">${escapedWinner}</span></div>` : ''}
+                ${tournament.players ? `<div class="tournament-players"><span class="players-label">Players:</span> ${escapedPlayers}</div>` : ''}
             </div>
-            <button class="view-bracket-btn" onclick="event.stopPropagation(); selectTournament('${escapedId}')">
-                View Bracket →
+            <button class="view-bracket-btn" onclick="event.stopPropagation(); selectTournament('${escapedId}')">View Bracket →
             </button>
         </div>
     `}).join('');
@@ -251,7 +246,7 @@ function loadBracket(tournament) {
         metaHtml += `<span class="bracket-format ${getFormatClass(tournament.format)}">${escapedFormat}</span>`;
     }
     if (tournament.winner) {
-        metaHtml += `<span class="bracket-winner">🏆 ${escapedWinner}</span>`;
+        metaHtml += `<span class="bracket-winner">${escapedWinner}</span>`;
     }
     meta.innerHTML = metaHtml;
     

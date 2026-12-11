@@ -38,6 +38,10 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
 from src.config.paths import ELO_HISTORY_CSV, ELO_METRICS_JSON  # noqa: E402
+from src.elo.eval_stats import (  # noqa: E402
+    bootstrap_mean_ci, brier_losses, ci_dict, constant_baseline, log_losses,
+    paired_difference_ci, side_rate_baseline, verdict,
+)
 
 # Terminal colour helpers (graceful on systems without ANSI support)
 if os.name == "nt":
@@ -159,7 +163,7 @@ def compute_metrics(rows: list) -> dict:
             act_a = float(act_a_raw) if act_a_raw != "" else None
         except ValueError:
             act_a = None
-        filtered.append((exp_a, 1 if score_a > score_b else 0, act_a))
+        filtered.append((exp_a, 1 if score_a > score_b else 0, act_a, row.get("Date")))
 
     n = len(filtered)
     if n == 0:
@@ -176,7 +180,7 @@ def compute_metrics(rows: list) -> dict:
     # Calibration: bucket by predicted-probability decile
     calib_buckets: dict = defaultdict(lambda: {"predicted_sum": 0.0, "wins": 0, "count": 0})
 
-    for exp_a, outcome, act_a in filtered:
+    for exp_a, outcome, act_a, _date in filtered:
         # Brier score uses binary outcome: did the predicted favourite win?
         brier_sum += (exp_a - outcome) ** 2
 
@@ -233,6 +237,8 @@ def compute_metrics(rows: list) -> dict:
     # ── Spearman rank correlation: ELO rank vs empirical win-rate rank ────────
     spearman = compute_spearman(rows)
 
+    uncertainty = compute_uncertainty(filtered)
+
     return {
         "n_matches": n,
         "n_accuracy_matches": n_acc,
@@ -247,6 +253,54 @@ def compute_metrics(rows: list) -> dict:
         "spearman": spearman,
         "calibration": calibration,
         "arena_filter": ARENA_FILTER,
+        **uncertainty,
+    }
+
+
+def compute_uncertainty(filtered: list) -> dict:
+    """Bootstrap intervals and simple baselines for the evaluated matches.
+
+    filtered: list of (exp_a, outcome, act_a, date). Match days are resampled as a
+    whole when every row has a date; otherwise single matches are resampled.
+    """
+    probs = [f[0] for f in filtered]
+    outcomes = [f[1] for f in filtered]
+    dates = [f[3] for f in filtered]
+    clusters = dates if all(dates) else None
+
+    model_ll = log_losses(probs, outcomes)
+    model_bs = brier_losses(probs, outcomes)
+    decisive = [1.0 if (p > 0.5) == (y == 1) else 0.0
+                for p, y in zip(probs, outcomes) if abs(p - 0.5) > 1e-9]
+    decisive_clusters = (
+        [d for p, d in zip(probs, dates) if abs(p - 0.5) > 1e-9] if clusters else None)
+
+    ci = {
+        "log_loss": ci_dict(*bootstrap_mean_ci(model_ll, clusters)),
+        "brier_score": ci_dict(*bootstrap_mean_ci(model_bs, clusters)),
+    }
+    if decisive:
+        ci["accuracy"] = ci_dict(*bootstrap_mean_ci(decisive, decisive_clusters))
+
+    baselines = {}
+    for name, base in (
+        ("constant_0_5", constant_baseline(len(probs))),
+        ("side_a_rate", side_rate_baseline(outcomes)),
+    ):
+        base_ll = log_losses(base, outcomes)
+        diff = paired_difference_ci(model_ll, base_ll, clusters=clusters)
+        baselines[name] = {
+            "log_loss": round(sum(base_ll) / len(base_ll), 4),
+            "brier_score": round(sum(brier_losses(base, outcomes)) / len(outcomes), 4),
+            # model minus baseline: negative = model is better
+            "log_loss_diff": ci_dict(*diff),
+            "verdict": verdict(diff[1], diff[2]),
+        }
+    return {
+        "ci_level": 0.95,
+        "ci_resampling": "match_days" if clusters else "matches",
+        "ci": ci,
+        "baselines": baselines,
     }
 
 
@@ -275,6 +329,16 @@ def main() -> None:
           f"skill {metrics['brier_skill']:+.2%})")
     print(f"  Log Loss           : {metrics['log_loss']:.4f}  "
           f"(baseline {metrics['log_loss_baseline']:.4f})")
+    ci = metrics.get("ci", {})
+    if ci:
+        print(f"  95% CI (resampling {metrics['ci_resampling']}):")
+        for key, label in (("accuracy", "Accuracy"), ("log_loss", "Log Loss")):
+            if key in ci:
+                print(f"    {label:<10} {ci[key]['value']:.4f}  [{ci[key]['ci_low']:.4f}, {ci[key]['ci_high']:.4f}]")
+        for name, b in metrics["baselines"].items():
+            d = b["log_loss_diff"]
+            print(f"    vs {name:<13} Δ log loss {d['value']:+.4f}  "
+                  f"[{d['ci_low']:+.4f}, {d['ci_high']:+.4f}]  → {b['verdict']}")
     if metrics.get("margin_rmse") is not None:
         print(f"  Margin RMSE        : {metrics['margin_rmse']:.4f}  "
               f"(RMSE of E vs actual margin score S)")

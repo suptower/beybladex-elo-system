@@ -152,11 +152,11 @@ function filterAndRenderMatrix() {
             case 'elo':
                 return (b.elo || 0) - (a.elo || 0);
             case 'matches':
-                const aMatches = Object.values(matchupData.matrix[a.name] || {})
+                { const aMatches = Object.values(matchupData.matrix[a.name] || {})
                     .reduce((sum, m) => sum + m.matches, 0);
                 const bMatches = Object.values(matchupData.matrix[b.name] || {})
                     .reduce((sum, m) => sum + m.matches, 0);
-                return bMatches - aMatches;
+                return bMatches - aMatches; }
             case 'name':
             default:
                 return a.name.localeCompare(b.name);

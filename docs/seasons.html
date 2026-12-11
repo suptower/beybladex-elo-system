@@ -6,6 +6,8 @@
     <title>Seasonal Leagues - BeybladeX ELO System</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="bey-hover-card.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Seasonal Leagues</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -42,7 +38,7 @@
 <main id="main-content">
     <div class="container">
         <div class="header-section">
-            <h1>🏆 Seasonal League Archive</h1>
+            <h1>Seasonal League Archive</h1>
             <p class="subtitle">Tiered Seasonal Competition History</p>
         </div>
 
@@ -56,7 +52,7 @@
             </p>
             <p style="margin-top:1rem;">
                 <a href="ruleset-archive.html" class="season-details-btn" style="display:inline-block;">
-                    📜 View Ruleset Archive & History &rarr;
+                     View Ruleset Archive & History &rarr;
                 </a>
                 <span style="color:var(--text-light);font-size:0.9rem;margin-left:0.75rem;">
                     See the full per-season ruleset breakdown and a changelog of every format change.
@@ -90,9 +86,7 @@
         </div>
 
         <div id="alltime-standings-container" style="display: none;">
-            <h2 class="collapsible-header collapsed section-header" data-section-id="alltime-content" onclick="toggleAlltimeSection()">
-                <span class="section-toggle-icon">▶</span>
-                📈 All Time Standings
+            <h2 class="collapsible-header collapsed section-header" data-section-id="alltime-content" onclick="toggleAlltimeSection()"><span class="section-toggle-icon">▶</span> All Time Standings
             </h2>
             <div id="alltime-content" class="collapsible-content collapsed">
                 <p class="subtitle" style="margin: 0.5rem 0 1rem;">Aggregated stats for every Bey that has competed across all seasons and tiers. Click a column header to sort.</p>
@@ -139,7 +133,7 @@
             <h3>Competition Format</h3>
             <div class="format-grid">
                 <div class="format-card">
-                    <h4>🎯 League Matches</h4>
+                    <h4>League Matches</h4>
                     <ul>
                         <li>Single round-robin within each tier</li>
                         <li>7 matches per Bey</li>
@@ -148,7 +142,7 @@
                     </ul>
                 </div>
                 <div class="format-card">
-                    <h4>↕️ Promotion & Relegation</h4>
+                    <h4>↕Promotion & Relegation</h4>
                     <ul>
                         <li>T1: Rank 8 relegated; Rank 7 playoff</li>
                         <li>T2: Rank 1 promoted; Ranks 7–8 relegated; Rank 2 &amp; 6 playoff</li>
@@ -157,7 +151,7 @@
                     </ul>
                 </div>
                 <div class="format-card">
-                    <h4>🏆 Season Cup</h4>
+                    <h4>Season Cup</h4>
                     <ul>
                         <li>Top 4 from Tier I</li>
                         <li>Top 2 from Tier II</li>
@@ -167,7 +161,7 @@
                     </ul>
                 </div>
                 <div class="format-card">
-                    <h4>📊 League Table Ranking</h4>
+                    <h4>League Table Ranking</h4>
                     <ol>
                         <li>Season Points</li>
                         <li>Point Difference</li>

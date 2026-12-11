@@ -185,21 +185,21 @@ function updateSummaryCards() {
         
         container.innerHTML = `
             <div class="summary-card">
-                <div class="summary-icon">🏆</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${topGiantKiller.Bey}</div>
                     <div class="summary-label">Top Giant Killer (Score: ${topGiantKiller.GiantKillerScore})</div>
                 </div>
             </div>
             <div class="summary-card">
-                <div class="summary-icon">⚡</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${totalUpsetWins}</div>
                     <div class="summary-label">Total Upset Wins</div>
                 </div>
             </div>
             <div class="summary-card">
-                <div class="summary-icon">📊</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${avgGKScore}</div>
                     <div class="summary-label">Average GK Score</div>
@@ -214,21 +214,21 @@ function updateSummaryCards() {
         
         container.innerHTML = `
             <div class="summary-card">
-                <div class="summary-icon">💥</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${biggestUpset.Winner} vs ${biggestUpset.Loser}</div>
                     <div class="summary-label">Biggest Upset (${biggestUpset.ELODifference} ELO diff)</div>
                 </div>
             </div>
             <div class="summary-card">
-                <div class="summary-icon">🎯</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${totalUpsets}</div>
                     <div class="summary-label">Total Upsets Recorded</div>
                 </div>
             </div>
             <div class="summary-card">
-                <div class="summary-icon">📈</div>
+                <div class="summary-icon"></div>
                 <div class="summary-content">
                     <div class="summary-value">${avgMagnitude}</div>
                     <div class="summary-label">Average ELO Difference</div>

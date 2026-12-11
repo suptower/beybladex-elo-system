@@ -6,6 +6,8 @@
     <title>Random Bey Draw - Beyblade X ELO</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="random-draw.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Random Bey Draw</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -42,7 +38,7 @@
 <main id="main-content">
     <!-- Hero Section -->
     <section class="random-draw-hero">
-        <h2>🎲 Random Bey Draw / Tournament Seeding</h2>
+        <h2>Random Bey Draw / Tournament Seeding</h2>
         <p class="random-draw-description">
             Randomly select Beys from the leaderboard for tournament seeding and quick event setup.
             Choose from multiple draw algorithms to create balanced or chaotic brackets.
@@ -88,15 +84,15 @@
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-            <button id="drawButton" class="btn btn-primary">🎲 Draw Beys</button>
-            <button id="clearButton" class="btn btn-secondary">🔄 Clear Results</button>
+            <button id="drawButton" class="btn btn-primary">Draw Beys</button>
+            <button id="clearButton" class="btn btn-secondary">Clear Results</button>
         </div>
     </section>
 
     <!-- Results Section -->
     <section class="random-draw-results" id="resultsSection" style="display: none;">
         <div class="results-header">
-            <h3>📋 Selected Beys</h3>
+            <h3>Selected Beys</h3>
             <div class="results-info">
                 <span id="resultsCount">0 Beys Selected</span>
                 <span class="separator">•</span>
@@ -126,38 +122,38 @@
 
         <!-- Export Options -->
         <div class="export-options">
-            <button id="exportListButton" class="btn btn-secondary">📋 Copy List</button>
-            <button id="exportCSVButton" class="btn btn-secondary">💾 Export CSV</button>
-            <button id="exportJSONButton" class="btn btn-secondary">📄 Export JSON</button>
+            <button id="exportListButton" class="btn btn-secondary">Copy List</button>
+            <button id="exportCSVButton" class="btn btn-secondary">Export CSV</button>
+            <button id="exportJSONButton" class="btn btn-secondary">Export JSON</button>
         </div>
     </section>
 
     <!-- Info Section -->
     <section class="random-draw-info">
-        <h3>📖 Algorithm Descriptions</h3>
+        <h3>Algorithm Descriptions</h3>
         <div class="algorithm-cards">
             <div class="algorithm-card">
-                <h4>🎲 Pure Random</h4>
+                <h4>Pure Random</h4>
                 <p>Uniform random selection from all Beys. No constraints. Ideal for chaos tournaments or casual play.</p>
             </div>
             <div class="algorithm-card">
-                <h4>📊 Ranking Bucket Balanced</h4>
+                <h4>Ranking Bucket Balanced</h4>
                 <p>Splits leaderboard into ranking ranges (Top, Mid, Bottom) and draws roughly equal numbers from each. Creates fairer brackets.</p>
             </div>
             <div class="algorithm-card">
-                <h4>⚖️ Weighted by Elo</h4>
+                <h4>Weighted by Elo</h4>
                 <p>Higher Elo = higher selection probability. Strong Beys appear more often, but surprises still possible.</p>
             </div>
             <div class="algorithm-card">
-                <h4>🎯 Type-Based Distribution</h4>
+                <h4>Type-Based Distribution</h4>
                 <p>Ensures balanced mix of Attack, Defense, Stamina, and Balance types. Prevents type-heavy tournaments.</p>
             </div>
             <div class="algorithm-card">
-                <h4>🎭 Archetype-Based Distribution</h4>
+                <h4>Archetype-Based Distribution</h4>
                 <p>Ensures diversity across playstyles and archetypes. Uses RPG stats for variety.</p>
             </div>
             <div class="algorithm-card">
-                <h4>⚙️ Custom Constraints</h4>
+                <h4>Custom Constraints</h4>
                 <p>Advanced filtering with min/max Elo ranges, include/exclude lists, and custom rules.</p>
             </div>
         </div>

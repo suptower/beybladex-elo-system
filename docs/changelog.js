@@ -8,20 +8,20 @@ let filteredCommits = [];
 
 // Category emoji mapping
 const categoryEmojis = {
-    'Feature': '✨',
-    'Fix': '🐛',
-    'Balance': '⚖️',
-    'UI': '🎨',
-    'Documentation': '📝',
-    'Performance': '⚡',
-    'Refactor': '♻️',
-    'Data': '📊',
-    'Test': '✅',
-    'Build': '🔧',
-    'CI': '🤖',
-    'Style': '💄',
-    'Chore': '🔨',
-    'Other': '📦'
+    'Feature': '',
+    'Fix': '',
+    'Balance': '',
+    'UI': '',
+    'Documentation': '',
+    'Performance': '',
+    'Refactor': '',
+    'Data': '',
+    'Test': '',
+    'Build': '',
+    'CI': '',
+    'Style': '',
+    'Chore': '',
+    'Other': ''
 };
 
 /**
@@ -92,22 +92,20 @@ function createCommitEntry(commit) {
         month: 'short',
         day: 'numeric'
     });
-
-    const emoji = categoryEmojis[commit.category] || '📦';
     
     return `
         <div class="commit-entry" data-category="${commit.category}">
             <div class="commit-header">
                 <div class="commit-message">${escapeHtml(commit.message)}</div>
-                <div class="commit-category">${emoji} ${commit.category}</div>
+                <div class="commit-category">${commit.category}</div>
             </div>
             <div class="commit-meta">
                 <div class="commit-date">
-                    <span>📅</span>
+                    
                     <span>${formattedDate}</span>
                 </div>
                 <div class="commit-author">
-                    <span>👤</span>
+                    
                     <span>${escapeHtml(commit.author)}</span>
                 </div>
                 <div class="commit-hash">
@@ -178,7 +176,7 @@ function showError(message) {
             background: var(--card);
             border-radius: var(--radius);
         ">
-            <p style="font-size: 1.2rem; margin-bottom: 1rem;">⚠️ ${message}</p>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">${message}</p>
         </div>
     `;
 }

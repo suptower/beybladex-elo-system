@@ -178,3 +178,21 @@ class TestStatisticalAccuracy:
         # Both should equal the single value
         assert avg == 1000.0
         assert median == 1000.0
+
+
+class TestPlotCache:
+    def test_unchanged_data_is_skipped_and_changed_data_rerendered(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("BEYX_PLOT_CACHE", str(tmp_path / "cache"))
+        monkeypatch.delenv("BEYX_PLOT_FORCE", raising=False)
+        out = tmp_path / "out"
+        (out / "dark").mkdir(parents=True)
+        df = pd.DataFrame({"Bey": ["A"] * 4, "MatchIndex": [1, 2, 3, 4], "ELO": [1000, 1010, 1005, 1020]})
+        gen_plots.plot_elo_single(df.copy(), str(out), dark_mode=True)
+        png = out / "dark" / "A_dark.png"
+        assert png.exists()
+        first = png.stat().st_mtime_ns
+        gen_plots.plot_elo_single(df.copy(), str(out), dark_mode=True)
+        assert png.stat().st_mtime_ns == first  # uebersprungen
+        df.loc[0, "ELO"] = 1100
+        gen_plots.plot_elo_single(df.copy(), str(out), dark_mode=True)
+        assert png.stat().st_mtime_ns != first  # neu gerendert

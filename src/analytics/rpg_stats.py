@@ -115,21 +115,21 @@ ARCHETYPE_DEFINITIONS = {
         "name": "Glass Cannon",
         "description": "Very high Attack, low Defense & low Burst Resistance",
         "category": "offense",
-        "icon": "💥",
+        "icon": "",
         "color": "#ef4444",  # Red
     },
     "berserker": {
         "name": "Berserker",
         "description": "High Attack + high volatility, KO-heavy style",
         "category": "offense",
-        "icon": "⚔️",
+        "icon": "",
         "color": "#dc2626",  # Dark red
     },
     "chaser": {
         "name": "Chaser",
         "description": "Fast, Pocket/Extreme-focused finish bias",
         "category": "offense",
-        "icon": "🎯",
+        "icon": "",
         "color": "#f97316",  # Orange
     },
     # Defense-focused archetypes
@@ -137,14 +137,14 @@ ARCHETYPE_DEFINITIONS = {
         "name": "Iron Wall",
         "description": "Extremely high Defense, high Burst Resistance, low volatility",
         "category": "defense",
-        "icon": "🛡️",
+        "icon": "",
         "color": "#3b82f6",  # Blue
     },
     "counter_shield": {
         "name": "Counter Shield",
         "description": "Defensive tendencies but with strong reversal potential",
         "category": "defense",
-        "icon": "🔄",
+        "icon": "",
         "color": "#6366f1",  # Indigo
     },
     # Stamina-focused archetypes
@@ -152,14 +152,14 @@ ARCHETYPE_DEFINITIONS = {
         "name": "Endurance Core",
         "description": "Stable, low volatility, high Spin Finish bias",
         "category": "stamina",
-        "icon": "💪",
+        "icon": "",
         "color": "#10b981",  # Teal/Emerald
     },
     "spin_tank": {
         "name": "Spin Tank",
         "description": "High stamina + high defense, wins long rounds consistently",
         "category": "stamina",
-        "icon": "🔋",
+        "icon": "",
         "color": "#14b8a6",  # Teal
     },
     # Balance/Control archetypes
@@ -167,21 +167,21 @@ ARCHETYPE_DEFINITIONS = {
         "name": "Tempo Controller",
         "description": "High Control, stable flow, consistency-focused",
         "category": "control",
-        "icon": "🎼",
+        "icon": "",
         "color": "#f59e0b",  # Amber
     },
     "adaptive_fighter": {
         "name": "Adaptive Fighter",
         "description": "Moderate in all stats, excels in matchup spread",
         "category": "balance",
-        "icon": "⚡",
+        "icon": "",
         "color": "#8b5cf6",  # Violet
     },
     "meta_anchor": {
         "name": "Meta Anchor",
         "description": "Above-average Meta Impact despite mixed stat profile",
         "category": "balance",
-        "icon": "⭐",
+        "icon": "",
         "color": "#eab308",  # Yellow
     },
     # Fallback
@@ -189,7 +189,7 @@ ARCHETYPE_DEFINITIONS = {
         "name": "Unknown",
         "description": "Insufficient data or no clear archetype match",
         "category": "unknown",
-        "icon": "❓",
+        "icon": "",
         "color": "#6b7280",  # Gray
     },
 }
@@ -617,7 +617,6 @@ def load_advanced_leaderboard() -> dict[str, dict[str, Any]]:
             leaderboard[row["Bey"]] = {
                 "rank": int(row["Platz"]),
                 "elo": int(row["ELO"]),
-                "power_index": float(row["PowerIndex"]),
                 "matches": int(row["Matches"]),
                 "wins": int(row["Wins"]),
                 "losses": int(row["Losses"]),
@@ -1090,10 +1089,10 @@ def calculate_meta_impact_metrics(
     """
     metrics: dict[str, dict] = {}
 
-    # Get top 5 beys by power index
+    # Get top 5 beys by ELO
     sorted_beys = sorted(
         [b for b in all_beys if b in advanced_lb],
-        key=lambda b: advanced_lb[b].get("power_index", 0),
+        key=lambda b: advanced_lb[b]["elo"],
         reverse=True
     )
     top5_beys = set(sorted_beys[:5])

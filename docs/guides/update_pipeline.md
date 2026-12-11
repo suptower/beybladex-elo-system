@@ -28,7 +28,7 @@ The pipeline is organized into four main stages that run in order:
 | Script | Description | Output Files |
 |--------|-------------|--------------|
 | `beyblade_elo.py` | ELO calculations for all matches | `leaderboard.csv`, `elo_history.csv`, `elo_timeseries.csv`, `position_timeseries.csv` |
-| `advanced_stats.py` | Power Index and extended statistics | `advanced_leaderboard.csv` |
+| `advanced_stats.py` | Extended statistics (volatility, ELO trend, credibility) | `advanced_leaderboard.csv` |
 
 ### Stage 2: Analysis Modules
 

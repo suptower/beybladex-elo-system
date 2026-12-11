@@ -12,7 +12,8 @@ Season Cup Structure:
   * Top 4 from Tier I
   * Top 2 from Tier II
   * Top 1 from Tier III
-  * Top 1 from Tier IV
+  * Top 1 from Tier IV (Seasons 2-3)
+  * Season 4+: no Tier IV, the Challenge League winner takes the 8th slot
 - Double-elimination format
 - All matches tagged as match_type='season_cup'
 
@@ -49,24 +50,56 @@ TIER_QUALIFICATION = {
 DEFAULT_DATA_DIR = SEASON_DIR
 
 
-def get_qualified_beys(league_tables: Dict[int, List[Dict]]) -> List[Dict]:
+def get_challenge_league_winner(challenge_league: Optional[Dict]) -> Optional[str]:
     """
-    Determine which beys qualify for the Season Cup based on league standings.
+    Return the Challenge League winner (rank 1 of the Final Swiss), or None
+    while the Final Swiss has not been played.
 
-    Qualification:
-    - Tier I: Top 4
-    - Tier II: Top 3
-    - Tier III: Top 1
+    Args:
+        challenge_league: Challenge League result as returned by
+            process_challenge_league (needs the 'final_swiss' table)
+    """
+    table = (challenge_league or {}).get("final_swiss") or []
+    if table and table[0].get("matches", 0) > 0:
+        return table[0]["bey"]
+    return None
+
+
+def get_qualified_beys(
+    league_tables: Dict[int, List[Dict]],
+    season_id: Optional[str] = None,
+    challenge_league_winner: Optional[str] = None,
+) -> List[Dict]:
+    """
+    Determine which beys qualify for the Season Cup based on final standings.
+
+    Qualification (default, Seasons 2-3): Tier I top 4, Tier II top 2,
+    Tier III top 1, Tier IV top 1.
+    Season 4+ (when the season format defines a 'season_cup' entry):
+    Tier I top 4, Tier II top 2, Tier III top 1 and the Challenge League
+    winner as the last seed.
 
     Args:
         league_tables: Dictionary mapping tier number to league table
+        season_id: Season identifier; selects the qualification slots from
+            the season format (None keeps the Season 2-3 slots)
+        challenge_league_winner: Winner of the Challenge League (Season 4+)
 
     Returns:
         List of qualified bey dictionaries with tier and position info
     """
+    slots_by_tier = TIER_QUALIFICATION
+    challenge_league_slots = 0
+    if season_id is not None:
+        from src.season.season_manager import get_season_format
+        cup_format = get_season_format(season_id).get("season_cup")
+        if cup_format:
+            slots_by_tier = cup_format["tier_slots"]
+            challenge_league_slots = cup_format.get("challenge_league_slots", 0)
+
     qualified = []
 
-    for tier, slots in TIER_QUALIFICATION.items():
+    for tier, slots in slots_by_tier.items():
         table = league_tables.get(tier, [])
 
         # Take top N from this tier
@@ -78,6 +111,16 @@ def get_qualified_beys(league_tables: Dict[int, List[Dict]]) -> List[Dict]:
                 "seed": len(qualified) + 1,
                 "elo": table[i].get("elo", 0)
             })
+
+    if challenge_league_slots and challenge_league_winner:
+        qualified.append({
+            "bey": challenge_league_winner,
+            "tier": None,
+            "source": "challenge_league",
+            "position": 1,
+            "seed": len(qualified) + 1,
+            "elo": 0
+        })
 
     return qualified
 
@@ -95,6 +138,7 @@ def generate_double_elimination_bracket(qualified_beys: List[Dict]) -> Dict:
     1-4: Tier I (1st, 2nd, 3rd, 4th)
     5-7: Tier II (1st, 2nd, 3rd)
     8: Tier III (1st)
+    (Season 4: 5-6 Tier II, 7 Tier III, 8 Challenge League winner)
 
     Args:
         qualified_beys: List of 8 qualified beys with seed info

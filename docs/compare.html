@@ -6,6 +6,8 @@
     <title>Compare Beys - suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Compare Beys</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -41,18 +37,16 @@
 <main class="compare-page" id="main-content">
     <!-- View Toggle -->
     <div class="compare-view-toggle">
-        <button class="view-btn active" id="tableViewBtn" onclick="showView('table')">
-            📊 Stats Table
+        <button class="view-btn active" id="tableViewBtn" onclick="showView('table')">Stats Table
         </button>
-        <button class="view-btn" id="compareViewBtn" onclick="showView('compare')">
-            ⚔️ Compare Beys
+        <button class="view-btn" id="compareViewBtn" onclick="showView('compare')">Compare Beys
         </button>
     </div>
 
     <!-- Stats Table View -->
     <section id="tableView" class="compare-section">
         <div class="section-header">
-            <h2>📊 RPG Stats Overview</h2>
+            <h2>RPG Stats Overview</h2>
             <p>View and sort all Beyblade stats in one place</p>
         </div>
         
@@ -64,8 +58,7 @@
         
         <!-- Mobile sort controls -->
         <div class="mobile-sort-controls" id="mobileSortControls">
-            <button class="sort-button" id="mobileSortButton">
-                <span class="sort-icon">⇅</span>
+            <button class="sort-button" id="mobileSortButton"><span class="sort-icon">⇅</span>
                 <span class="sort-label">Sort by: <span id="currentSortLabel">Rank</span></span>
             </button>
         </div>
@@ -78,11 +71,11 @@
                         <th class="sortable" data-sort="rank">Rank</th>
                         <th class="sortable" data-sort="name">Bey</th>
                         <th class="sortable" data-sort="elo">ELO</th>
-                        <th class="sortable stat-attack" data-sort="attack">⚔️ ATK</th>
-                        <th class="sortable stat-defense" data-sort="defense">🛡️ DEF</th>
-                        <th class="sortable stat-stamina" data-sort="stamina">💪 STA</th>
-                        <th class="sortable stat-control" data-sort="control">🎯 CTR</th>
-                        <th class="sortable stat-meta" data-sort="meta_impact">⭐ META</th>
+                        <th class="sortable stat-attack" data-sort="attack">ATK</th>
+                        <th class="sortable stat-defense" data-sort="defense">DEF</th>
+                        <th class="sortable stat-stamina" data-sort="stamina">STA</th>
+                        <th class="sortable stat-control" data-sort="control">CTR</th>
+                        <th class="sortable stat-meta" data-sort="meta_impact">META</th>
                         <th class="sortable" data-sort="total">Total</th>
                         <th>Actions</th>
                     </tr>
@@ -113,7 +106,7 @@
     <!-- Compare View -->
     <section id="compareView" class="compare-section" style="display: none;">
         <div class="section-header">
-            <h2>⚔️ Compare Beyblades</h2>
+            <h2>Compare Beyblades</h2>
             <p>Select up to 4 beys to compare side-by-side</p>
         </div>
         
@@ -129,7 +122,7 @@
         </div>
         
         <div class="compare-chart-section" id="compareChartSection" style="display: none;">
-            <h3>📈 Stats Comparison Chart</h3>
+            <h3>Stats Comparison Chart</h3>
             <div class="compare-radar-container">
                 <canvas id="compareRadarChart"></canvas>
             </div>
@@ -137,7 +130,7 @@
         
         <!-- Stat Battle Summary -->
         <div class="compare-battle-section" id="compareBattleSection" style="display: none;">
-            <h3>⚔️ Stat Battle Summary</h3>
+            <h3>Stat Battle Summary</h3>
             <div class="stat-battle-grid" id="statBattleGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -145,7 +138,7 @@
         
         <!-- Leaderboard Stats Comparison -->
         <div class="compare-leaderboard-section" id="compareLeaderboardSection" style="display: none;">
-            <h3>🏆 Leaderboard Stats</h3>
+            <h3>Leaderboard Stats</h3>
             <div class="leaderboard-stats-grid" id="leaderboardStatsGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -153,7 +146,7 @@
         
         <!-- Advanced Stats Comparison -->
         <div class="compare-advanced-section" id="compareAdvancedSection" style="display: none;">
-            <h3>📊 Advanced Stats</h3>
+            <h3>Advanced Stats</h3>
             <div class="advanced-stats-grid" id="advancedStatsGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -161,7 +154,7 @@
         
         <!-- Finish Type Distribution -->
         <div class="compare-finish-section" id="compareFinishSection" style="display: none;">
-            <h3>💥 Finish Type Distribution</h3>
+            <h3>Finish Type Distribution</h3>
             <div class="finish-comparison-grid" id="finishComparisonGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -169,7 +162,7 @@
         
         <!-- Archetype Comparison -->
         <div class="compare-archetype-section" id="compareArchetypeSection" style="display: none;">
-            <h3>🎭 Archetype Comparison</h3>
+            <h3>Archetype Comparison</h3>
             <div class="archetype-comparison-grid" id="archetypeComparisonGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -177,7 +170,7 @@
         
         <!-- Head-to-Head Matchup History -->
         <div class="compare-h2h-section" id="compareH2HSection" style="display: none;">
-            <h3>📊 Head-to-Head History</h3>
+            <h3>Head-to-Head History</h3>
             <div class="h2h-grid" id="h2hGrid">
                 <!-- Populated by JavaScript -->
             </div>
@@ -388,8 +381,7 @@ function renderStatsTable() {
             <td class="actions-cell">
                 <button class="add-compare-btn ${selectedBeys.includes(bey.name) ? 'selected' : ''}" 
                         onclick="toggleComparison('${escapeHtml(bey.name)}')"
-                        title="${selectedBeys.includes(bey.name) ? 'Remove from comparison' : 'Add to comparison'}">
-                    ${selectedBeys.includes(bey.name) ? '✓' : '+'}
+                        title="${selectedBeys.includes(bey.name) ? 'Remove from comparison' : 'Add to comparison'}">${selectedBeys.includes(bey.name) ? '' : '+'}
                 </button>
             </td>
         </tr>
@@ -541,8 +533,7 @@ function renderCompareCards() {
         return `
             <div class="compare-card" style="border-top-color: ${color.border}">
                 <div class="compare-card-header">
-                    <h3>
-                        <a href="bey.html?name=${encodeURIComponent(name)}">${escapeHtml(name)}</a>
+                    <h3><a href="bey.html?name=${encodeURIComponent(name)}">${escapeHtml(name)}</a>
                     </h3>
                     <div class="compare-card-rank">
                         <span class="rank-badge">#${bey.leaderboard?.rank || '-'}</span>
@@ -554,11 +545,11 @@ function renderCompareCards() {
                 </div>
                 
                 <div class="compare-stats-grid">
-                    ${renderStatBar('attack', '⚔️ Attack', bey.stats.attack, bey.sub_metrics.attack)}
-                    ${renderStatBar('defense', '🛡️ Defense', bey.stats.defense, bey.sub_metrics.defense)}
-                    ${renderStatBar('stamina', '💪 Stamina', bey.stats.stamina, bey.sub_metrics.stamina)}
-                    ${renderStatBar('control', '🎯 Control', bey.stats.control, bey.sub_metrics.control)}
-                    ${renderStatBar('meta_impact', '⭐ Meta', bey.stats.meta_impact, bey.sub_metrics.meta_impact)}
+                    ${renderStatBar('attack', 'Attack', bey.stats.attack, bey.sub_metrics.attack)}
+                    ${renderStatBar('defense', 'Defense', bey.stats.defense, bey.sub_metrics.defense)}
+                    ${renderStatBar('stamina', 'Stamina', bey.stats.stamina, bey.sub_metrics.stamina)}
+                    ${renderStatBar('control', 'Control', bey.stats.control, bey.sub_metrics.control)}
+                    ${renderStatBar('meta_impact', 'Meta', bey.stats.meta_impact, bey.sub_metrics.meta_impact)}
                 </div>
                 
                 <div class="compare-total">
@@ -735,11 +726,11 @@ function renderStatBattle() {
     
     const stats = ['attack', 'defense', 'stamina', 'control', 'meta_impact'];
     const statLabels = {
-        attack: '⚔️ Attack',
-        defense: '🛡️ Defense',
-        stamina: '💪 Stamina',
-        control: '🎯 Control',
-        meta_impact: '⭐ Meta Impact'
+        attack: 'Attack',
+        defense: 'Defense',
+        stamina: 'Stamina',
+        control: 'Control',
+        meta_impact: 'Meta Impact'
     };
     
     container.innerHTML = stats.map(stat => {
@@ -788,14 +779,13 @@ function renderLeaderboardStats() {
     if (!container || selectedBeys.length < 2) return;
     
     const statsToCompare = [
-        { key: 'Winrate', label: '🏆 Winrate', format: 'string', higherBetter: true },
-        { key: 'Matches', label: '🎮 Matches', format: 'number', higherBetter: true },
-        { key: 'Wins', label: '✅ Wins', format: 'number', higherBetter: true },
-        { key: 'Losses', label: '❌ Losses', format: 'number', higherBetter: false },
-        { key: 'PointsFor', label: '📈 Points Scored', format: 'number', higherBetter: true },
-        { key: 'PointsAgainst', label: '📉 Points Against', format: 'number', higherBetter: false },
-        { key: 'AvgPointDiff', label: '⚖️ Avg Point Diff', format: 'decimal', higherBetter: true },
-        { key: 'PowerIndex', label: '💪 Power Index', format: 'decimal', higherBetter: true }
+        { key: 'Winrate', label: 'Winrate', format: 'string', higherBetter: true },
+        { key: 'Matches', label: 'Matches', format: 'number', higherBetter: true },
+        { key: 'Wins', label: 'Wins', format: 'number', higherBetter: true },
+        { key: 'Losses', label: 'Losses', format: 'number', higherBetter: false },
+        { key: 'PointsFor', label: 'Points Scored', format: 'number', higherBetter: true },
+        { key: 'PointsAgainst', label: 'Points Against', format: 'number', higherBetter: false },
+        { key: 'AvgPointDiff', label: 'Avg Point Diff', format: 'decimal', higherBetter: true }
     ];
     
     container.innerHTML = statsToCompare.map(stat => {
@@ -857,13 +847,13 @@ function renderAdvancedStats() {
     if (!container || selectedBeys.length < 2) return;
     
     const advancedStatsToCompare = [
-        { key: 'Volatility', label: '📊 Volatility', format: 'decimal', higherBetter: false, desc: 'Lower is more consistent' },
-        { key: 'AvgΔELO', label: '📈 Avg ELO Change', format: 'decimal', higherBetter: true },
-        { key: 'MaxΔELO', label: '🔺 Max ELO Gain', format: 'decimal', higherBetter: true },
-        { key: 'MinΔELO', label: '🔻 Max ELO Loss', format: 'decimal', higherBetter: true },
-        { key: 'UpsetWins', label: '🎯 Upset Wins', format: 'number', higherBetter: true },
-        { key: 'UpsetLosses', label: '💥 Upset Losses', format: 'number', higherBetter: false },
-        { key: 'ELOTrend', label: '📉 ELO Trend', format: 'decimal', higherBetter: true }
+        { key: 'Volatility', label: 'Volatility', format: 'decimal', higherBetter: false, desc: 'Lower is more consistent' },
+        { key: 'AvgΔELO', label: 'Avg ELO Change', format: 'decimal', higherBetter: true },
+        { key: 'MaxΔELO', label: 'Max ELO Gain', format: 'decimal', higherBetter: true },
+        { key: 'MinΔELO', label: 'Max ELO Loss', format: 'decimal', higherBetter: true },
+        { key: 'UpsetWins', label: 'Upset Wins', format: 'number', higherBetter: true },
+        { key: 'UpsetLosses', label: 'Upset Losses', format: 'number', higherBetter: false },
+        { key: 'ELOTrend', label: 'ELO Trend', format: 'decimal', higherBetter: true }
     ];
     
     container.innerHTML = advancedStatsToCompare.map(stat => {
@@ -928,10 +918,10 @@ function renderFinishComparison() {
     if (!container || selectedBeys.length < 2) return;
     
     const finishTypes = [
-        { key: 'burst_finish_rate', label: 'Burst', icon: '💥', attackKey: 'burst_finish_rate' },
-        { key: 'pocket_finish_rate', label: 'Pocket', icon: '🎯', attackKey: 'pocket_finish_rate' },
-        { key: 'extreme_finish_rate', label: 'Extreme', icon: '⚡', attackKey: 'extreme_finish_rate' },
-        { key: 'spin_finish_win_rate', label: 'Spin', icon: '🌀', staminaKey: 'spin_finish_win_rate' }
+        { key: 'burst_finish_rate', label: 'Burst', icon: '', attackKey: 'burst_finish_rate' },
+        { key: 'pocket_finish_rate', label: 'Pocket', icon: '', attackKey: 'pocket_finish_rate' },
+        { key: 'extreme_finish_rate', label: 'Extreme', icon: '', attackKey: 'extreme_finish_rate' },
+        { key: 'spin_finish_win_rate', label: 'Spin', icon: '', staminaKey: 'spin_finish_win_rate' }
     ];
     
     container.innerHTML = finishTypes.map(finish => {
@@ -985,16 +975,16 @@ function renderArchetypeComparison() {
     if (!container || selectedBeys.length < 2) return;
     
     const typeDescriptions = {
-        'Attack': { emoji: '⚔️', desc: 'High burst potential, aggressive playstyle', strengths: ['Burst finishes', 'Opening dominance'], weaknesses: ['Stamina', 'Consistency'] },
-        'Defense': { emoji: '🛡️', desc: 'High survival, defensive playstyle', strengths: ['Burst resistance', 'Pocket resistance'], weaknesses: ['Attack power', 'Speed'] },
-        'Stamina': { emoji: '🌀', desc: 'Long-lasting spin, outlast opponents', strengths: ['Spin finishes', 'Long rounds'], weaknesses: ['Burst potential', 'Early game'] },
-        'Balance': { emoji: '⚖️', desc: 'Versatile, no major weaknesses', strengths: ['Adaptability', 'Matchup flexibility'], weaknesses: ['No standout strength'] }
+        'Attack': { emoji: '', desc: 'High burst potential, aggressive playstyle', strengths: ['Burst finishes', 'Opening dominance'], weaknesses: ['Stamina', 'Consistency'] },
+        'Defense': { emoji: '', desc: 'High survival, defensive playstyle', strengths: ['Burst resistance', 'Pocket resistance'], weaknesses: ['Attack power', 'Speed'] },
+        'Stamina': { emoji: '', desc: 'Long-lasting spin, outlast opponents', strengths: ['Spin finishes', 'Long rounds'], weaknesses: ['Burst potential', 'Early game'] },
+        'Balance': { emoji: '', desc: 'Versatile, no major weaknesses', strengths: ['Adaptability', 'Matchup flexibility'], weaknesses: ['No standout strength'] }
     };
     
     container.innerHTML = selectedBeys.map((name, idx) => {
         const beyInfo = getBeyInfo(name);
         const type = beyInfo?.type || 'Unknown';
-        const typeInfo = typeDescriptions[type] || { emoji: '❓', desc: 'Unknown type', strengths: [], weaknesses: [] };
+        const typeInfo = typeDescriptions[type] || { emoji: '', desc: 'Unknown type', strengths: [], weaknesses: [] };
         const color = beyColors[idx];
         const safeType = sanitizeClassName(type);
         
@@ -1010,13 +1000,13 @@ function renderArchetypeComparison() {
                 <p class="archetype-desc">${escapeHtml(typeInfo.desc)}</p>
                 <div class="archetype-traits">
                     <div class="archetype-strengths">
-                        <span class="traits-label">✅ Strengths</span>
+                        <span class="traits-label">Strengths</span>
                         <ul>
                             ${typeInfo.strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
                         </ul>
                     </div>
                     <div class="archetype-weaknesses">
-                        <span class="traits-label">⚠️ Weaknesses</span>
+                        <span class="traits-label">Weaknesses</span>
                         <ul>
                             ${typeInfo.weaknesses.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
                         </ul>
@@ -1210,23 +1200,23 @@ function renderStatsCards() {
                 </div>
                 <div class="lb-card-stats compare-stats">
                     <div class="lb-stat">
-                        <div class="lb-stat-label">⚔️ ATK</div>
+                        <div class="lb-stat-label">ATK</div>
                         <div class="lb-stat-value">${bey.attack.toFixed(1)}</div>
                     </div>
                     <div class="lb-stat">
-                        <div class="lb-stat-label">🛡️ DEF</div>
+                        <div class="lb-stat-label">DEF</div>
                         <div class="lb-stat-value">${bey.defense.toFixed(1)}</div>
                     </div>
                     <div class="lb-stat">
-                        <div class="lb-stat-label">💪 STA</div>
+                        <div class="lb-stat-label">STA</div>
                         <div class="lb-stat-value">${bey.stamina.toFixed(1)}</div>
                     </div>
                     <div class="lb-stat">
-                        <div class="lb-stat-label">🎯 CTR</div>
+                        <div class="lb-stat-label">CTR</div>
                         <div class="lb-stat-value">${bey.control.toFixed(1)}</div>
                     </div>
                     <div class="lb-stat">
-                        <div class="lb-stat-label">⭐ META</div>
+                        <div class="lb-stat-label">META</div>
                         <div class="lb-stat-value">${bey.meta_impact.toFixed(1)}</div>
                     </div>
                 </div>
@@ -1237,8 +1227,7 @@ function renderStatsCards() {
                     </div>
                     <button class="compare-add-btn ${isSelected ? 'selected' : ''}" 
                             onclick="toggleComparison('${escapeHtml(bey.name)}'); updateView();"
-                            title="${isSelected ? 'Remove from comparison' : 'Add to comparison'}">
-                        ${isSelected ? '✓' : '+'}
+                            title="${isSelected ? 'Remove from comparison' : 'Add to comparison'}">${isSelected ? '' : '+'}
                     </button>
                 </div>
             </div>

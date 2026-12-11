@@ -34,6 +34,7 @@ CONFIG_DIR = os.path.join(REPO_ROOT, "config")
 MATCHES_DIR = os.path.join(DATA_DIR, "matches")
 BEYS_DIR = os.path.join(DATA_DIR, "beys")
 ELO_DIR = os.path.join(DATA_DIR, "elo")
+GLICKO_DIR = os.path.join(DATA_DIR, "glicko")
 LEADERBOARD_DIR = os.path.join(DATA_DIR, "leaderboard")
 LEADERBOARD_SNAPSHOTS_DIR = os.path.join(DATA_DIR, "leaderboard_snapshots")
 ANALYTICS_DIR = os.path.join(DATA_DIR, "analytics")
@@ -88,6 +89,10 @@ ELO_METRICS_V1_JSON = os.path.join(ELO_DIR, "elo_metrics_v1.json")
 ELO_METRICS_V2_JSON = os.path.join(ELO_DIR, "elo_metrics_v2.json")
 PRIVATE_ELO_HISTORY_CSV = os.path.join(ELO_DIR, "private_elo_history.csv")
 PRIVATE_ELO_TIMESERIES_CSV = os.path.join(ELO_DIR, "private_elo_timeseries.csv")
+
+# Glicko-2 ranking (runs alongside ELO, see src/elo/glicko_rating.py)
+GLICKO_LEADERBOARD_CSV = os.path.join(GLICKO_DIR, "glicko_leaderboard.csv")
+GLICKO_HISTORY_CSV = os.path.join(GLICKO_DIR, "glicko_history.csv")
 
 # ---------------------------------------------------------------------------
 # Leaderboard files

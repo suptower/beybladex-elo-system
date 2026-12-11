@@ -41,6 +41,7 @@ env = os.environ.copy()
 env["PYTHONUTF8"] = "1"  # Ensure UTF-8 encoding for subprocesses
 
 plt.rcParams["figure.figsize"] = (10, 6)
+POSITION_PLOT_FIGSIZE = (6, 4.5)
 plt.rcParams["axes.grid"] = True
 
 # -------------------
@@ -172,13 +173,60 @@ def plot_elo_combined(df_ts, outdir, dark_mode=False):
     plt.grid(True, alpha=0.3)
     plt.legend(fontsize=7, ncol=3, loc="best")
     plt.tight_layout()
-    plt.savefig(combined_file, dpi=300)
+    plt.savefig(combined_file, dpi=COMBINED_PLOT_DPI)
     plt.close()
     print(f"Kombiniertes ELO-Diagramm gespeichert als {combined_file}")
 
 
+# -------------------
+# Performance: DPI + per-plot cache
+# -------------------
+PLOT_DPI = 140            # Anzeige auf der Seite ist <= ~1100 px breit
+COMBINED_PLOT_DPI = 200
+PLOT_CODE_VERSION = "2"   # bei Aenderungen am Plot-Code erhoehen -> Cache wird ungueltig
+
+
+def _cache_path(subdir, kind, bey, suffix):
+    import hashlib
+    root = os.environ.get("BEYX_PLOT_CACHE") or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "..", ".plot_cache")
+    key = hashlib.sha1(os.path.abspath(subdir).encode("utf-8")).hexdigest()[:10]
+    safe = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
+    return os.path.join(root, key, f"{kind}_{safe}{suffix}.hash")
+
+
+def _plot_fingerprint(group, dark_mode):
+    import hashlib
+    payload = group.to_csv(index=False) + f"|{dark_mode}|{PLOT_DPI}|{PLOT_CODE_VERSION}"
+    return hashlib.sha1(payload.encode("utf-8")).hexdigest()
+
+
+def plot_is_current(subdir, kind, bey, suffix, group, dark_mode, out_name):
+    """True, wenn PNG existiert und die Eingabedaten unveraendert sind."""
+    if os.environ.get("BEYX_PLOT_FORCE") == "1":
+        return False
+    path = _cache_path(subdir, kind, bey, suffix)
+    if not (os.path.exists(path) and os.path.exists(os.path.join(subdir, out_name))):
+        return False
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read().strip() == _plot_fingerprint(group, dark_mode)
+    except OSError:
+        return False
+
+
+def store_plot_fingerprint(subdir, kind, bey, suffix, group, dark_mode):
+    path = _cache_path(subdir, kind, bey, suffix)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(_plot_fingerprint(group, dark_mode))
+
+
 def _render_elo_single_plot(args):
     bey, group, subdir, suffix, dark_mode = args
+    safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
+    if plot_is_current(subdir, "elo", bey, suffix, group, dark_mode, f"{safe_name}{suffix}.png"):
+        return
     if dark_mode:
         configure_dark_mode()
     else:
@@ -242,8 +290,9 @@ def _render_elo_single_plot(args):
 
     safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
     out_path = os.path.join(subdir, f"{safe_name}{suffix}.png")
-    plt.savefig(out_path, dpi=200)
+    plt.savefig(out_path, dpi=PLOT_DPI)
     plt.close()
+    store_plot_fingerprint(subdir, "elo", bey, suffix, group, dark_mode)
 
 
 def plot_elo_single(df_ts, outdir, dark_mode=False):
@@ -270,6 +319,9 @@ def plot_elo_single(df_ts, outdir, dark_mode=False):
 def _render_kfactor_single_plot(args):
     bey, group, has_ema, subdir, suffix, dark_mode = args
     if len(group) < 1:
+        return
+    safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
+    if plot_is_current(subdir, "kfactor", bey, suffix, group, dark_mode, f"{safe_name}_kfactor{suffix}.png"):
         return
 
     if dark_mode:
@@ -314,8 +366,9 @@ def _render_kfactor_single_plot(args):
 
     safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
     out_path = os.path.join(subdir, f"{safe_name}_kfactor{suffix}.png")
-    plt.savefig(out_path, dpi=200)
+    plt.savefig(out_path, dpi=PLOT_DPI)
     plt.close(fig)
+    store_plot_fingerprint(subdir, "kfactor", bey, suffix, group, dark_mode)
 
 
 def plot_kfactor_single(df_hist, outdir, dark_mode=False):
@@ -396,6 +449,9 @@ def plot_leaderboard_bars(df, outdir, dark_mode=False):
 
 def _render_position_timeseries_plot(args):
     bey, group, subdir, suffix, dark_mode = args
+    safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
+    if plot_is_current(subdir, "position", bey, suffix, group, dark_mode, f"{safe_name}_position{suffix}.png"):
+        return
     if dark_mode:
         configure_dark_mode()
     else:
@@ -418,9 +474,10 @@ def _render_position_timeseries_plot(args):
     # Calculate dynamic plot dimensions based on actual position range
     min_pos = group["Position"].min()
     max_pos = group["Position"].max()
-    height, ylim_max, ylim_min = calculate_dynamic_plot_dimensions(min_pos, max_pos)
+    _dynamic_height, ylim_max, ylim_min = calculate_dynamic_plot_dimensions(min_pos, max_pos)
 
-    plt.figure(figsize=(6, height))
+    # Constant figure size: only the y-range adapts, so all position plots render equally tall.
+    plt.figure(figsize=POSITION_PLOT_FIGSIZE)
     plt.plot(group["PlotX"], group["Position"], marker="o", linewidth=1.2, label="Position History")
 
     # Calculate and plot median and average positions
@@ -503,8 +560,9 @@ def _render_position_timeseries_plot(args):
 
     safe_name = "".join(c if c.isalnum() or c in " -_" else "_" for c in bey)
     out_path = os.path.join(subdir, f"{safe_name}_position{suffix}.png")
-    plt.savefig(out_path, dpi=200)
+    plt.savefig(out_path, dpi=PLOT_DPI)
     plt.close()
+    store_plot_fingerprint(subdir, "position", bey, suffix, group, dark_mode)
 
 
 def plot_position_timeseries(df_pos, outdir, dark_mode=False):
@@ -577,7 +635,7 @@ def plot_combined_positions(df_pos, out_path, dark_mode=False):
     #     print("Legende deaktiviert (zu viele Beys).")
 
     plt.tight_layout()
-    plt.savefig(out_path, dpi=200)
+    plt.savefig(out_path, dpi=COMBINED_PLOT_DPI)
     plt.close()
 
     print(f"Kombiniertes Positionsdiagramm gespeichert unter: {out_path}")
@@ -845,7 +903,7 @@ def run_additional_plot_scripts(max_workers=None):
 # -------------------
 
 
-def generate_all_plots(mode):
+def generate_all_plots(mode, with_light=False):
     files = load_files(mode)
     ensure_dir(files["outdir"])
     dirs = ensure_subdirs(files["outdir"])
@@ -861,7 +919,8 @@ def generate_all_plots(mode):
     print("Rendering charts...")
 
     # Generate both light and dark mode plots
-    for dark_mode in [False, True]:
+    # Die Seite nutzt ausschliesslich den Dark-Mode; helle Plots nur auf Wunsch (--with-light)
+    for dark_mode in ([False, True] if with_light else [True]):
         mode_label = "dark mode" if dark_mode else "light mode"
         print(f"\nGenerating {mode_label} plots...")
 
@@ -922,6 +981,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["official", "private"], default="official",
                         help="Select ladder mode: official or private")
+    parser.add_argument("--with-light", action="store_true",
+                        help="Auch helle Plot-Varianten erzeugen (Standard: nur Dark-Mode)")
+    parser.add_argument("--force", action="store_true",
+                        help="Cache ignorieren und alle Einzelplots neu rendern")
     args = parser.parse_args()
-    generate_all_plots(args.mode)
+    if args.force:
+        os.environ["BEYX_PLOT_FORCE"] = "1"
+    generate_all_plots(args.mode, with_light=args.with_light)
     generate_plot_jsons()

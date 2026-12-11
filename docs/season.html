@@ -6,6 +6,8 @@
     <title>Season Details - BeybladeX ELO System</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -14,7 +16,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="bey-hover-card.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -23,13 +25,7 @@
         <h1>Season Details</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -53,7 +49,7 @@
 
         <!-- Tier Tables -->
         <div id="tier-tables-container">
-            <h2 class="section-header">🏆 League Tables</h2>
+            <h2 class="section-header">League Tables</h2>
             <div id="tier-tables">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -66,7 +62,7 @@
 
         <!-- Promotion & Relegation -->
         <div id="promotion-relegation-container" style="display: none;">
-            <h2 class="section-header">⬆️⬇️ Promotion & Relegation</h2>
+            <h2 class="section-header">Promotion & Relegation</h2>
             <div id="promotion-relegation-content">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -74,7 +70,7 @@
 
         <!-- Challenge League -->
         <div id="challenge-league-container" style="display: none;">
-            <h2 class="section-header">⚔️ Challenge League</h2>
+            <h2 class="section-header">Challenge League</h2>
             <div id="challenge-league-content">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -82,9 +78,7 @@
 
         <!-- Qualification Pool -->
         <div id="qualification-pool-container" style="display: none;">
-            <h2 class="section-header collapsible-header" data-section-id="qualification-pool" onclick="toggleSection('qualification-pool')">
-                <span class="section-toggle-icon">▶</span>
-                🎯 Qualification Tournament Pool
+            <h2 class="section-header collapsible-header" data-section-id="qualification-pool" onclick="toggleSection('qualification-pool')"><span class="section-toggle-icon">▶</span> Qualification Tournament Pool
             </h2>
             <div id="qualification-pool" class="collapsible-content collapsed">
                 <!-- Will be populated by JavaScript -->
@@ -93,7 +87,7 @@
 
         <!-- Relegation Matches -->
         <div id="relegation-matches-container" style="display: none;">
-            <h2 class="section-header">⚔️ Relegation Playoffs</h2>
+            <h2 class="section-header">Relegation Playoffs</h2>
             <div id="relegation-matches">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -101,7 +95,7 @@
 
         <!-- Season Cup -->
         <div id="season-cup-container" style="display: none;">
-            <h2 class="section-header">🏅 Season Cup</h2>
+            <h2 class="section-header">Season Cup</h2>
             <div id="season-cup-bracket">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -109,7 +103,7 @@
 
         <!-- Matchdays -->
         <div id="matchdays-container" style="display: none;">
-            <h2 class="section-header">📅 Match Schedule by Matchday</h2>
+            <h2 class="section-header">Match Schedule by Matchday</h2>
             <div id="matchdays">
                 <!-- Will be populated by JavaScript -->
             </div>
@@ -121,6 +115,11 @@
 <div id="site-footer"></div>
 
 <script src="season.js"></script>
+<script src="season-matches.js"></script>
+<script src="season-tier-table.js"></script>
+<script src="season-leagues.js"></script>
+<script src="season-fixtures.js"></script>
+<script src="season-handlers.js"></script>
 <script defer src="footer-loader.js"></script>
 </body>
 </html>

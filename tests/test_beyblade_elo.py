@@ -10,6 +10,7 @@ import math
 # Add scripts directory to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'elo'))
 
+import pytest
 from collections import defaultdict
 from beyblade_elo import (
     dynamic_k,
@@ -20,6 +21,9 @@ from beyblade_elo import (
     update_elo,
     calculate_winrates,
     normalize_arena_name,
+    _ensure_output_dirs,
+    infer_target,
+    is_season_match_type,
     K_MIN,
     K_MAX,
     K_TAU,
@@ -29,7 +33,8 @@ from beyblade_elo import (
     MARGIN_B,
     START_ELO,
     ARENA_XTREME,
-    ARENA_DROP_ATTACK
+    ARENA_DROP_ATTACK,
+    ARENA_COMBINED,
 )
 
 
@@ -578,3 +583,187 @@ class TestArenaSpecificELO:
         # Should update Xtreme ELO only
         assert arena_elos[ARENA_XTREME]["BeyG"] > START_ELO
         assert arena_stats[ARENA_XTREME]["BeyG"]["matches"] == 1
+
+
+def _new_stats():
+    return defaultdict(lambda: {"wins": 0, "losses": 0, "for": 0, "against": 0, "matches": 0, "winrate": 0.0})
+
+
+class TestDraws:
+    """A draw is a played match, but neither a win nor a loss."""
+
+    def test_draw_is_not_booked_as_loss_for_second_player(self):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        update_elo("BeyA", "BeyB", 3, 3, "2025-01-01", elos, stats)
+
+        for bey in ("BeyA", "BeyB"):
+            assert stats[bey]["matches"] == 1
+            assert stats[bey]["wins"] == 0
+            assert stats[bey]["losses"] == 0
+            assert stats[bey]["for"] == 3
+            assert stats[bey]["against"] == 3
+
+    def test_draw_between_equal_ratings_changes_nothing(self):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        update_elo("BeyA", "BeyB", 2, 2, "2025-01-01", elos, stats)
+        assert elos["BeyA"] == START_ELO
+        assert elos["BeyB"] == START_ELO
+
+    def test_decisive_matches_still_book_win_and_loss(self):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        update_elo("BeyA", "BeyB", 1, 4, "2025-01-01", elos, stats)
+        assert stats["BeyB"]["wins"] == 1 and stats["BeyA"]["losses"] == 1
+        assert stats["BeyA"]["wins"] == 0 and stats["BeyB"]["losses"] == 0
+
+
+class TestCombinedArena:
+    """The Combined pool rates every match, independent of arena and match type."""
+
+    def _setup(self):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        arena_elos = {a: defaultdict(lambda: START_ELO) for a in (ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_COMBINED)}
+        arena_stats = {a: _new_stats() for a in arena_elos}
+        return elos, stats, arena_elos, arena_stats
+
+    def test_exhibition_in_drop_attack_updates_combined_and_drop_attack(self):
+        elos, stats, arena_elos, arena_stats = self._setup()
+        update_elo("BeyA", "BeyB", 4, 1, "2025-01-01", elos, stats, arena="Drop Attack",
+                   match_type="exhibition", arena_elos=arena_elos, arena_stats=arena_stats)
+
+        assert arena_elos[ARENA_COMBINED]["BeyA"] > START_ELO
+        assert arena_elos[ARENA_COMBINED]["BeyB"] < START_ELO
+        assert arena_stats[ARENA_COMBINED]["BeyA"]["matches"] == 1
+        assert arena_stats[ARENA_COMBINED]["BeyA"]["wins"] == 1
+        assert arena_stats[ARENA_COMBINED]["BeyB"]["losses"] == 1
+        # Xtreme stays untouched
+        assert arena_elos[ARENA_XTREME]["BeyA"] == START_ELO
+
+    def test_season_match_in_drop_attack_updates_combined_and_xtreme(self):
+        elos, stats, arena_elos, arena_stats = self._setup()
+        update_elo("BeyA", "BeyB", 4, 0, "2025-01-01", elos, stats, arena="Drop Attack",
+                   match_type="season", arena_elos=arena_elos, arena_stats=arena_stats)
+
+        assert arena_stats[ARENA_COMBINED]["BeyA"]["matches"] == 1
+        assert arena_stats[ARENA_XTREME]["BeyA"]["matches"] == 1
+        assert arena_stats[ARENA_DROP_ATTACK]["BeyA"]["matches"] == 0
+        # Global dict mirrors Xtreme
+        assert elos["BeyA"] == arena_elos[ARENA_XTREME]["BeyA"]
+
+    def test_combined_matches_single_pool_when_only_xtreme_is_played(self):
+        """With identical history, Combined must equal Xtreme (same maths, separate pool)."""
+        elos, stats, arena_elos, arena_stats = self._setup()
+        games = [("A", "B", 4, 2), ("B", "C", 4, 3), ("A", "C", 1, 4), ("C", "B", 4, 0), ("A", "B", 4, 3)]
+        for sa_bey, sb_bey, sa, sb in games:
+            update_elo(sa_bey, sb_bey, sa, sb, "2025-01-01", elos, stats, arena="Xtreme",
+                       match_type="exhibition", arena_elos=arena_elos, arena_stats=arena_stats)
+
+        for bey in ("A", "B", "C"):
+            assert math.isclose(arena_elos[ARENA_COMBINED][bey], arena_elos[ARENA_XTREME][bey])
+            assert math.isclose(
+                arena_stats[ARENA_COMBINED][bey]["form_ema"], arena_stats[ARENA_XTREME][bey]["form_ema"])
+            assert arena_stats[ARENA_COMBINED][bey]["matches"] == arena_stats[ARENA_XTREME][bey]["matches"]
+
+    def test_combined_form_ema_follows_documented_recurrence(self):
+        elos, stats, arena_elos, arena_stats = self._setup()
+        update_elo("A", "B", 4, 0, "2025-01-01", elos, stats, arena="Drop Attack",
+                   arena_elos=arena_elos, arena_stats=arena_stats)
+        first = arena_stats[ARENA_COMBINED]["A"]["form_ema"]
+        assert math.isclose(first, FORM_EMA_ALPHA * (1.0 - 0.5))
+
+        update_elo("A", "B", 4, 0, "2025-01-02", elos, stats, arena="Drop Attack",
+                   arena_elos=arena_elos, arena_stats=arena_stats)
+        assert arena_stats[ARENA_COMBINED]["A"]["form_ema"] != first
+
+
+class TestEnsureOutputDirs:
+    def test_creates_dirs_and_parents_of_files(self, tmp_path):
+        d1 = tmp_path / "a" / "b"
+        f1 = tmp_path / "c" / "d" / "history.csv"
+        _ensure_output_dirs(dirs=(str(d1),), files=(str(f1),))
+        assert d1.is_dir()
+        assert f1.parent.is_dir()
+
+    def test_is_idempotent_and_accepts_bare_filenames(self, tmp_path):
+        d = tmp_path / "x"
+        _ensure_output_dirs(dirs=(str(d),), files=("bare.csv",))
+        _ensure_output_dirs(dirs=(str(d),), files=("bare.csv",))
+        assert d.is_dir()
+
+
+class TestInferTarget:
+    """Race-to-7 finals are recognised from the score (winner >= 7 points)."""
+
+    def test_race_to_4_scores_use_target_4(self):
+        # Race to 4 can end with at most 6 points (3 + a 3-point finish)
+        for sa, sb in [(4, 0), (4, 3), (5, 2), (6, 5), (0, 4), (3, 6)]:
+            assert infer_target(sa, sb) == 4
+
+    def test_race_to_7_scores_use_target_7(self):
+        for sa, sb in [(7, 0), (7, 6), (8, 4), (9, 5), (3, 7), (2, 8)]:
+            assert infer_target(sa, sb) == 7
+
+    def test_update_elo_infers_target_for_finals(self):
+        """A 7-0 final must be the reference win (S=1.0), like a 4-0 in a regular match."""
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        update_elo("BeyA", "BeyB", 7, 0, "2025-01-01", elos, stats)
+
+        elos_ref = defaultdict(lambda: START_ELO)
+        stats_ref = _new_stats()
+        update_elo("BeyA", "BeyB", 4, 0, "2025-01-01", elos_ref, stats_ref)
+
+        assert math.isclose(elos["BeyA"], elos_ref["BeyA"])
+        assert math.isclose(elos["BeyB"], elos_ref["BeyB"])
+
+    def test_close_final_is_worth_less_than_close_regular_match_margin_scaled(self):
+        """7-6 (m=1, T=7) and 4-3 (m=1, T=4) are both scaled to their own race length."""
+        s_final, _ = calculate_score_with_margin(7, 6, target=infer_target(7, 6))
+        s_regular, _ = calculate_score_with_margin(4, 3, target=infer_target(4, 3))
+        assert s_final < 1.0 and s_regular < 1.0
+        assert s_final < s_regular  # one point matters less in a longer race
+
+    def test_explicit_target_overrides_inference(self):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        update_elo("BeyA", "BeyB", 7, 0, "2025-01-01", elos, stats, target=4)
+
+        elos_ref = defaultdict(lambda: START_ELO)
+        stats_ref = _new_stats()
+        s_a, _ = calculate_score_with_margin(7, 0, target=4)
+        assert s_a > 1.0  # 7-0 scored as a Race-to-4 overshoots the reference win
+        update_elo("BeyA", "BeyB", 7, 0, "2025-01-01", elos_ref, stats_ref, target=4)
+        assert math.isclose(elos["BeyA"], elos_ref["BeyA"])
+        # ...and differs from the inferred (Race-to-7) result
+        elos_inferred = defaultdict(lambda: START_ELO)
+        update_elo("BeyA", "BeyB", 7, 0, "2025-01-01", elos_inferred, _new_stats())
+        assert elos["BeyA"] > elos_inferred["BeyA"]
+
+
+class TestSeasonMatchTypes:
+    """Season-type matches always rate Xtreme, including the season cup sub-types."""
+
+    @pytest.mark.parametrize('match_type', [
+        'season', 'relegation', 'season_cup', 'season_cup_quarter', 'season_cup_semi', 'season_cup_final'])
+    def test_season_types(self, match_type):
+        assert is_season_match_type(match_type)
+
+    @pytest.mark.parametrize('match_type', [None, '', 'exhibition', 'tournament_final', 'qualification', 'seasonal'])
+    def test_non_season_types(self, match_type):
+        assert not is_season_match_type(match_type)
+
+    @pytest.mark.parametrize('match_type', ['season_cup', 'season_cup_quarter', 'season_cup_semi', 'season_cup_final'])
+    def test_season_cup_in_drop_attack_updates_xtreme_not_drop_attack(self, match_type):
+        elos = defaultdict(lambda: START_ELO)
+        stats = _new_stats()
+        arena_elos = {a: defaultdict(lambda: START_ELO) for a in (ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_COMBINED)}
+        arena_stats = {a: _new_stats() for a in arena_elos}
+        update_elo('BeyA', 'BeyB', 4, 0, '2025-01-01', elos, stats, arena='Drop Attack',
+                   match_type=match_type, arena_elos=arena_elos, arena_stats=arena_stats)
+
+        assert arena_stats[ARENA_XTREME]['BeyA']['matches'] == 1
+        assert arena_stats[ARENA_DROP_ATTACK]['BeyA']['matches'] == 0
+        assert arena_elos[ARENA_XTREME]['BeyA'] > START_ELO

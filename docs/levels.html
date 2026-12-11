@@ -6,6 +6,8 @@
     <title>suptower Beyblade X - Level Leaderboard</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
     <style>
         /* ── Level Leaderboard page styles ── */
         .xp-controls {
@@ -374,7 +376,7 @@
     <script defer src="navigation.js"></script>
     <script defer src="bey-hover-card.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -383,13 +385,7 @@
         <h1>Level Leaderboard</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -406,14 +402,14 @@
 
     <!-- Legend / Info box -->
     <div class="xp-legend-box">
-        <h3>ℹ️ How XP is calculated</h3>
+        <h3>How XP is calculated</h3>
         <div class="xp-legend-grid">
             <div class="xp-legend-item"><span class="xp-legend-dot"></span>Base XP is awarded for every valid match</div>
             <div class="xp-legend-item"><span class="xp-legend-dot"></span>Result bonus: wins earn more XP than losses</div>
             <div class="xp-legend-item"><span class="xp-legend-dot"></span>Performance bonus: extra XP based on ELO change (upsets and strong performances are rewarded)</div>
             <div class="xp-legend-item"><span class="xp-legend-dot"></span>Win streak bonus: XP multiplier based on consecutive wins</div>
             <div class="xp-legend-item"><span class="xp-legend-dot"></span>Soft cap: very large XP gains are gently reduced to keep things fair</div>
-            <div class="xp-legend-item"><span class="xp-legend-dot"></span>Prestige ⭐ at Level 50 — +5% XP bonus (cap +25%)</div>
+            <div class="xp-legend-item"><span class="xp-legend-dot"></span>Prestige  at Level 50 — +5% XP bonus (cap +25%)</div>
         </div>
     </div>
 
@@ -429,29 +425,21 @@
         <table class="xp-table" id="xpTable" aria-label="Level leaderboard">
             <thead>
                 <tr>
-                    <th class="rank-cell" data-col="rank" data-dir="asc">
-                        # <span class="sort-arrow">▲</span>
+                    <th class="rank-cell" data-col="rank" data-dir="asc"># <span class="sort-arrow">▲</span>
                     </th>
-                    <th data-col="bey" data-dir="asc">
-                        Bey <span class="sort-arrow">▲</span>
+                    <th data-col="bey" data-dir="asc">Bey <span class="sort-arrow">▲</span>
                     </th>
-                    <th data-col="level" data-dir="desc">
-                        Level <span class="sort-arrow">▼</span>
+                    <th data-col="level" data-dir="desc">Level <span class="sort-arrow">▼</span>
                     </th>
-                    <th data-col="xp_in_level" data-dir="desc">
-                        XP Progress <span class="sort-arrow">▼</span>
+                    <th data-col="xp_in_level" data-dir="desc">XP Progress <span class="sort-arrow">▼</span>
                     </th>
-                    <th data-col="xp" data-dir="desc">
-                        Total XP <span class="sort-arrow">▼</span>
+                    <th data-col="xp" data-dir="desc">Total XP <span class="sort-arrow">▼</span>
                     </th>
-                    <th data-col="total_matches" data-dir="desc">
-                        Matches <span class="sort-arrow">▼</span>
+                    <th data-col="total_matches" data-dir="desc">Matches <span class="sort-arrow">▼</span>
                     </th>
-                    <th data-col="total_wins" data-dir="desc">
-                        Wins <span class="sort-arrow">▼</span>
+                    <th data-col="total_wins" data-dir="desc">Wins <span class="sort-arrow">▼</span>
                     </th>
-                    <th data-col="win_streak" data-dir="desc">
-                        Win Streak <span class="sort-arrow">▼</span>
+                    <th data-col="win_streak" data-dir="desc">Win Streak <span class="sort-arrow">▼</span>
                     </th>
                 </tr>
             </thead>
@@ -514,7 +502,7 @@ function renderXpBar(xpInLevel, xpNeeded) {
 function renderStreak(streak) {
     if (!streak) return `<span class="streak-badge none">—</span>`;
     const cls = streak >= 3 ? 'hot' : '';
-    return `<span class="streak-badge ${cls}" title="${streak}-win streak">🔥 ${streak}</span>`;
+    return `<span class="streak-badge ${cls}" title="${streak}-win streak">${streak}</span>`;
 }
 
 function renderTotalXp(xp) {
@@ -533,7 +521,7 @@ function renderRows(data) {
         const beyEncoded = encodeURIComponent(entry.bey);
         const beyEscaped = escapeHtml(entry.bey);
         const beyLink = `<a href="bey.html?name=${beyEncoded}" data-bey="${beyEscaped}">${beyEscaped}</a>`;
-        const levelDisplay = `<span class="level-badge"><img class="level-badge-img" src="icons/badges/level/lv${entry.level}.svg" alt="Level ${entry.level}" title="Level ${entry.level}">${renderPrestige(entry.prestige)}</span>`;
+        const levelDisplay = `<span class="level-badge"><span class="lvl-badge l${entry.level}" title="Level ${entry.level}" role="img" aria-label="Level ${entry.level}"><b>${entry.level}</b></span>${renderPrestige(entry.prestige)}</span>`;
         const progressBar = renderXpBar(entry.xp_in_level, entry.xp_needed_for_level);
         const totalXpDisplay = renderTotalXp(entry.xp);
         const streakDisplay = renderStreak(entry.win_streak);

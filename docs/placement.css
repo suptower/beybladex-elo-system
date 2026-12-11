@@ -1,0 +1,123 @@
+/* Placement inside Quick Entry (quick-entry.html, section "Platzierung neuer Beys"). */
+
+.placement-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-light);
+}
+
+.placement-progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.placement-progress-text { font-weight: 700; color: var(--text-light); }
+
+.placement-progress {
+    height: 0.5rem;
+    margin-bottom: 1rem;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.placement-progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.opponent-box {
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--border-dark);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.opponent-box[hidden] { display: none; }
+
+.opponent-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.opponent-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.opponent-icon { width: 3.5rem; height: 3.5rem; flex-shrink: 0; }
+
+.opponent-name { font-size: 1.35rem; font-weight: 800; }
+
+.opponent-meta { color: var(--text-light); font-size: 0.9rem; }
+
+.placement-summary { margin: 0 0 1rem; line-height: 1.5; }
+
+.bucket-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.bucket-item {
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.bucket-item.top { border-color: var(--accent); background: var(--accent-hover-subtle); }
+
+.bucket-name { display: block; font-size: 0.8rem; color: var(--text-light); }
+
+.bucket-pct { display: block; font-size: 1.3rem; font-weight: 800; }
+
+.tier-bars { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; }
+
+.tier-bar-row {
+    display: grid;
+    grid-template-columns: 1.75rem 7.5rem 1fr 3rem;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tier-bar-row img { width: 1.75rem; height: 1.75rem; }
+
+.tier-bar-name { font-size: 0.9rem; font-weight: 600; }
+
+.tier-bar-track { height: 0.7rem; background: var(--border); border-radius: 999px; overflow: hidden; }
+
+.tier-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+
+.tier-bar-row.top .tier-bar-name { color: var(--accent); }
+
+.tier-bar-pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-light); font-size: 0.9rem; }
+
+.placement-qe-setup {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.placement-qe-setup select { flex: 1 1 14rem; max-width: 24rem; }
+
+#placementRun { margin-top: 1rem; }
+
+#placementRun .placement-progress-head { margin-bottom: 0.4rem; }
+
+#placementOpponentActions { margin-top: 0.9rem; }
+
+@media (max-width: 520px) {
+    .tier-bar-row { grid-template-columns: 1.75rem 6rem 1fr 2.6rem; gap: 0.4rem; }
+}

@@ -3,6 +3,21 @@ let leaderboardHeaders = [];
 let currentSort = { column: null, asc: true };
 let currentSearchQuery = ""; // Track the current search query
 let isAdvancedMode = false; // Track which leaderboard is being displayed
+
+// Advanced view: by default a compact set of columns, all columns on demand
+let showAllColumns = false;
+try { showAllColumns = localStorage.getItem("leaderboardAllColumns") === "1"; } catch (e) { /* storage unavailable */ }
+
+function applyColumnMode() {
+    const table = document.getElementById("leaderboardTable");
+    const btn = document.getElementById("columnsToggle");
+    if (table) table.classList.toggle("adv-compact", isAdvancedMode && !showAllColumns);
+    if (btn) {
+        btn.hidden = !isAdvancedMode;
+        btn.textContent = showAllColumns ? "Fewer columns" : "All columns";
+        btn.setAttribute("aria-pressed", showAllColumns ? "true" : "false");
+    }
+}
 let currentArena = "xtreme"; // Track currently selected arena
 let currentVersion = "v3"; // Track currently selected ELO version (v1, v2, v3)
 
@@ -14,7 +29,6 @@ let matchesData = []; // Store all matches data for quick lookup
 
 // Column abbreviations for advanced mode
 const COLUMN_ABBREVIATIONS = {
-    'PowerIndex': 'PWR',
     'PointsFor': 'Pts+',
     'PointsAgainst': 'Pts-',
     'AvgPointDiff': 'AvgΔPts',
@@ -22,12 +36,13 @@ const COLUMN_ABBREVIATIONS = {
     'AvgΔELO': 'AvgΔ',
     'MaxΔELO': 'MaxΔ',
     'MinΔELO': 'MinΔ',
-    'UpsetWins': 'U-W',
-    'UpsetLosses': 'U-L',
     'ELOTrend': 'Trend',
-    'CredibilityScore': 'Cred',
-    'CredibilityLabel': 'Confidence'
+    'CredibilityScore': 'Cred'
 };
+
+// Columns never shown in the leaderboard: upsets live on the Upsets page,
+// PowerIndex and CredibilityLabel were retired (kept here so older CSVs still render cleanly)
+const HIDDEN_LEADERBOARD_COLUMNS = ['UpsetWins', 'UpsetLosses', 'PowerIndex', 'CredibilityLabel'];
 
 // User-friendly names for All Arenas comparison table headers
 const ALL_ARENAS_HEADER_NAMES = {
@@ -53,7 +68,6 @@ const COLUMN_DESCRIPTIONS = {
     'Platz': { short: 'Rank/Position', long: 'Current ranking position in the leaderboard' },
     'Bey': { short: 'Beyblade Name', long: 'Name of the Beyblade' },
     'ELO': { short: 'ELO Rating', long: 'Current ELO rating (skill level indicator)' },
-    'PWR': { short: 'Power Index', long: 'Composite meta score (0-100) combining: ELO rating (40% - base skill), Winrate (25% - win consistency), Trend (15% - current form), Activity (10% - match engagement), Consistency (10% - performance reliability)' },
     'Matches': { short: 'Games Played', long: 'Total number of matches played' },
     'Wins': { short: 'Wins', long: 'Total number of wins' },
     'Losses': { short: 'Losses', long: 'Total number of losses' },
@@ -65,8 +79,6 @@ const COLUMN_DESCRIPTIONS = {
     'AvgΔ': { short: 'Average ELO Change', long: 'Average ELO rating change per match' },
     'MaxΔ': { short: 'Maximum ELO Change', long: 'Largest single-match ELO gain' },
     'MinΔ': { short: 'Minimum ELO Change', long: 'Largest single-match ELO loss' },
-    'U-W': { short: 'Upset Wins', long: 'Number of wins against higher-rated opponents' },
-    'U-L': { short: 'Upset Losses', long: 'Number of losses against lower-rated opponents' },
     'Trend': { short: 'ELO Trend', long: 'Overall ELO trend/momentum (positive = improving, negative = declining)' },
     'Cred': { short: 'Credibility Score', long: 'Rating confidence (0.0-1.0): How reliable the ELO rating is based on match count (50%), opponent diversity (30%), and performance stability (20%)' },
     'Confidence': { short: 'Confidence Level', long: 'Categorical rating reliability: Low (<6 matches), Medium (6-14 matches), High (15+ matches with good stability)' },
@@ -82,8 +94,7 @@ const COLUMN_DESCRIPTIONS = {
     'ELOdelta': { short: 'ELO Change', long: 'ELO rating change since last update' },
     'ΔPosition': { short: 'Position Change', long: 'Change in ranking position since last update' },
     'ΔELO': { short: 'ELO Change', long: 'ELO rating change since last update' },
-    'CredibilityScore': { short: 'Credibility Score', long: 'Rating confidence (0.0-1.0): How reliable the ELO rating is based on match count (50%), opponent diversity (30%), and performance stability (20%)' },
-    'CredibilityLabel': { short: 'Confidence Level', long: 'Categorical rating reliability: Low (<6 matches), Medium (6-14 matches), High (15+ matches with good stability)' }
+    'CredibilityScore': { short: 'Credibility Score', long: 'Rating confidence (0.0-1.0): How reliable the ELO rating is based on match count (50%), opponent diversity (30%), and performance stability (20%)' }
 };
 
 function getAbbreviatedHeader(header) {
@@ -135,12 +146,8 @@ function applyValueStyling(element, value, columnName) {
         applyWinrateStyling(element, value);
     } else if (col === "volatility") {
         applyVolatilityStyling(element, value);
-    } else if (col === "powerindex") {
-        applyPowerIndexStyling(element, value);
     } else if (col === "credibilityscore") {
         applyCredibilityScoreStyling(element, value);
-    } else if (col === "credibilitylabel" || col === "confidence") {
-        applyCredibilityLabelStyling(element, value);
     } else if (col === "elotrend") {
         applyTrendStyling(element, value);
     } else if (col.includes("differenz") || col.includes("pointdiff")) {
@@ -220,7 +227,8 @@ function loadLeaderboard(isAdvanced = false, matchIndex = null) {
         })
         .then(csv => {
             const parsed = parseCSV(csv);
-            leaderboardHeaders = parsed.headers;
+            // Columns that are not shown (Upsets have their own page; older CSVs may still contain retired columns)
+            leaderboardHeaders = parsed.headers.filter(h => !HIDDEN_LEADERBOARD_COLUMNS.includes(h));
             leaderboardRows = parsed.rows;
             currentSort = { column: null, asc: true }; // Reset sort when switching
             updateView();
@@ -264,6 +272,7 @@ function renderTable(headers, rows) {
             headerText = getAbbreviatedHeader(h);
         }
         th.textContent = headerText;
+        th.setAttribute("data-col", h);
 
         // Add arena data attribute for comparison view visual grouping
         if (currentArena === "all_arenas") {
@@ -300,7 +309,8 @@ function renderTable(headers, rows) {
 
         displayHeaders.forEach((h, colIndex) => {
             const td = document.createElement("td");
-            
+            td.setAttribute("data-col", h);
+
             // Add arena data attribute for comparison view visual grouping
             if (currentArena === "all_arenas") {
                 if (h.includes("Xtreme") && !h.includes("Double")) {
@@ -381,19 +391,9 @@ function renderTable(headers, rows) {
                 applyVolatilityStyling(td, value);
             }
 
-            // Highlight Power Index (for advanced mode)
-            if (h === "PowerIndex" || h.toLowerCase() === "powerindex") {
-                applyPowerIndexStyling(td, value);
-            }
-
             // Highlight Credibility Score
             if (h === "CredibilityScore" || h.toLowerCase() === "credibilityscore" || h.toLowerCase() === "cred") {
                 applyCredibilityScoreStyling(td, value);
-            }
-
-            // Highlight Credibility Label
-            if (h === "CredibilityLabel" || h.toLowerCase() === "credibilitylabel" || h.toLowerCase() === "confidence") {
-                applyCredibilityLabelStyling(td, value);
             }
 
             tr.appendChild(td);
@@ -401,6 +401,8 @@ function renderTable(headers, rows) {
 
         body.appendChild(tr);
     });
+
+    applyColumnMode();
 }
 
 
@@ -525,26 +527,6 @@ function renderCards(headers, rows) {
         
         // Conditional details based on mode
         if (isAdvancedMode) {
-            // Add Power Index at the top for advanced mode (skip if it's the sorted column shown in header)
-            if (headerInfo.sortedColumn !== "PowerIndex") {
-                const pwrDetail = createDetail("Power Index", row["PowerIndex"]);
-                const pwrValue = pwrDetail.querySelector('.lb-detail-value');
-                if (pwrValue && row["PowerIndex"]) {
-                    applyPowerIndexStyling(pwrValue, row["PowerIndex"]);
-                }
-                details.appendChild(pwrDetail);
-            }
-            
-            // Add Credibility info
-            if (headerInfo.sortedColumn !== "CredibilityLabel") {
-                const credDetail = createDetail("Confidence", row["CredibilityLabel"] || "Unknown");
-                const credValue = credDetail.querySelector('.lb-detail-value');
-                if (credValue && row["CredibilityLabel"]) {
-                    applyCredibilityLabelStyling(credValue, row["CredibilityLabel"]);
-                }
-                details.appendChild(credDetail);
-            }
-            
             if (headerInfo.sortedColumn !== "Matches") {
                 details.appendChild(createDetail("Matches", row["Matches"]));
             }
@@ -583,12 +565,6 @@ function renderCards(headers, rows) {
             }
             if (headerInfo.sortedColumn !== "MinΔELO") {
                 details.appendChild(createDetail("Min ΔELO", row["MinΔELO"]));
-            }
-            if (headerInfo.sortedColumn !== "UpsetWins") {
-                details.appendChild(createDetail("Upset W", row["UpsetWins"]));
-            }
-            if (headerInfo.sortedColumn !== "UpsetLosses") {
-                details.appendChild(createDetail("Upset L", row["UpsetLosses"]));
             }
             
             // Add ELO Trend with conditional styling (skip if it's the sorted column shown in header)
@@ -985,6 +961,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const columnsToggle = document.getElementById("columnsToggle");
+    if (columnsToggle) {
+        columnsToggle.addEventListener("click", () => {
+            showAllColumns = !showAllColumns;
+            try { localStorage.setItem("leaderboardAllColumns", showAllColumns ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+            applyColumnMode();
+        });
+    }
+
     const toggleInput = document.getElementById("leaderboardToggle");
     if (toggleInput) {
         // Load saved preference from localStorage
@@ -1077,7 +1062,6 @@ function updateLegend() {
             ['Platz', COLUMN_DESCRIPTIONS['Platz']],
             ['Bey', COLUMN_DESCRIPTIONS['Bey']],
             ['ELO', COLUMN_DESCRIPTIONS['ELO']],
-            ['PWR', COLUMN_DESCRIPTIONS['PWR']],
             ['Matches', COLUMN_DESCRIPTIONS['Matches']],
             ['Wins', COLUMN_DESCRIPTIONS['Wins']],
             ['Losses', COLUMN_DESCRIPTIONS['Losses']],
@@ -1089,11 +1073,8 @@ function updateLegend() {
             ['AvgΔ', COLUMN_DESCRIPTIONS['AvgΔ']],
             ['MaxΔ', COLUMN_DESCRIPTIONS['MaxΔ']],
             ['MinΔ', COLUMN_DESCRIPTIONS['MinΔ']],
-            ['U-W', COLUMN_DESCRIPTIONS['U-W']],
-            ['U-L', COLUMN_DESCRIPTIONS['U-L']],
             ['Trend', COLUMN_DESCRIPTIONS['Trend']],
-            ['Cred', COLUMN_DESCRIPTIONS['CredibilityLabel']],
-            ['Confidence', COLUMN_DESCRIPTIONS['CredibilityScore']]
+            ['Cred', COLUMN_DESCRIPTIONS['CredibilityScore']]
         ];
         
         legendContent.innerHTML = legendEntries
@@ -1232,52 +1213,6 @@ function applyVolatilityStyling(td, value) {
         td.classList.add("trend-negative");
     } else {
         td.classList.add("trend-very-negative");
-    }
-}
-
-function applyPowerIndexStyling(td, value) {
-    if (!value) return;
-    const numValue = parseFloat(value);
-    if (isNaN(numValue)) return;
-    // Power Index ranges from 0-100
-    if (numValue >= 80) {
-        td.classList.add("trend-very-positive");
-    } else if (numValue >= 60) {
-        td.classList.add("trend-positive");
-    } else if (numValue >= 40) {
-        td.classList.add("trend-neutral");
-    } else if (numValue >= 20) {
-        td.classList.add("trend-negative");
-    } else {
-        td.classList.add("trend-very-negative");
-    }
-}
-
-function applyCredibilityScoreStyling(td, value) {
-    if (!value) return;
-    const numValue = parseFloat(value);
-    if (isNaN(numValue)) return;
-    // Credibility Score ranges from 0.0-1.0
-    if (numValue >= 0.7) {
-        td.classList.add("trend-very-positive");
-    } else if (numValue >= 0.5) {
-        td.classList.add("trend-positive");
-    } else if (numValue >= 0.3) {
-        td.classList.add("trend-neutral");
-    } else {
-        td.classList.add("trend-negative");
-    }
-}
-
-function applyCredibilityLabelStyling(td, value) {
-    if (!value) return;
-    const label = value.trim();
-    if (label === "High") {
-        td.classList.add("trend-very-positive");
-    } else if (label === "Medium") {
-        td.classList.add("trend-neutral");
-    } else if (label === "Low") {
-        td.classList.add("trend-negative");
     }
 }
 

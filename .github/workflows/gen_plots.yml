@@ -15,11 +15,11 @@ jobs:
     steps:
     # 1 Repo auschecken
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
 
     # 2 Python einrichten
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v6
       with:
         python-version: 3.15
 
@@ -36,7 +36,7 @@ jobs:
 
     # Plots als Artefakte hochladen
     - name: Upload plots
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: plots-${{ matrix.mode }}
         path: ./plots/${{ matrix.mode }}/

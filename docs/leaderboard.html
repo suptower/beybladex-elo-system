@@ -6,6 +6,8 @@
     <title>suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
     <style>
         .controls-row {
             display: flex;
@@ -24,7 +26,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -33,13 +35,7 @@
         <h1>Leaderboard</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -60,7 +56,7 @@
 
             <!-- Arena Selector -->
             <div class="arena-selector-container">
-                <label for="arenaSelector" class="arena-label">🏟️ Arena:</label>
+                <label for="arenaSelector" class="arena-label">Arena:</label>
                 <select id="arenaSelector" class="arena-select">
                     <option value="xtreme" selected>Xtreme Stadium (Season/Global)</option>
                     <option value="drop_attack">Drop Attack Beystadium</option>
@@ -72,7 +68,7 @@
 
             <!-- ELO Version Selector -->
             <div class="version-selector-container">
-                <label for="versionSelector" class="version-label">📊 ELO Version:</label>
+                <label for="versionSelector" class="version-label">ELO Version:</label>
                 <select id="versionSelector" class="version-select">
                     <option value="v3" selected>V3 (Current)</option>
                     <option value="v2">V2</option>
@@ -81,14 +77,14 @@
             </div>
             
             <div class="toggle-container">
-                <label class="toggle-label">
-                    <span class="toggle-text">Standard</span>
+                <label class="toggle-label"><span class="toggle-text">Standard</span>
                     <div class="toggle-switch">
                         <input type="checkbox" id="leaderboardToggle">
                         <span class="toggle-slider"></span>
                     </div>
                     <span class="toggle-text">Advanced</span>
                 </label>
+                <button type="button" id="columnsToggle" class="columns-toggle" aria-pressed="false" hidden>All columns</button>
             </div>
 
         </div>
@@ -97,9 +93,8 @@
     <!-- Historical Match Index Selector -->
     <div class="match-index-controls">
         <div class="match-index-header">
-            <span class="match-index-title">📅 Historical View</span>
-            <label class="match-index-toggle-label">
-                <input type="checkbox" id="historicalToggle">
+            <span class="match-index-title"> Historical View</span>
+            <label class="match-index-toggle-label"><input type="checkbox" id="historicalToggle">
                 <span class="toggle-text-small">Time Travel Mode</span>
             </label>
         </div>
@@ -134,7 +129,7 @@
                 <button class="match-index-btn" id="prevMatchBtn" title="Previous Match">◀ Prev</button>
                 <input type="number" id="matchIndexInput" class="match-index-input" min="0" max="224" value="224" placeholder="Jump to...">
                 <button class="match-index-btn" id="nextMatchBtn" title="Next Match">Next ▶</button>
-                <button class="match-index-btn match-index-reset" id="resetMatchBtn" title="Reset to Latest">🔄 Latest</button>
+                <button class="match-index-btn match-index-reset" id="resetMatchBtn" title="Reset to Latest">Latest</button>
             </div>
         </div>
     </div>
@@ -142,7 +137,7 @@
     <!-- Legend for abbreviations -->
     <div id="legend" class="legend" style="display: none;">
         <div class="legend-header">
-            <span class="legend-title">📖 Column Legend</span>
+            <span class="legend-title"> Column Legend</span>
             <button class="legend-toggle" id="legendToggle">▼</button>
         </div>
         <div class="legend-content" id="legendContent">
@@ -161,8 +156,7 @@
 
     <!-- Mobile card list -->
     <div class="mobile-sort-controls" id="mobileSortControls">
-        <button class="sort-button" id="mobileSortButton">
-            <span class="sort-icon">⇅</span>
+        <button class="sort-button" id="mobileSortButton"><span class="sort-icon">⇅</span>
             <span class="sort-label">Sort by: <span id="currentSortLabel">Rank</span></span>
         </button>
     </div>

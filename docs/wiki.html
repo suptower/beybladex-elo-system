@@ -6,6 +6,8 @@
     <title>suptower Beyblade X</title>
     <link rel="icon" type="image/svg+xml" href="x.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design.css">
         <script src="data-paths.js"></script>
     <script defer src="version.js"></script>
     <script defer src="darkmode.js"></script>
@@ -13,7 +15,7 @@
     <script defer src="hamburger.js"></script>
     <script defer src="navigation.js"></script>
 </head>
-<body>
+<body class="dark">
 
 <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -22,13 +24,7 @@
         <h1>Beyblade Wiki</h1>
     </a>
     <nav>
-        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
-        <label class="theme-switch" aria-label="Toggle dark mode">
-            <input type="checkbox" id="darkToggle">
-            <span class="theme-slider"></span>
-        </label>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span>
             <span></span>
             <span></span>
         </button>
@@ -44,17 +40,6 @@
     <div class="wiki-controls">
         <div class="search-container">
             <input type="text" id="wikiSearch" placeholder="Search beyblades...">
-        </div>
-        
-        <div class="tournament-filter-container">
-            <label class="tournament-filter-label">
-                <input type="checkbox" id="tournamentWinnersFilter" class="tournament-checkbox">
-                <span class="tournament-filter-text">🏆 Tournament Winners Only</span>
-            </label>
-            <label class="tournament-filter-label">
-                <input type="checkbox" id="seasonChampionsFilter" class="tournament-checkbox">
-                <span class="tournament-filter-text">🏅 Season Champions Only</span>
-            </label>
         </div>
         
         <div class="filters-row">
@@ -99,6 +84,15 @@
                     <option value="all">All Archetypes</option>
                 </select>
             </div>
+        </div>
+
+        <div class="tournament-filter-container">
+            <label class="tournament-filter-label"><input type="checkbox" id="tournamentWinnersFilter" class="tournament-checkbox">
+                <span class="tournament-filter-text"> Tournament Winners Only</span>
+            </label>
+            <label class="tournament-filter-label"><input type="checkbox" id="seasonChampionsFilter" class="tournament-checkbox">
+                <span class="tournament-filter-text"> Season Champions Only</span>
+            </label>
         </div>
     </div>
 
@@ -150,16 +144,6 @@ function getEloClass(elo) {
     if (elo >= 1010) return 'trend-positive';
     if (elo >= 990) return 'trend-neutral';
     if (elo >= 950) return 'trend-negative';
-    return 'trend-very-negative';
-}
-
-// Get Power Index color class
-function getPowerIndexClass(pwr) {
-    if (isNaN(pwr)) return '';
-    if (pwr >= 80) return 'trend-very-positive';
-    if (pwr >= 60) return 'trend-positive';
-    if (pwr >= 40) return 'trend-neutral';
-    if (pwr >= 20) return 'trend-negative';
     return 'trend-very-negative';
 }
 
@@ -375,7 +359,6 @@ function renderBeys() {
         const leaderboardEntry = leaderboardData[normalizedBlade];
         const rank = leaderboardEntry ? leaderboardEntry.Platz : null;
         const elo = leaderboardEntry ? leaderboardEntry.ELO : null;
-        const powerIndex = leaderboardEntry ? leaderboardEntry.PowerIndex : null;
         
         // Get tournament wins
         const trophies = (tournamentsData[normalizedBlade] || []).filter(t => !t.season_cup);
@@ -406,20 +389,15 @@ function renderBeys() {
             seasonBadgesHtml = `<div class="wiki-card-season-badges">${badgeIcons}</div>`;
         }
         
-        // Generate ELO and Power Index stats HTML
+        // Generate ELO stats HTML
         let statsHtml = '';
-        if (elo || powerIndex) {
+        if (elo) {
             const eloClass = elo ? getEloClass(parseInt(elo)) : '';
-            const pwrClass = powerIndex ? getPowerIndexClass(parseFloat(powerIndex)) : '';
             statsHtml = `
             <div class="wiki-card-stats">
                 ${elo ? `<div class="wiki-card-stat">
                     <span class="wiki-stat-label">ELO</span>
                     <span class="wiki-stat-value ${eloClass}">${elo}</span>
-                </div>` : ''}
-                ${powerIndex ? `<div class="wiki-card-stat">
-                    <span class="wiki-stat-label">PWR</span>
-                    <span class="wiki-stat-value ${pwrClass}">${powerIndex}</span>
                 </div>` : ''}
             </div>`;
         }
@@ -431,7 +409,7 @@ function renderBeys() {
             const categoryClass = archetypeData.category ? `archetype-category-${archetypeData.category}` : 'archetype-category-unknown';
             archetypeHtml = `
             <div class="wiki-card-archetype ${categoryClass}">
-                <span class="archetype-icon">${archetypeData.icon || '🎯'}</span>
+                <span class="archetype-icon"><img class="arch-ic" src="icons/archetypes/${String(archetypeData.name).toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" onerror="this.remove()"></span>
                 <span class="archetype-name">${archetypeData.name}</span>
             </div>`;
         }

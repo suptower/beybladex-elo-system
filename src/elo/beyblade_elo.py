@@ -11,7 +11,7 @@ Features:
 - Smooth dynamic K-factor based on match count (exponential decay, Version 3)
 - Form-based K adjustment using rolling performance window
 - Margin-based scoring using tanh function (Race-to-N compatible)
-- Support for regular matches (Race to 4) and finals (Race to 7)
+- Support for regular matches (Race to 4) and finals (Race to 7); the target is inferred from the score
 - Match-by-match ELO history tracking
 - Tournament-based leaderboards with position deltas
 - Time series data for ELO progression
@@ -57,8 +57,7 @@ Usage:
 import csv
 import argparse
 import datetime
-import math
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 import os
 import pandas as pd
 import json
@@ -70,6 +69,7 @@ _root = _os.path.dirname(
 if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
+from src.elo import elo_core as core  # noqa: E402
 from src.config.paths import (  # noqa: E402
     BEYS_DATA_JSON,
     MATCHES_CSV,
@@ -116,6 +116,7 @@ FORM_ALPHA = 3.0
 MARGIN_A = 0.18
 MARGIN_B = 2.6
 TARGET_POINTS = 4  # Default target for regular matches (Race to 4)
+FINALS_TARGET_POINTS = 7  # Target for finals / relegation matches (Race to 7)
 
 # Default path for beyblade registry
 DEFAULT_BEYS_DATA_FILE = BEYS_DATA_JSON
@@ -131,6 +132,17 @@ SUPPORTED_ARENAS = [ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_DOUBLE_XTREME]
 ALL_ARENAS = [ARENA_XTREME, ARENA_DROP_ATTACK, ARENA_DOUBLE_XTREME, ARENA_COMBINED]  # Including combined
 
 # ------------ Arena normalization ------------
+
+
+def is_season_match_type(match_type):
+    """True for competitive match types that always count for the Xtreme rating.
+
+    These are ``season``, ``relegation`` and every season cup match type
+    (``season_cup`` as well as sub-types such as ``season_cup_final``).
+    """
+    if not match_type:
+        return False
+    return match_type in ('season', 'relegation') or match_type.startswith('season_cup')
 
 
 def normalize_arena_name(arena):
@@ -157,6 +169,11 @@ def normalize_arena_name(arena):
     return arena_map.get(arena, arena)
 
 
+def _params():
+    """Current Elo v3 parameters of this module as core.EloParams (read at call time)."""
+    return core.EloParams(K_MAX, K_MIN, K_TAU, FORM_ALPHA, FORM_WINDOW, MARGIN_A, MARGIN_B)
+
+
 # ------------ K-factor rules ------------
 
 
@@ -168,7 +185,7 @@ def dynamic_k(matches):
     New participants receive high volatility (K close to K_MAX).
     Experienced participants receive stable ratings (K approaching K_MIN).
     """
-    return K_MIN + (K_MAX - K_MIN) * math.exp(-matches / K_TAU)
+    return core.dynamic_k(matches, _params())
 
 
 # ------------ Form-based effective K-factor ------------
@@ -188,15 +205,13 @@ def k_effective(k_base_val, form_ema):
     Returns:
         Effective K-factor
     """
-    if form_ema is None:
-        return k_base_val
-    return k_base_val * (1 + FORM_ALPHA * abs(form_ema))
+    return core.k_effective(k_base_val, form_ema, _params())
 
 # ------------ Elo expected score ------------
 
 
 def expected(a, b):
-    return 1 / (1 + 10 ** ((b - a) / 400))
+    return core.expected_score(a, b)
 
 # ------------ Margin-based scoring (tanh model) ------------
 
@@ -227,29 +242,88 @@ def calculate_score_with_margin(sa, sb, target=TARGET_POINTS):
     Returns:
         Tuple (score_a, score_b)
     """
-    if sa == sb:
-        return 0.5, 0.5
+    return core.score_with_margin(sa, sb, target, _params())
 
-    if sa > sb:
-        m = sa - sb
-        s_winner = 1 + MARGIN_A * math.tanh(MARGIN_B * (m - target) / target)
-        return s_winner, 1.0 - s_winner
-    else:
-        m = sb - sa
-        s_winner = 1 + MARGIN_A * math.tanh(MARGIN_B * (m - target) / target)
-        return 1.0 - s_winner, s_winner
+
+def infer_target(sa, sb):
+    """Infer the race target (4 or 7) of a finished match from its score.
+
+    A Race-to-4 match ends with at most 6 points (3 points + a 3-point finish),
+    so a winner with 7 or more points can only come from a Race-to-7 match.
+    Conversely, a Race-to-7 winner always has at least 7 points, so the
+    inference is exact for both formats.
+    """
+    return FINALS_TARGET_POINTS if max(sa, sb) >= FINALS_TARGET_POINTS else TARGET_POINTS
 
 
 def calculate_score_with_dominance(sa, sb):
     """Backward-compatible alias for calculate_score_with_margin with default target (TARGET_POINTS=4)."""
     return calculate_score_with_margin(sa, sb)
 
+
+# ------------- Shared rating helpers -------------
+
+_RatingUpdate = namedtuple(
+    "_RatingUpdate",
+    "ra rb ea eb ka_base kb_base ka kb new_a new_b pre_form_a pre_form_b",
+)
+
+
+def _update_form_ema(stats_entry, delta):
+    """Update the exponentially weighted form EMA of (S_i - E_i) in place."""
+    stats_entry["form_ema"] = core.ema_update(stats_entry["form_ema"], delta, FORM_EMA_ALPHA)
+
+
+def _apply_rating_update(elos, stats, a, b, s_a, s_b):
+    """Apply one Elo update (K-factors, ratings, form EMA) to a single rating pool.
+
+    Does NOT touch the win/loss/points counters; see ``_record_result``.
+    Returns a ``_RatingUpdate`` with the pre-match values needed for history logging.
+    """
+    # Lazy init of form_ema for backward compatibility
+    for bey in (a, b):
+        if "form_ema" not in stats[bey]:
+            stats[bey]["form_ema"] = None
+    pre_form_a = stats[a]["form_ema"]
+    pre_form_b = stats[b]["form_ema"]
+
+    ra, rb = elos[a], elos[b]
+    step = core.rating_step(ra, rb, stats[a]["matches"], stats[b]["matches"], pre_form_a, pre_form_b,
+                            s_a, s_b, _params())
+    elos[a], elos[b] = step["new_a"], step["new_b"]
+    stats[a]["form_ema"], stats[b]["form_ema"] = step["form_a"], step["form_b"]
+
+    return _RatingUpdate(ra, rb, step["e_a"], step["e_b"], step["kb_a"], step["kb_b"], step["k_a"], step["k_b"],
+                         step["new_a"], step["new_b"], pre_form_a, pre_form_b)
+
+
+def _record_result(stats, a, b, sa, sb):
+    """Update points, match count and win/loss counters for one match.
+
+    A draw (sa == sb) counts as a played match and adds the points, but is
+    neither a win nor a loss for either side.
+    """
+    stats[a]["for"] += sa
+    stats[a]["against"] += sb
+    stats[b]["for"] += sb
+    stats[b]["against"] += sa
+    stats[a]["matches"] += 1
+    stats[b]["matches"] += 1
+
+    if sa > sb:
+        stats[a]["wins"] += 1
+        stats[b]["losses"] += 1
+    elif sb > sa:
+        stats[b]["wins"] += 1
+        stats[a]["losses"] += 1
+
+
 # ------------- Elo update for ONE MATCH -------------
 
 
 def update_elo(a, b, sa, sb, date, elos, stats, writer=None, match_id=None, arena=None, match_type=None,
                arena_elos=None, arena_stats=None, season_id=None, tier=None, matchday=None,
-               target=TARGET_POINTS):
+               target=None):
     """
     Update ELO ratings for a match.
 
@@ -268,7 +342,8 @@ def update_elo(a, b, sa, sb, date, elos, stats, writer=None, match_id=None, aren
         season_id: Season identifier (e.g., 'S1')
         tier: Tier number (1-4)
         matchday: Matchday number
-        target: Points needed to win (4 for regular, 7 for finals)
+        target: Points needed to win (4 for regular, 7 for finals).
+            Defaults to None, which infers the target from the score via infer_target.
 
     Logic:
         - Season matches: Always update Xtreme ELO only
@@ -280,7 +355,7 @@ def update_elo(a, b, sa, sb, date, elos, stats, writer=None, match_id=None, aren
 
     # Determine which arena's ELO to update
     # Season matches always use Xtreme ELO regardless of actual arena
-    if match_type == 'season' or match_type == 'relegation' or match_type == 'season_cup':
+    if is_season_match_type(match_type):
         elo_arena = ARENA_XTREME
     else:
         elo_arena = arena
@@ -294,140 +369,46 @@ def update_elo(a, b, sa, sb, date, elos, stats, writer=None, match_id=None, aren
         active_elos = elos
         active_stats = stats
 
-    ra, rb = active_elos[a], active_elos[b]
-    ea, eb = expected(ra, rb), expected(rb, ra)
-
-    # Ensure form_ema key exists in stats (lazy init for backward compatibility)
-    if "form_ema" not in active_stats[a]:
-        active_stats[a]["form_ema"] = None
-    if "form_ema" not in active_stats[b]:
-        active_stats[b]["form_ema"] = None
-
-    # Capture pre-match form_ema for history logging
-    pre_form_ema_a = active_stats[a]["form_ema"]
-    pre_form_ema_b = active_stats[b]["form_ema"]
-
-    # Smooth K-factor with form-based adjustment
-    Ka_base = dynamic_k(active_stats[a]["matches"])
-    Kb_base = dynamic_k(active_stats[b]["matches"])
-    Ka = k_effective(Ka_base, active_stats[a]["form_ema"])
-    Kb = k_effective(Kb_base, active_stats[b]["form_ema"])
-
-    total = sa + sb
-    if total == 0:
+    if sa + sb == 0:
         return
 
-    # Use margin-based scoring (ELO Version 3)
+    # Use margin-based scoring (ELO Version 3); Race-to-7 finals are detected from the score
+    if target is None:
+        target = infer_target(sa, sb)
     s_a, s_b = calculate_score_with_margin(sa, sb, target=target)
 
-    new_a = ra + Ka * (s_a - ea)
-    new_b = rb + Kb * (s_b - eb)
-    active_elos[a], active_elos[b] = new_a, new_b
-
-    # Update form EMA: exponentially weighted mean of (S_i - E_i)
-    delta_a = s_a - ea
-    delta_b = s_b - eb
-    if active_stats[a]["form_ema"] is None:
-        active_stats[a]["form_ema"] = FORM_EMA_ALPHA * delta_a
-    else:
-        active_stats[a]["form_ema"] = FORM_EMA_ALPHA * delta_a + (1 - FORM_EMA_ALPHA) * active_stats[a]["form_ema"]
-    if active_stats[b]["form_ema"] is None:
-        active_stats[b]["form_ema"] = FORM_EMA_ALPHA * delta_b
-    else:
-        active_stats[b]["form_ema"] = FORM_EMA_ALPHA * delta_b + (1 - FORM_EMA_ALPHA) * active_stats[b]["form_ema"]
+    # Rate the active pool (K-factor with form adjustment, ratings, form EMA)
+    upd = _apply_rating_update(active_elos, active_stats, a, b, s_a, s_b)
 
     # Also update global elos if this is Xtreme arena (for backward compatibility)
     if elo_arena == ARENA_XTREME and arena_elos is not None:
-        elos[a], elos[b] = new_a, new_b
+        elos[a], elos[b] = upd.new_a, upd.new_b
 
     # ALWAYS update Combined arena for every match (regardless of which specific arena was used)
     if arena_elos is not None and ARENA_COMBINED in arena_elos and elo_arena != ARENA_COMBINED:
-        # Get Combined arena ELOs and stats
-        combined_elos = arena_elos[ARENA_COMBINED]
         combined_stats = arena_stats[ARENA_COMBINED] if arena_stats else stats
-
-        # Ensure form_ema in combined stats
-        if "form_ema" not in combined_stats[a]:
-            combined_stats[a]["form_ema"] = None
-        if "form_ema" not in combined_stats[b]:
-            combined_stats[b]["form_ema"] = None
-
-        # Calculate Combined arena update
-        rc_a, rc_b = combined_elos[a], combined_elos[b]
-        ec_a, ec_b = expected(rc_a, rc_b), expected(rc_b, rc_a)
-        Kc_a = k_effective(dynamic_k(combined_stats[a]["matches"]), combined_stats[a]["form_ema"])
-        Kc_b = k_effective(dynamic_k(combined_stats[b]["matches"]), combined_stats[b]["form_ema"])
-
-        new_c_a = rc_a + Kc_a * (s_a - ec_a)
-        new_c_b = rc_b + Kc_b * (s_b - ec_b)
-        combined_elos[a], combined_elos[b] = new_c_a, new_c_b
-
-        # Update combined form EMA
-        delta_c_a = s_a - ec_a
-        delta_c_b = s_b - ec_b
-        if combined_stats[a]["form_ema"] is None:
-            combined_stats[a]["form_ema"] = FORM_EMA_ALPHA * delta_c_a
-        else:
-            old_ema_a = combined_stats[a]["form_ema"]
-            combined_stats[a]["form_ema"] = (
-                FORM_EMA_ALPHA * delta_c_a +
-                (1 - FORM_EMA_ALPHA) * old_ema_a
-            )
-        if combined_stats[b]["form_ema"] is None:
-            combined_stats[b]["form_ema"] = FORM_EMA_ALPHA * delta_c_b
-        else:
-            old_ema_b = combined_stats[b]["form_ema"]
-            combined_stats[b]["form_ema"] = (
-                FORM_EMA_ALPHA * delta_c_b +
-                (1 - FORM_EMA_ALPHA) * old_ema_b
-            )
-
-        # Update Combined arena stats
-        combined_stats[a]["for"] += sa
-        combined_stats[a]["against"] += sb
-        combined_stats[b]["for"] += sb
-        combined_stats[b]["against"] += sa
-        combined_stats[a]["matches"] += 1
-        combined_stats[b]["matches"] += 1
-
-        if sa > sb:
-            combined_stats[a]["wins"] += 1
-            combined_stats[b]["losses"] += 1
-        else:
-            combined_stats[b]["wins"] += 1
-            combined_stats[a]["losses"] += 1
+        _apply_rating_update(arena_elos[ARENA_COMBINED], combined_stats, a, b, s_a, s_b)
+        _record_result(combined_stats, a, b, sa, sb)
 
     # Write to history file
     if writer is not None:
         writer.writerow([
             match_id, date, a, b, sa, sb,
-            round(ra, 2), round(rb, 2), round(new_a, 2), round(new_b, 2),
+            round(upd.ra, 2), round(upd.rb, 2), round(upd.new_a, 2), round(upd.new_b, 2),
             arena, elo_arena,  # Add which arena's ELO was updated
             match_type or 'exhibition',
             season_id or '',
             tier or '',
             matchday or '',
-            round(Ka_base, 4), round(Kb_base, 4),
-            round(Ka, 4), round(Kb, 4),
-            round(ea, 4), round(eb, 4),
+            round(upd.ka_base, 4), round(upd.kb_base, 4),
+            round(upd.ka, 4), round(upd.kb, 4),
+            round(upd.ea, 4), round(upd.eb, 4),
             round(s_a, 4), round(s_b, 4),
-            round(pre_form_ema_a, 4) if pre_form_ema_a is not None else '',
-            round(pre_form_ema_b, 4) if pre_form_ema_b is not None else '',
+            round(upd.pre_form_a, 4) if upd.pre_form_a is not None else '',
+            round(upd.pre_form_b, 4) if upd.pre_form_b is not None else '',
         ])
 
-    active_stats[a]["for"] += sa
-    active_stats[a]["against"] += sb
-    active_stats[b]["for"] += sb
-    active_stats[b]["against"] += sa
-    active_stats[a]["matches"] += 1
-    active_stats[b]["matches"] += 1
-
-    if sa > sb:
-        active_stats[a]["wins"] += 1
-        active_stats[b]["losses"] += 1
-    else:
-        active_stats[b]["wins"] += 1
-        active_stats[a]["losses"] += 1
+    _record_result(active_stats, a, b, sa, sb)
 
 # ------------- Calculate winrates -------------
 
@@ -467,7 +448,8 @@ def generate_match_snapshots(matches_list, input_file, snapshots_dir, pipeline_s
             snapshot_elos[bey] = elo
 
     # Initialize all beys from registry
-    for bey_name in all_bey_blades:
+    # Sorted for a deterministic order: beys with equal ELO keep their insertion order in the ranking
+    for bey_name in sorted(all_bey_blades):
         _ = snapshot_elos[bey_name]
 
     # Track previous positions and ELOs for delta calculations
@@ -509,7 +491,7 @@ def generate_match_snapshots(matches_list, input_file, snapshots_dir, pipeline_s
         match_type = match.get("MatchType", "exhibition")
         arena = match.get("arena", "Xtreme")
         updates_xtreme = (
-            match_type in ("season", "relegation", "season_cup")
+            is_season_match_type(match_type)
             or normalize_arena_name(arena) == ARENA_XTREME
         )
 
@@ -593,6 +575,14 @@ def generate_match_snapshots(matches_list, input_file, snapshots_dir, pipeline_s
 # ----------------- ELO PIPELINE -------------------
 
 
+def _ensure_output_dirs(dirs=(), files=()):
+    """Create every directory in ``dirs`` and the parent directory of every path in ``files``."""
+    targets = list(dirs) + [os.path.dirname(f) for f in files]
+    for target_dir in targets:
+        if target_dir:
+            os.makedirs(target_dir, exist_ok=True)
+
+
 def run_elo_pipeline(pipeline_config):
     pipeline_mode = pipeline_config["mode"]
     input_file = pipeline_config["input_file"]
@@ -651,6 +641,12 @@ def run_elo_pipeline(pipeline_config):
             # Copy starting ELOs to all arenas
             for arena in ALL_ARENAS:  # Changed from SUPPORTED_ARENAS to ALL_ARENAS to include Combined
                 arena_elos[arena][bey] = elo
+
+    # Make sure all output directories exist (fresh clones only contain the inputs)
+    _ensure_output_dirs(
+        dirs=(ELO_DIR, ANALYTICS_DIR, LEADERBOARD_DIR, LEADERBOARD_SNAPSHOTS_DIR),
+        files=(leaderboard_file, history_file, timeseries_file, position_file),
+    )
 
     # --- Full history CSV ---
     with open(input_file, newline="", encoding="utf-8") as f_in, \
@@ -829,7 +825,8 @@ def run_elo_pipeline(pipeline_config):
 
     # Add all beys from beys_data.json that don't have match history yet
     # Use Xtreme arena stats for the main leaderboard
-    for bey_name in all_bey_blades:
+    # Sorted for a deterministic order of beys without match history (ties in the ranking)
+    for bey_name in sorted(all_bey_blades):
         if bey_name not in [row["Name"] for row in tour_rows]:
             xtreme_stats = arena_stats[ARENA_XTREME][bey_name]
             tour_rows.append({
@@ -1128,7 +1125,7 @@ def run_elo_pipeline(pipeline_config):
                     if old_pos != new_pos:
                         affected_beys.add(bey)
 
-            for bey in affected_beys:
+            for bey in sorted(affected_beys):  # sorted: deterministic row order independent of the hash seed
                 old_pos = previous_positions.get(bey)
                 new_pos = current_positions[bey]
 

@@ -15,12 +15,24 @@ Generates per season and tier:
 import json
 import os
 import sys
+import warnings
 
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 import seaborn as sns
+
+# seaborn 0.13.2 (latest release) still calls ax.bxp(vert=...), which Matplotlib 3.11
+# deprecates in favour of `orientation`. Hide only that one message; it is not our code.
+# NOTE: Matplotlib 3.13 removes `vert`, so sns.boxplot below needs a newer seaborn or a
+# switch to ax.boxplot(orientation=...) before upgrading Matplotlib that far.
+warnings.filterwarnings(
+    "ignore",
+    message=r"vert: bool was deprecated",
+    category=DeprecationWarning,
+    module=r"seaborn\.categorical",
+)
 
 # Add parent directory to path for imports
 script_dir = os.path.dirname(os.path.abspath(__file__))

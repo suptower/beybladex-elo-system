@@ -36,7 +36,6 @@ import csv
 import itertools
 import math
 import os
-from typing import Optional
 
 import sys
 import os as _os
@@ -46,6 +45,14 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
 from src.config.paths import ELO_HISTORY_CSV, ELO_TUNE_RESULTS_CSV  # noqa: E402
+from src.elo import elo_core as core  # noqa: E402
+from src.elo.beyblade_elo import (  # noqa: E402
+    FORM_ALPHA, FORM_WINDOW, K_MAX, K_MIN, K_TAU, MARGIN_A, MARGIN_B, infer_target,
+)
+from src.elo.eval_stats import (  # noqa: E402
+    bootstrap_mean_ci, constant_baseline, log_losses, paired_difference_ci,
+    side_rate_baseline, verdict,
+)
 
 # ── File paths ──────────────────────────────────────────────────────────────
 ELO_HISTORY_FILE = ELO_HISTORY_CSV
@@ -67,14 +74,15 @@ CYAN = "\033[36m"
 RED = "\033[31m"
 
 # ── Default / current parameter values ─────────────────────────────────────
+# Taken from the production module so the tuner can never start from stale values.
 DEFAULTS = dict(
-    k_max=40,
-    k_min=12,
-    k_tau=15,
-    form_alpha=3.0,
-    form_win=14,
-    margin_a=0.18,
-    margin_b=2.6,
+    k_max=K_MAX,
+    k_min=K_MIN,
+    k_tau=K_TAU,
+    form_alpha=FORM_ALPHA,
+    form_win=FORM_WINDOW,
+    margin_a=MARGIN_A,
+    margin_b=MARGIN_B,
 )
 
 # ── Search grid ─────────────────────────────────────────────────────────────
@@ -91,36 +99,8 @@ SEARCH_GRID = dict(
 
 
 # ────────────────────────────────────────────────────────────────────────────
-#  Core ELO functions (parametrised versions, no global state)
+#  Core ELO functions: shared with production (src/elo/elo_core.py)
 # ────────────────────────────────────────────────────────────────────────────
-
-def dynamic_k(matches: int, k_max: float, k_min: float, k_tau: float) -> float:
-    return k_min + (k_max - k_min) * math.exp(-matches / k_tau)
-
-
-def k_effective(k_base: float, form_ema: Optional[float], form_alpha: float) -> float:
-    if form_ema is None:
-        return k_base
-    return k_base * (1.0 + form_alpha * abs(form_ema))
-
-
-def expected_score(r_a: float, r_b: float) -> float:
-    return 1.0 / (1.0 + 10.0 ** (-(r_a - r_b) / 400.0))
-
-
-def score_with_margin(sa: int, sb: int, margin_a: float, margin_b: float,
-                      target: int = TARGET_POINTS):
-    if sa > sb:
-        m = sa - sb
-        s_w = 1.0 + margin_a * math.tanh(margin_b * (m - target) / target)
-        return s_w, 1.0 - s_w
-    elif sb > sa:
-        m = sb - sa
-        s_w = 1.0 + margin_a * math.tanh(margin_b * (m - target) / target)
-        return 1.0 - s_w, s_w
-    else:
-        return 0.5, 0.5
-
 
 # ────────────────────────────────────────────────────────────────────────────
 #  Replay ELO and collect (expected_prob, binary_outcome) for eval matches
@@ -128,17 +108,10 @@ def score_with_margin(sa: int, sb: int, margin_a: float, margin_b: float,
 
 def replay_elo(matches: list, holdout_start_idx: int, params: dict) -> list:
     """
-    Replay the ELO sequence with the given params.  Return a list of
-    (exp_a, outcome) tuples for matches whose index >= holdout_start_idx.
+    Replay the ELO sequence with the given params (same formulas as production, via elo_core).
+    Return a list of (exp_a, outcome) tuples for matches whose index >= holdout_start_idx.
     """
-    k_max = params["k_max"]
-    k_min = params["k_min"]
-    k_tau = params["k_tau"]
-    form_alpha = params["form_alpha"]
-    form_win = params["form_win"]
-    margin_a = params["margin_a"]
-    margin_b = params["margin_b"]
-    ema_alpha = 2.0 / (form_win + 1)
+    p = core.EloParams(**params)
 
     elos: dict = {}
     match_cnt: dict = {}
@@ -151,42 +124,20 @@ def replay_elo(matches: list, holdout_start_idx: int, params: dict) -> list:
         sa = int(row["ScoreA"])
         sb = int(row["ScoreB"])
 
-        r_a = elos.get(bey_a, START_ELO)
-        r_b = elos.get(bey_b, START_ELO)
-        n_a = match_cnt.get(bey_a, 0)
-        n_b = match_cnt.get(bey_b, 0)
-
-        kb_a = dynamic_k(n_a, k_max, k_min, k_tau)
-        kb_b = dynamic_k(n_b, k_max, k_min, k_tau)
-        ke_a = k_effective(kb_a, form_emas.get(bey_a), form_alpha)
-        ke_b = k_effective(kb_b, form_emas.get(bey_b), form_alpha)
-
-        e_a = expected_score(r_a, r_b)
-        e_b = 1.0 - e_a
-
-        s_a, s_b = score_with_margin(sa, sb, margin_a, margin_b)
+        s_a, s_b = core.score_with_margin(sa, sb, infer_target(sa, sb), p)
+        step = core.rating_step(
+            elos.get(bey_a, START_ELO), elos.get(bey_b, START_ELO),
+            match_cnt.get(bey_a, 0), match_cnt.get(bey_b, 0),
+            form_emas.get(bey_a), form_emas.get(bey_b), s_a, s_b, p)
 
         # Record prediction for eval window
         if idx >= holdout_start_idx:
-            outcome = 1 if sa > sb else 0
-            results.append((e_a, outcome))
+            results.append((step["e_a"], 1 if sa > sb else 0))
 
-        # Update state
-        delta_a = s_a - e_a
-        delta_b = s_b - e_b
-
-        elos[bey_a] = r_a + ke_a * delta_a
-        elos[bey_b] = r_b + ke_b * delta_b
-        match_cnt[bey_a] = n_a + 1
-        match_cnt[bey_b] = n_b + 1
-
-        # Update EMA
-        old_ema_a = form_emas.get(bey_a)
-        old_ema_b = form_emas.get(bey_b)
-        form_emas[bey_a] = (ema_alpha * delta_a if old_ema_a is None
-                            else ema_alpha * delta_a + (1 - ema_alpha) * old_ema_a)
-        form_emas[bey_b] = (ema_alpha * delta_b if old_ema_b is None
-                            else ema_alpha * delta_b + (1 - ema_alpha) * old_ema_b)
+        elos[bey_a], elos[bey_b] = step["new_a"], step["new_b"]
+        match_cnt[bey_a] = match_cnt.get(bey_a, 0) + 1
+        match_cnt[bey_b] = match_cnt.get(bey_b, 0) + 1
+        form_emas[bey_a], form_emas[bey_b] = step["form_a"], step["form_b"]
 
     return results
 
@@ -205,6 +156,46 @@ def compute_log_loss(preds: list) -> float:
 
 def compute_brier(preds: list) -> float:
     return sum((p - o) ** 2 for p, o in preds) / len(preds)
+
+
+def reference_models(matches: list, holdout_start: int) -> dict:
+    """Simple reference models, each as a list of P(A wins) on the hold-out window.
+
+    Used to judge whether the full model (and any tuned variant) is better than
+    something much simpler: a coin flip, the side-A rate, a plain fixed-K Elo, and
+    the current model without form adjustment and margin.
+    """
+    outcomes = [1 if int(m["ScoreA"]) > int(m["ScoreB"]) else 0 for m in matches]
+    side = side_rate_baseline(outcomes)[holdout_start:]
+    out = {
+        "always 50 %": constant_baseline(len(matches) - holdout_start),
+        "side-A win rate": side,
+    }
+    for k in (16, 24):
+        params = dict(DEFAULTS, k_max=k, k_min=k, form_alpha=0.0, margin_a=0.0)
+        out[f"plain Elo, fixed K={k}"] = [p for p, _ in replay_elo(matches, holdout_start, params)]
+    params = dict(DEFAULTS, form_alpha=0.0, margin_a=0.0)
+    out["v3 without form + margin"] = [p for p, _ in replay_elo(matches, holdout_start, params)]
+    return out
+
+
+def compare_to_references(preds: list, matches: list, holdout_start: int) -> list:
+    """Hold-out log loss of preds against each reference model, with paired 95 % CIs.
+
+    Returns rows (name, log_loss, diff, lo, hi, verdict); diff is preds minus the
+    reference, so a negative value means preds is better. Match days are resampled.
+    """
+    outcomes = [o for _, o in preds]
+    probs = [p for p, _ in preds]
+    dates = [m["Date"] for m in matches[holdout_start:]]
+    clusters = dates if all(dates) else None
+    own = log_losses(probs, outcomes)
+    rows = []
+    for name, ref_probs in reference_models(matches, holdout_start).items():
+        ref = log_losses(ref_probs, outcomes)
+        diff, lo, hi = paired_difference_ci(own, ref, clusters=clusters)
+        rows.append((name, sum(ref) / len(ref), diff, lo, hi, verdict(lo, hi)))
+    return rows
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -258,7 +249,17 @@ def main():
     baseline_ll = compute_log_loss(baseline_preds)
     baseline_bs = compute_brier(baseline_preds)
     print(f"  Default Log Loss  : {baseline_ll:.4f}")
-    print(f"  Default Brier     : {baseline_bs:.4f}\n")
+    print(f"  Default Brier     : {baseline_bs:.4f}")
+    dates = [m["Date"] for m in matches[holdout_start:]]
+    own = log_losses([p for p, _ in baseline_preds], [o for _, o in baseline_preds])
+    _, ll_lo, ll_hi = bootstrap_mean_ci(own, dates if all(dates) else None)
+    print(f"  Default Log Loss 95% CI : [{ll_lo:.4f}, {ll_hi:.4f}]  (coin flip = 0.6931)\n")
+
+    print(f"{YELLOW}Reference models on the hold-out (current default vs. simpler models):{RESET}")
+    for name, ref_ll, diff, lo, hi, v in compare_to_references(baseline_preds, matches, holdout_start):
+        print(f"  {name:<26} log loss {ref_ll:.4f}   default minus it: {diff:+.4f} "
+              f"[{lo:+.4f}, {hi:+.4f}]  {v}")
+    print()
 
     # ── Grid search ─────────────────────────────────────────────────────────
     keys = list(SEARCH_GRID.keys())
@@ -315,6 +316,13 @@ def main():
           f"Δ {best['log_loss'] - baseline_ll:+.4f})")
     print(f"  {'Brier Score':<14} : {best['brier']:.4f}  (default: {baseline_bs:.4f}  "
           f"Δ {best['brier'] - baseline_bs:+.4f})")
+
+    best_preds = replay_elo(matches, holdout_start, {k: best[k] for k in DEFAULTS})
+    best_losses = log_losses([p for p, _ in best_preds], [o for _, o in best_preds])
+    d, d_lo, d_hi = paired_difference_ci(best_losses, own, clusters=dates if all(dates) else None)
+    print(f"  Best minus default log loss: {d:+.4f}  95% CI [{d_lo:+.4f}, {d_hi:+.4f}]  → {verdict(d_lo, d_hi)}")
+    print(f"  {YELLOW}(the best of {len(results)} combinations is selected on this same window, so even a \"better\" "
+          f"verdict is optimistic){RESET}")
 
     if best["log_loss"] >= baseline_ll:
         print(f"\n  {YELLOW}⚠  No combination beats the default on this hold-out window.{RESET}")

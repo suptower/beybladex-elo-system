@@ -109,8 +109,7 @@ def load_advanced_stats():
                 name = row['Bey']
                 advanced[name] = {
                     'volatility': float(row['Volatility']),
-                    'trend': float(row['ELOTrend']),
-                    'power_index': float(row['PowerIndex'])
+                    'trend': float(row['ELOTrend'])
                 }
     except FileNotFoundError:
         print(f"{YELLOW}Warning: {ADVANCED_LEADERBOARD_CSV} not found, using defaults{RESET}")
