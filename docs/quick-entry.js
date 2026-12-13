@@ -1821,7 +1821,6 @@ function renderMatchCards() {
         const isComplete = match.winner && match.beyA && match.beyB;
         const isIncomplete = !isComplete && (match.scoreA > 0 || match.scoreB > 0 || match.beyA || match.beyB);
         const cardClass = isComplete ? 'complete' : (isIncomplete ? 'incomplete' : '');
-        const hasRounds = match.rounds && match.rounds.length > 0;
         
         return `
             <div class="match-card ${cardClass}" data-index="${index}">
@@ -1997,7 +1996,6 @@ function getParticipantsForMatch(match) {
 }
 
 function renderBeySelect(selectedBey, matchIndex, player) {
-    const escapedSelectedBey = escapeHtml(selectedBey);
     const match = state.matches[matchIndex] || {};
     const groupInfo = getParticipantsForMatch(match);
     
