@@ -1,0 +1,244 @@
+{
+  "type_stats": {
+    "attack": {
+      "id": "attack",
+      "name": "Attack",
+      "icon": "",
+      "color": "#ef4444",
+      "bey_count": 22,
+      "beys": [
+        "FoxBrush",
+        "ImpactDrake",
+        "CobaltDragoon",
+        "DranDagger",
+        "DranSword",
+        "DranBuster",
+        "TyrannoBeat",
+        "SharkEdge",
+        "PhoenixWing",
+        "PegasusBlast",
+        "DranBrave",
+        "SamuraiSaber",
+        "SharkScale",
+        "CobaltDrake",
+        "ValkyrieVolt",
+        "HellsBrave",
+        "TyrannoRoar",
+        "SamuraiSteel",
+        "MeteorDragoon",
+        "DranStrike",
+        "BahamutBlitz",
+        "AeroPegasus"
+      ],
+      "avg_elo": 1014.23,
+      "elo_std": 76.48,
+      "avg_winrate": 0.5363,
+      "avg_dominance": 0.09,
+      "upset_rate": 0.3361,
+      "total_matches": 593
+    },
+    "stamina": {
+      "id": "stamina",
+      "name": "Stamina",
+      "icon": "",
+      "color": "#10b981",
+      "bey_count": 12,
+      "beys": [
+        "CerberusFlame",
+        "ViperTail",
+        "SilverWolf",
+        "WizardRod",
+        "WizardArrow",
+        "PhoenixRudder",
+        "WizardArc",
+        "WolfHunt",
+        "ClockMirage",
+        "SamuraiCalibur",
+        "GhostCircle",
+        "BrachioWhip"
+      ],
+      "avg_elo": 972.25,
+      "elo_std": 73.82,
+      "avg_winrate": 0.4659,
+      "avg_dominance": -1.0,
+      "upset_rate": 0.5,
+      "total_matches": 264
+    },
+    "defense": {
+      "id": "defense",
+      "name": "Defense",
+      "icon": "",
+      "color": "#3b82f6",
+      "bey_count": 11,
+      "beys": [
+        "KnightMail",
+        "RhinoReaper",
+        "GolemRock",
+        "PerseusDark",
+        "LeonCrest",
+        "BlackShell",
+        "WyvernHover",
+        "TriceraPress",
+        "PhoenixFlare",
+        "MummyCurse",
+        "BucksAntlers"
+      ],
+      "avg_elo": 994.09,
+      "elo_std": 47.16,
+      "avg_winrate": 0.4621,
+      "avg_dominance": -0.06,
+      "upset_rate": 0.4928,
+      "total_matches": 277
+    },
+    "balance": {
+      "id": "balance",
+      "name": "Balance",
+      "icon": "",
+      "color": "#8b5cf6",
+      "bey_count": 15,
+      "beys": [
+        "WeissTiger",
+        "TuskMammoth",
+        "UnicornSting",
+        "HellsChain",
+        "WhaleFlame",
+        "ScorpioSpear",
+        "HellsReaper",
+        "HellsHammer",
+        "LeonClaw",
+        "WhaleWave",
+        "CrimsonGaruda",
+        "SolEclipse",
+        "EmperorMight",
+        "ShelterDrake",
+        "BulletGriffon"
+      ],
+      "avg_elo": 993.87,
+      "elo_std": 58.79,
+      "avg_winrate": 0.4953,
+      "avg_dominance": -0.27,
+      "upset_rate": 0.4273,
+      "total_matches": 430
+    }
+  },
+  "matchup_matrix": {
+    "balance": {
+      "attack": {
+        "winrate": 0.4556,
+        "wins": 82,
+        "losses": 98,
+        "total": 180
+      },
+      "defense": {
+        "winrate": 0.5181,
+        "wins": 43,
+        "losses": 40,
+        "total": 83
+      },
+      "stamina": {
+        "winrate": 0.5132,
+        "wins": 39,
+        "losses": 37,
+        "total": 76
+      }
+    },
+    "attack": {
+      "balance": {
+        "winrate": 0.5444,
+        "wins": 98,
+        "losses": 82,
+        "total": 180
+      },
+      "defense": {
+        "winrate": 0.5913,
+        "wins": 68,
+        "losses": 47,
+        "total": 115
+      },
+      "stamina": {
+        "winrate": 0.5636,
+        "wins": 62,
+        "losses": 48,
+        "total": 110
+      }
+    },
+    "defense": {
+      "attack": {
+        "winrate": 0.4087,
+        "wins": 47,
+        "losses": 68,
+        "total": 115
+      },
+      "balance": {
+        "winrate": 0.4819,
+        "wins": 40,
+        "losses": 43,
+        "total": 83
+      },
+      "stamina": {
+        "winrate": 0.5532,
+        "wins": 26,
+        "losses": 21,
+        "total": 47
+      }
+    },
+    "stamina": {
+      "attack": {
+        "winrate": 0.4364,
+        "wins": 48,
+        "losses": 62,
+        "total": 110
+      },
+      "balance": {
+        "winrate": 0.4868,
+        "wins": 37,
+        "losses": 39,
+        "total": 76
+      },
+      "defense": {
+        "winrate": 0.4468,
+        "wins": 21,
+        "losses": 26,
+        "total": 47
+      }
+    }
+  },
+  "meta_insights": {
+    "dominant_type": {
+      "id": "attack",
+      "name": "Attack",
+      "avg_elo": 1014.23,
+      "reason": "Highest average ELO rating"
+    },
+    "most_reliable": {
+      "id": "attack",
+      "name": "Attack",
+      "avg_winrate": 0.5363,
+      "upset_rate": 0.3361,
+      "reason": "High winrate with low upset rate"
+    },
+    "most_volatile": {
+      "id": "stamina",
+      "name": "Stamina",
+      "upset_rate": 0.5,
+      "reason": "Highest upset rate"
+    },
+    "highest_winrate": {
+      "id": "attack",
+      "name": "Attack",
+      "avg_winrate": 0.5363,
+      "reason": "Best overall win percentage"
+    },
+    "most_active": {
+      "id": "attack",
+      "name": "Attack",
+      "total_matches": 593,
+      "reason": "Most matches played"
+    }
+  },
+  "summary": {
+    "total_types": 4,
+    "total_beys_classified": 60,
+    "total_matches_analyzed": 864
+  }
+}
