@@ -42,7 +42,7 @@ if _root not in sys.path:
 del _os, _root
 from src.config.paths import SEASON_DIR  # noqa: E402
 
-from season_manager import calculate_season_points  # noqa: E402
+from season_manager import calculate_season_points, get_season_format, sort_table_head_to_head  # noqa: E402
 
 
 def generate_table_snapshot(
@@ -91,6 +91,8 @@ def generate_table_snapshot(
         "rl": 0,
     })
 
+    h2h = defaultdict(lambda: defaultdict(int))
+
     # Process matches
     for match in relevant_matches:
         bey_a = match["bey_a"]
@@ -100,6 +102,9 @@ def generate_table_snapshot(
 
         # Calculate season points
         sp_a, sp_b = calculate_season_points(score_a, score_b)
+
+        h2h[bey_a][bey_b] += sp_a
+        h2h[bey_b][bey_a] += sp_b
 
         # Update standings for bey_a
         standings[bey_a]["bey"] = bey_a
@@ -150,12 +155,15 @@ def generate_table_snapshot(
 
     # Convert to list and sort
     table = list(standings.values())
-    table.sort(key=lambda x: (
-        -x["season_points"],  # Higher is better
-        -x["point_diff"],     # Higher is better
-        -x["points_for"],     # Higher is better
-        -x["elo"]             # Higher is better
-    ))
+    if get_season_format(season_id).get("tiebreak") == "h2h":
+        table = sort_table_head_to_head(table, h2h)
+    else:
+        table.sort(key=lambda x: (
+            -x["season_points"],  # Higher is better
+            -x["point_diff"],     # Higher is better
+            -x["points_for"],     # Higher is better
+            -x["elo"]             # Higher is better
+        ))
 
     return table
 

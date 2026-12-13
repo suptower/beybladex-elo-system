@@ -98,6 +98,23 @@ class TestQuickEntrySeason4:
         # 4. BeyA: 6 pts, +4 diff, 8 PF
         assert sorted_names == ['BeyB', 'BeyC', 'BeyD', 'BeyA']
 
+    def test_sort_tier_standings_head_to_head(self):
+        js = """
+        const qe = require('./docs/quick-entry.js');
+        const raw = {
+            'BeyA': { bey: 'BeyA', seasonPoints: 6, pointDiff: -2, pointsFor: 8, elo: 1000, h2h: { BeyB: 3 } },
+            'BeyB': { bey: 'BeyB', seasonPoints: 6, pointDiff: 5, pointsFor: 9, elo: 1000, h2h: { BeyA: 0 } },
+            'BeyC': { bey: 'BeyC', seasonPoints: 3, pointDiff: 9, pointsFor: 9, elo: 1000, h2h: {} }
+        };
+        console.log(JSON.stringify({
+            h2h: qe.sortTierStandings(raw, { headToHead: true }).map(s => s.bey),
+            plain: qe.sortTierStandings(raw).map(s => s.bey)
+        }));
+        """
+        result = run_node_code(js)
+        assert result['h2h'] == ['BeyA', 'BeyB', 'BeyC']
+        assert result['plain'] == ['BeyB', 'BeyA', 'BeyC']
+
     def test_get_participants_for_match(self):
         js = """
         const qe = require('./docs/quick-entry.js');

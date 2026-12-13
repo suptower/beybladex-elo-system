@@ -428,8 +428,52 @@ function getSimulatedFixturesForTier(tier) {
     return Object.values(simulatedFixtureResults).filter(result => Number(result.tier) === tier);
 }
 
+/**
+ * Sort a league table in place. Tables that carry head-to-head data (Season 4+)
+ * use: season points, head-to-head among the tied Beys, point difference,
+ * points scored, ELO. Older tables keep the original order without head-to-head.
+ */
+function sortLeagueTable(table) {
+    const useH2H = table.length > 0 && table.every(entry => entry.h2h && typeof entry.h2h === 'object');
+    if (!useH2H) {
+        return table.sort((a, b) => (
+            b.season_points - a.season_points ||
+            b.point_diff - a.point_diff ||
+            b.points_for - a.points_for ||
+            b.elo - a.elo
+        ));
+    }
+    const sorted = [...table].sort((a, b) => b.season_points - a.season_points);
+    const result = [];
+    let i = 0;
+    while (i < sorted.length) {
+        let j = i;
+        while (j < sorted.length && sorted[j].season_points === sorted[i].season_points) j++;
+        const group = sorted.slice(i, j);
+        if (group.length > 1) {
+            const names = new Set(group.map(entry => entry.bey));
+            const mini = new Map(group.map(entry => [
+                entry.bey,
+                Object.entries(entry.h2h)
+                    .filter(([opp]) => names.has(opp))
+                    .reduce((sum, [, pts]) => sum + pts, 0)
+            ]));
+            group.sort((a, b) => (
+                mini.get(b.bey) - mini.get(a.bey) ||
+                b.point_diff - a.point_diff ||
+                b.points_for - a.points_for ||
+                b.elo - a.elo
+            ));
+        }
+        result.push(...group);
+        i = j;
+    }
+    table.splice(0, table.length, ...result);
+    return table;
+}
+
 function buildSimulatedTable(baseTable, simulatedFixtures, hasSnapshots) {
-    const table = baseTable.map(entry => ({ ...entry }));
+    const table = baseTable.map(entry => ({ ...entry, h2h: entry.h2h ? { ...entry.h2h } : entry.h2h }));
     const entryMap = new Map(table.map(entry => [entry.bey, entry]));
     const basePositions = new Map(baseTable.map(entry => [entry.bey, entry.position]));
 
@@ -454,6 +498,11 @@ function buildSimulatedTable(baseTable, simulatedFixtures, hasSnapshots) {
         const scoreA = fixture.score_a;
         const scoreB = fixture.score_b;
         const [spA, spB] = calculateSeasonPoints(scoreA, scoreB);
+
+        if (entryA.h2h && entryB.h2h) {
+            entryA.h2h[fixture.bey_b] = (entryA.h2h[fixture.bey_b] || 0) + spA;
+            entryB.h2h[fixture.bey_a] = (entryB.h2h[fixture.bey_a] || 0) + spB;
+        }
 
         entryA.matches += 1;
         entryB.matches += 1;
@@ -485,12 +534,7 @@ function buildSimulatedTable(baseTable, simulatedFixtures, hasSnapshots) {
         entry.ppw = (entry.rw ?? 0) > 0 ? entry.points_for / entry.rw : 0;
     });
 
-    table.sort((a, b) => (
-        b.season_points - a.season_points ||
-        b.point_diff - a.point_diff ||
-        b.points_for - a.points_for ||
-        b.elo - a.elo
-    ));
+    sortLeagueTable(table);
 
     table.forEach((entry, index) => {
         entry.position = index + 1;
