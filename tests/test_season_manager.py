@@ -1007,3 +1007,71 @@ class TestSeason4Rules:
         assert len(cl_promotions) == 5
         assert [p["bey"] for p in cl_promotions] == ["CL-Bey1", "CL-Bey2", "CL-Bey3", "CL-Bey4", "CL-Bey5"]
         assert all(p["to_tier"] == 3 for p in cl_promotions)
+
+
+class TestHeadToHeadTiebreak:
+    """Season 4: season points -> head-to-head -> point diff -> points scored -> ELO."""
+
+    @staticmethod
+    def _m(a, b, sa, sb, season="S4", elo_a=1500, elo_b=1500):
+        return {
+            "match_type": "season", "season_id": season, "tier": 1,
+            "bey_a": a, "bey_b": b, "score_a": sa, "score_b": sb,
+            "elo_a": elo_a, "elo_b": elo_b,
+        }
+
+    @classmethod
+    def _two_way_tie(cls, season):
+        # A and B both finish on 6 points; B has the better point difference,
+        # A won the direct match.
+        return [
+            cls._m("A", "B", 4, 3, season),
+            cls._m("A", "C", 4, 3, season),
+            cls._m("D", "A", 4, 0, season),
+            cls._m("B", "C", 4, 1, season),
+            cls._m("B", "D", 4, 1, season),
+            cls._m("C", "D", 4, 3, season),
+        ]
+
+    def test_direct_result_beats_point_diff_for_two_beys(self):
+        table = {e["bey"]: e for e in get_league_table(self._two_way_tie("S4"), 1, "S4")}
+        assert table["A"]["season_points"] == table["B"]["season_points"] == 6
+        assert table["B"]["point_diff"] > table["A"]["point_diff"]
+        assert table["A"]["position"] < table["B"]["position"]
+
+    def test_legacy_seasons_keep_point_diff_first(self):
+        table = {e["bey"]: e for e in get_league_table(self._two_way_tie("S3"), 1, "S3")}
+        assert table["B"]["position"] < table["A"]["position"]
+        assert "h2h" not in table["A"]
+
+    def test_three_way_cycle_falls_back_to_point_diff(self):
+        # A beats B, B beats C, C beats A: the mini table is level, point diff decides.
+        matches = [
+            self._m("A", "B", 4, 3),
+            self._m("B", "C", 4, 2),
+            self._m("C", "A", 4, 1),
+        ]
+        table = get_league_table(matches, 1, "S4")
+        assert [e["bey"] for e in table] == ["B", "C", "A"]
+
+    def test_three_way_tie_uses_mini_table(self):
+        # A, B, C all on 6 points. Mini table: A 6, B 3, C 0. Overall point diff
+        # is the other way round (C best, A worst) and must not decide.
+        matches = [
+            self._m("A", "B", 4, 3), self._m("A", "C", 4, 3), self._m("B", "C", 4, 3),
+            self._m("D", "A", 4, 0), self._m("E", "A", 4, 0),
+            self._m("B", "D", 4, 3), self._m("E", "B", 4, 0),
+            self._m("C", "D", 4, 3), self._m("C", "E", 4, 3),
+        ]
+        table = {e["bey"]: e for e in get_league_table(matches, 1, "S4")}
+        assert table["A"]["season_points"] == table["B"]["season_points"] == table["C"]["season_points"] == 6
+        assert table["C"]["point_diff"] > table["B"]["point_diff"] > table["A"]["point_diff"]
+        assert table["A"]["position"] < table["B"]["position"] < table["C"]["position"]
+
+    def test_elo_is_last_resort(self):
+        matches = [
+            self._m("A", "B", 4, 3, elo_a=1400, elo_b=1600),
+            self._m("B", "A", 4, 3, elo_a=1600, elo_b=1400),
+        ]
+        table = get_league_table(matches, 1, "S4")
+        assert [e["bey"] for e in table] == ["B", "A"]

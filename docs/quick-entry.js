@@ -1821,6 +1821,7 @@ function renderMatchCards() {
         const isComplete = match.winner && match.beyA && match.beyB;
         const isIncomplete = !isComplete && (match.scoreA > 0 || match.scoreB > 0 || match.beyA || match.beyB);
         const cardClass = isComplete ? 'complete' : (isIncomplete ? 'incomplete' : '');
+        const hasRounds = match.rounds && match.rounds.length > 0;
         
         return `
             <div class="match-card ${cardClass}" data-index="${index}">
@@ -1996,6 +1997,7 @@ function getParticipantsForMatch(match) {
 }
 
 function renderBeySelect(selectedBey, matchIndex, player) {
+    const escapedSelectedBey = escapeHtml(selectedBey);
     const match = state.matches[matchIndex] || {};
     const groupInfo = getParticipantsForMatch(match);
     
@@ -2343,6 +2345,7 @@ function calculateSeasonTierStandings() {
                 pointsFor: 0,
                 pointsAgainst: 0,
                 pointDiff: 0,
+                h2h: {},
                 elo: state.baselineElos[beyKeyA] || 1000
             };
         }
@@ -2356,6 +2359,7 @@ function calculateSeasonTierStandings() {
                 pointsFor: 0,
                 pointsAgainst: 0,
                 pointDiff: 0,
+                h2h: {},
                 elo: state.baselineElos[beyKeyB] || 1000
             };
         }
@@ -2363,6 +2367,8 @@ function calculateSeasonTierStandings() {
         const statA = targetTable[beyKeyA];
         const statB = targetTable[beyKeyB];
         
+        statA.h2h = statA.h2h || {};
+        statB.h2h = statB.h2h || {};
         statA.matches++;
         statB.matches++;
         statA.pointsFor += scoreA;
@@ -2373,13 +2379,19 @@ function calculateSeasonTierStandings() {
         statB.pointDiff = statB.pointsFor - statB.pointsAgainst;
         
         if (scoreA > scoreB) {
+            const spA = (scoreA >= 4 && scoreB === 0) ? 4 : 3;
+            statA.h2h[beyKeyB] = (statA.h2h[beyKeyB] || 0) + spA;
+            statB.h2h[beyKeyA] = statB.h2h[beyKeyA] || 0;
             statA.wins++;
             statB.losses++;
-            statA.seasonPoints += (scoreA >= 4 && scoreB === 0) ? 4 : 3;
+            statA.seasonPoints += spA;
         } else if (scoreB > scoreA) {
+            const spB = (scoreB >= 4 && scoreA === 0) ? 4 : 3;
+            statB.h2h[beyKeyA] = (statB.h2h[beyKeyA] || 0) + spB;
+            statA.h2h[beyKeyB] = statA.h2h[beyKeyB] || 0;
             statB.wins++;
             statA.losses++;
-            statB.seasonPoints += (scoreB >= 4 && scoreA === 0) ? 4 : 3;
+            statB.seasonPoints += spB;
         }
     });
     
@@ -2387,26 +2399,44 @@ function calculateSeasonTierStandings() {
 }
 
 /**
- * Sort tier standings according to season rules
+ * Sort tier standings according to season rules.
+ * With options.headToHead (regular tiers of Season 4+): season points, head-to-head
+ * among the tied Beys, point difference, points scored, ELO.
+ * Otherwise (older seasons, Challenge League tables): season points, point
+ * difference, points scored, ELO.
  */
-function sortTierStandings(standings) {
+function sortTierStandings(standings, options = {}) {
     if (!standings) return [];
-    return Object.values(standings).sort((a, b) => {
-        // 1. Season points (descending)
-        if (a.seasonPoints !== b.seasonPoints) {
-            return b.seasonPoints - a.seasonPoints;
+    const entries = Object.values(standings);
+    const byPlainRules = (a, b) => (
+        (b.pointDiff - a.pointDiff) ||
+        (b.pointsFor - a.pointsFor) ||
+        ((b.elo || 1000) - (a.elo || 1000))
+    );
+    if (!options.headToHead) {
+        return entries.sort((a, b) => (b.seasonPoints - a.seasonPoints) || byPlainRules(a, b));
+    }
+    entries.sort((a, b) => b.seasonPoints - a.seasonPoints);
+    const result = [];
+    let i = 0;
+    while (i < entries.length) {
+        let j = i;
+        while (j < entries.length && entries[j].seasonPoints === entries[i].seasonPoints) j++;
+        const group = entries.slice(i, j);
+        if (group.length > 1) {
+            const names = new Set(group.map(e => e.bey));
+            const mini = new Map(group.map(e => [
+                e.bey,
+                Object.entries(e.h2h || {})
+                    .filter(([opp]) => names.has(opp))
+                    .reduce((sum, [, pts]) => sum + pts, 0)
+            ]));
+            group.sort((a, b) => (mini.get(b.bey) - mini.get(a.bey)) || byPlainRules(a, b));
         }
-        // 2. Point difference (descending)
-        if (a.pointDiff !== b.pointDiff) {
-            return b.pointDiff - a.pointDiff;
-        }
-        // 3. Points scored (descending)
-        if (a.pointsFor !== b.pointsFor) {
-            return b.pointsFor - a.pointsFor;
-        }
-        // 4. Current ELO (descending, fallback)
-        return (b.elo || 1000) - (a.elo || 1000);
-    });
+        result.push(...group);
+        i = j;
+    }
+    return result;
 }
 
 

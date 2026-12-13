@@ -96,6 +96,7 @@ SEASON_FORMATS: Dict[str, Dict] = {
         "beys_per_tier": 8,
         "total_beys_in_league": 24,
         "rules_version": 4,  # Season 4 ruleset
+        "tiebreak": "h2h",  # Season points -> head-to-head -> point diff -> points scored -> ELO
         "rr_matches_per_tier": 28,
         "swiss_matches_per_tier": 12,
         "total_matches_per_tier": 40,
@@ -296,6 +297,40 @@ def initialize_season(season_id: str, beys_with_elo: List[Tuple[str, float]],
     return season_data
 
 
+def sort_table_head_to_head(table: List[Dict], h2h: Dict[str, Dict[str, int]]) -> List[Dict]:
+    """
+    Sort a league table with the head-to-head tiebreak.
+
+    Beys are ordered by season points. Within a group of equal season points,
+    the season points won in the matches between the tied Beys decide (for two
+    Beys this is the direct result). What is still level after that falls back
+    to point difference, points scored and ELO.
+    """
+    ordered = sorted(table, key=lambda x: -x["season_points"])
+    result: List[Dict] = []
+    i = 0
+    while i < len(ordered):
+        j = i
+        while j < len(ordered) and ordered[j]["season_points"] == ordered[i]["season_points"]:
+            j += 1
+        group = ordered[i:j]
+        if len(group) > 1:
+            names = {e["bey"] for e in group}
+            mini = {
+                e["bey"]: sum(pts for opp, pts in h2h.get(e["bey"], {}).items() if opp in names)
+                for e in group
+            }
+            group.sort(key=lambda x: (
+                -mini[x["bey"]],
+                -x["point_diff"],
+                -x["points_for"],
+                -x["elo"],
+            ))
+        result.extend(group)
+        i = j
+    return result
+
+
 def get_league_table(
     matches: List[Dict],
     tier: int,
@@ -305,13 +340,19 @@ def get_league_table(
     """
     Generate league table for a specific tier in a season.
 
-    Ranking order:
+    Ranking order for Season 1-3 (legacy):
     1. Season Points
     2. Point Difference (points for - points against)
     3. Total Points Scored
-    4. Head-to-Head Result
+    4. ELO
+
+    Ranking order for formats with tiebreak == "h2h" (Season 4+):
+    1. Season Points
+    2. Head-to-Head: season points from the matches between the tied Beys only
+       (two tied Beys: the direct result; three or more: a mini table)
+    3. Point Difference over the whole season
+    4. Total Points Scored
     5. ELO
-    6. Tie-breaking match (marked for manual resolution)
 
     Args:
         matches: List of match dictionaries
@@ -348,6 +389,8 @@ def get_league_table(
         "rw": 0,
         "rl": 0,
     })
+    # h2h[bey][opponent] = season points that bey scored against that opponent
+    h2h: Dict[str, Dict[str, int]] = defaultdict(lambda: defaultdict(int))
 
     # Process matches
     for match in season_matches:
@@ -358,6 +401,9 @@ def get_league_table(
 
         # Calculate season points
         sp_a, sp_b = calculate_season_points(score_a, score_b)
+
+        h2h[bey_a][bey_b] += sp_a
+        h2h[bey_b][bey_a] += sp_b
 
         # Update standings for both beys
         standings[bey_a]["bey"] = bey_a
@@ -403,12 +449,17 @@ def get_league_table(
 
     # Convert to list and sort by ranking criteria
     table = list(standings.values())
-    table.sort(key=lambda x: (
-        -x["season_points"],      # Higher season points first
-        -x["point_diff"],          # Better point difference
-        -x["points_for"],          # More points scored
-        -x["elo"]                  # Higher ELO
-    ))
+    if get_season_format(season_id).get("tiebreak") == "h2h":
+        table = sort_table_head_to_head(table, h2h)
+        for entry in table:
+            entry["h2h"] = dict(h2h[entry["bey"]])
+    else:
+        table.sort(key=lambda x: (
+            -x["season_points"],      # Higher season points first
+            -x["point_diff"],          # Better point difference
+            -x["points_for"],          # More points scored
+            -x["elo"]                  # Higher ELO
+        ))
 
     # Add positions
     for i, entry in enumerate(table, 1):

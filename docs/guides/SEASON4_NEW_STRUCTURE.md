@@ -423,3 +423,12 @@ The Season Cup stays a double-elimination tournament with 8 participants (Challo
 * Qualification uses the **final league standings**. A relegation playoff (for example Tier II #2 against Tier I #7) does not change a Cup place.
 * The Cup is played after the relegation playoffs and the Challenge League, because the Challenge League winner has to be known.
 * Implementation: `season_manager.SEASON_FORMATS["S4"]["season_cup"]`, `season_cup.get_qualified_beys(league_tables, season_id="S4", challenge_league_winner=...)` and `season_cup.get_challenge_league_winner(challenge_league)`.
+
+## League table tiebreak (Season 4)
+
+Order: season points, head-to-head, point difference, points scored, ELO.
+
+* **Head-to-head** counts only the matches between the Beys that are level on season points. Two Beys: the direct result (there are no draws). Three or more: a mini table of season points from the matches among them.
+* If the head-to-head is still level (for example a three-way cycle, or one win each in the Swiss rematch), the point difference over the whole season decides, then points scored, then ELO.
+* Seasons 1 to 3 keep the old order (season points, point difference, points scored, ELO), so past tables do not change.
+* Implementation: `season_manager.sort_table_head_to_head`, enabled by `"tiebreak": "h2h"` in the S4 format. The league table JSON carries an `h2h` map per Bey for the fixture simulator.
