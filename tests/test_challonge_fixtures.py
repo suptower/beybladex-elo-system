@@ -124,6 +124,28 @@ class TestExtractSeasonTier:
         assert season_id == "S1"
         assert tier == 1
 
+    @pytest.mark.parametrize("name,expected", [
+        ("S4_T1", ("S4", 1)), ("S4_T2", ("S4", 2)), ("S4_T3", ("S4", 3)),
+        ("s4 t1", ("S4", 1)), ("S4_TIER_II", ("S4", 2)), ("SEASON 4 T3", ("S4", 3)),
+    ])
+    def test_short_tier_names(self, name, expected):
+        assert extract_season_tier(name) == expected
+
+    def test_short_name_with_invalid_roman_raises(self):
+        with pytest.raises(ValueError):
+            extract_season_tier("S4_TXIIV")
+
+    @pytest.mark.parametrize("name", [
+        "S4_CL", "s4_cl", "S4 CL", "SEASON 4 CL", "SEASON 4 CHALLENGE LEAGUE",
+        "Season 4 Challenge League", "  S4_CL  ",
+    ])
+    def test_single_challenge_league_tournament(self, name):
+        assert extract_season_tier(name) == ("S4", "CL")
+
+    def test_challenge_league_group_and_final_still_supported(self):
+        assert extract_season_tier("SEASON 4 CHALLENGE LEAGUE GROUP B") == ("S4", "B")
+        assert extract_season_tier("SEASON 4 CHALLENGE LEAGUE FINAL") == ("S4", "FINAL")
+
     def test_invalid_name_raises(self):
         with pytest.raises(ValueError):
             extract_season_tier("RANDOM TOURNAMENT")
@@ -630,3 +652,117 @@ class TestRealApiFiles:
 
         with open(csv1, encoding="utf-8") as f1, open(csv2, encoding="utf-8") as f2:
             assert f1.read() == f2.read()
+
+
+class TestChallengeLeagueTier:
+    def test_played_cl_matches_use_challenge_match_types(self, tmp_path):
+        matches = tmp_path / "matches.csv"
+        matches.write_text(
+            "MatchID,Date,BeyA,BeyB,ScoreA,ScoreB,MatchType,SeasonID,Tier,Matchday\n"
+            "M1,2026-12-20,Alpha,Beta,4,2,challenge_group,S4,A,1\n"
+            "M2,2026-12-20,Alpha,Gamma,4,2,season,S4,1,1\n",
+            encoding="utf-8",
+        )
+        played = load_played_matches(str(matches), "S4", "CL")
+        assert make_fixture_id("Alpha", "Beta", "S4", "A") in played
+        assert not any(isinstance(p, frozenset) for p in played)
+        assert make_fixture_id("Alpha", "Gamma", "S4", 1) not in played
+
+    @staticmethod
+    def _cl_json(matches):
+        # Two groups of two Beys (group ids 20 and 10 -> letters B and A, sorted by id)
+        parts = [("1", "Alpha", 10), ("2", "Beta", 10), ("3", "Gamma", 20), ("4", "Delta", 20)]
+        included = [
+            {"type": "participant", "id": pid, "attributes": {"name": name, "group_id": gid}}
+            for pid, name, gid in parts
+        ]
+        for mid, (a, b, rnd) in enumerate(matches, start=100):
+            included.append({"type": "match", "id": str(mid), "attributes": {
+                "round": rnd, "state": "open",
+                "points_by_participant": [
+                    {"participant_id": int(a), "scores": []},
+                    {"participant_id": int(b), "scores": []},
+                ]}})
+        return {
+            "data": {"attributes": {"name": "S4_CL", "group_stage_options": {"swiss_rounds": 3}}},
+            "included": included,
+        }
+
+    def test_cl_matches_are_split_into_groups_and_final(self, tmp_path):
+        import json as _json
+        # round 1 inside group A (1-2) and B (3-4); round 4 crosses groups -> final stage round 1
+        path = tmp_path / "s4_cl.json"
+        path.write_text(_json.dumps(self._cl_json([("1", "2", 1), ("3", "4", 1), ("1", "3", 4)])), encoding="utf-8")
+        parsed = parse_challonge_json(str(path))
+        assert parsed["tier"] == "CL"
+        by_pair = {(m["bey_a"], m["bey_b"]): m for m in parsed["matches"]}
+        group_a = by_pair[("Alpha", "Beta")]
+        assert (group_a["tier"], group_a["match_type"], group_a["matchday"]) == ("A", "challenge_group", 1)
+        assert by_pair[("Gamma", "Delta")]["tier"] == "B"
+        final = by_pair[("Alpha", "Gamma")]
+        assert (final["tier"], final["match_type"], final["matchday"]) == ("final", "challenge_final", 1)
+
+    def test_cl_remaining_plan_keeps_quick_entry_types(self, tmp_path):
+        import json as _json
+        api = tmp_path / "s4"
+        api.mkdir()
+        (api / "s4_cl.json").write_text(_json.dumps(self._cl_json([("1", "2", 1), ("3", "4", 1)])), encoding="utf-8")
+        matches = tmp_path / "matches.csv"
+        matches.write_text(
+            "MatchID,Date,BeyA,BeyB,ScoreA,ScoreB,MatchType,SeasonID,Tier,Matchday\n"
+            "M1,2026-12-20,Alpha,Beta,4,2,challenge_group,S4,A,1\n", encoding="utf-8")
+        summary = generate_remaining_plan(
+            "S4", tier="CL", matches_csv=str(matches), api_jsons_dir=str(tmp_path),
+            output_dir=str(tmp_path), output_format="csv")
+        assert summary["by_tier"] == {"CL": {"total": 2, "played": 1, "remaining": 1}}
+        rows = list(csv.DictReader(open(summary["output_files"][0], encoding="utf-8")))
+        assert [(r["BeyA"], r["MatchType"], r["Tier"], r["Matchday"]) for r in rows] == [("Gamma", "challenge_group", "B", "1")]
+
+    def test_remaining_plan_sorts_mixed_tier_labels(self, tmp_path):
+        import json as _json
+        def tournament(name):
+            return {
+                "data": {"attributes": {"name": name}},
+                "included": [
+                    {"type": "participant", "id": "1", "attributes": {"name": "Alpha"}},
+                    {"type": "participant", "id": "2", "attributes": {"name": "Beta"}},
+                    {"type": "match", "id": "9", "attributes": {
+                        "round": 1, "state": "open",
+                        "points_by_participant": [
+                            {"participant_id": 1, "scores": []},
+                            {"participant_id": 2, "scores": []},
+                        ]}},
+                ],
+            }
+        api = tmp_path / "s4"
+        api.mkdir()
+        (api / "s4_t1.json").write_text(_json.dumps(tournament("S4_T1")), encoding="utf-8")
+        (api / "s4_cl.json").write_text(_json.dumps(tournament("S4_CL")), encoding="utf-8")
+        matches = tmp_path / "matches.csv"
+        matches.write_text("MatchID,Date,BeyA,BeyB,ScoreA,ScoreB,MatchType,SeasonID,Tier,Matchday\n", encoding="utf-8")
+
+        summary = generate_remaining_plan(
+            "S4", matches_csv=str(matches), api_jsons_dir=str(tmp_path),
+            output_dir=str(tmp_path), output_format="json",
+        )
+        assert summary["remaining"] == 2
+        assert set(summary["by_tier"]) == {1, "CL"}
+
+    def test_cl_fixtures_are_not_written_as_season_matches(self, tmp_path):
+        out = tmp_path / "fixtures.csv"
+        fixtures = [
+            {"fixture_id": "a", "bey_a": "A", "bey_b": "B", "season_id": "S4", "tier": 1, "matchday": 1},
+            {"fixture_id": "b", "bey_a": "C", "bey_b": "D", "season_id": "S4", "tier": "CL", "matchday": 1},
+        ]
+        write_fixtures_csv(fixtures, str(out))
+        rows = list(csv.DictReader(out.open(encoding="utf-8")))
+        assert [r["MatchType"] for r in rows] == ["season", "challenge"]
+
+    def test_load_fixtures_accepts_cl_tier(self, tmp_path):
+        from src.season.season_processing import load_fixtures
+        out = tmp_path / "fixtures.csv"
+        out.write_text(
+            "FixtureID,Date,BeyA,BeyB,MatchType,SeasonID,Tier,Matchday\n"
+            "a,,A,B,season,S4,1,1\nb,,C,D,challenge,S4,CL,1\n", encoding="utf-8")
+        loaded = load_fixtures(str(out))
+        assert [f["tier"] for f in loaded] == [1, "CL"]

@@ -172,8 +172,11 @@ def extract_season_tier(tournament_name: str) -> Tuple[str, Union[int, str]]:
         "SEASON 2 TIER II"                      → ("S2", 2)
         "SEASON 2 TIER III"                     → ("S2", 3)
         "SEASON 2 TIER IV"                      → ("S2", 4)
+        "S4_T1", "S4_T2", "S4_T3"              → ("S4", 1), ("S4", 2), ("S4", 3)
         "SEASON 4 CHALLENGE LEAGUE GROUP A"     → ("S4", "A")
         "SEASON 4 CHALLENGE LEAGUE FINAL"       → ("S4", "FINAL")
+        "SEASON 4 CHALLENGE LEAGUE", "SEASON 4 CL", "S4_CL"
+                                                → ("S4", "CL")   (one tournament for the whole Challenge League)
 
     Args:
         tournament_name: The ``name`` attribute from the Challonge API.
@@ -198,6 +201,19 @@ def extract_season_tier(tournament_name: str) -> Tuple[str, Union[int, str]]:
             )
         return f"S{season_num}", _ROMAN_NUMERALS[tier_roman]
 
+    # Match the short form "S4_T1" / "S4 T2" / "S4_TIER_3" (tier as digit or roman numeral)
+    short_pattern = r"^S(?:EASON)?[\s_-]*(\d+)[\s_-]*T(?:IER)?[\s_-]*(\d+|[IVXLCDM]+)$"
+    match = re.search(short_pattern, name_upper)
+    if match:
+        tier_text = match.group(2)
+        if tier_text.isdigit():
+            return f"S{int(match.group(1))}", int(tier_text)
+        if tier_text not in _ROMAN_NUMERALS:
+            raise ValueError(
+                f"Unsupported tier roman numeral '{tier_text}' in: '{tournament_name}'"
+            )
+        return f"S{int(match.group(1))}", _ROMAN_NUMERALS[tier_text]
+
     # Match "SEASON <number> CHALLENGE LEAGUE GROUP <letter>"
     cl_group_pattern = r"SEASON\s+(\d+)\s+CHALLENGE\s+LEAGUE\s+GROUP\s+([A-D])"
     match = re.search(cl_group_pattern, name_upper)
@@ -210,9 +226,66 @@ def extract_season_tier(tournament_name: str) -> Tuple[str, Union[int, str]]:
     if match:
         return f"S{int(match.group(1))}", "FINAL"
 
+    # Match a single tournament for the whole Challenge League (Season 4+):
+    # "SEASON 4 CHALLENGE LEAGUE", "SEASON 4 CL", "S4_CL", "S4 CL"
+    cl_single_pattern = (
+        r"^(?:SEASON\s*(\d+)\s*(?:CHALLENGE[\s_-]*LEAGUE|CL)"
+        r"|S(\d+)[\s_-]*CL)$"
+    )
+    match = re.search(cl_single_pattern, name_upper)
+    if match:
+        return f"S{int(match.group(1) or match.group(2))}", "CL"
+
     raise ValueError(
         f"Cannot parse season/tier from tournament name: '{tournament_name}'"
     )
+
+
+def _tier_sort_value(tier: Union[int, str, None]) -> int:
+    """Numeric sort value for a tier label (CL, A-D, FINAL sort after the numbered tiers)."""
+    if tier is None:
+        return 0
+    try:
+        return int(tier)
+    except (TypeError, ValueError):
+        return 0
+
+
+def match_type_for_tier(tier: Union[int, str, None]) -> str:
+    """
+    MatchType for a fixture tier label.
+
+    Numbered tiers are league matches ("season"). Challenge League labels follow the
+    Quick Entry convention: group letters A-D are "challenge_group", "final" is
+    "challenge_final"; the tournament-level label "CL" is the generic "challenge".
+    """
+    if _tier_sort_value(tier) > 0:
+        return MATCH_TYPE
+    label = str(tier).strip().upper()
+    if label == "FINAL":
+        return "challenge_final"
+    if len(label) == 1 and label.isalpha():
+        return "challenge_group"
+    return "challenge"
+
+
+def _fixture_match_type(fix: Dict) -> str:
+    return fix.get("match_type") or match_type_for_tier(fix.get("tier"))
+
+
+def _file_tier(fixtures: List[Dict]) -> Union[int, str]:
+    """Tier label of one API JSON file: the number, or "CL" for a Challenge League tournament."""
+    first = fixtures[0]["tier"]
+    if all(_tier_sort_value(f["tier"]) > 0 for f in fixtures):
+        return first
+    return "CL"
+
+
+def _tier_display_key(tier: Union[int, str]) -> Tuple[int, int, str]:
+    """Sort key for printing: numbered tiers first, then CL / group labels."""
+    if isinstance(tier, int):
+        return (0, tier, "")
+    return (1, 0, str(tier))
 
 
 def make_fixture_id(
@@ -350,6 +423,21 @@ def parse_challonge_json(json_path: str) -> Dict:
         if item["type"] == "participant":
             participants[item["id"]] = item["attributes"]["name"]
 
+    # Challenge League (one tournament): map each Challonge group to a letter A, B, C, ...
+    # in group order. The group stage has swiss_rounds rounds, later rounds are the final stage.
+    cl_mode = tier == "CL"
+    participant_group: Dict[str, Optional[int]] = {}
+    group_letters: Dict[int, str] = {}
+    group_rounds = int(
+        (tournament_attrs.get("group_stage_options") or {}).get("swiss_rounds") or 3
+    )
+    if cl_mode:
+        for item in data.get("included", []):
+            if item["type"] == "participant":
+                participant_group[item["id"]] = item["attributes"].get("group_id")
+        for idx, gid in enumerate(sorted({g for g in participant_group.values() if g})):
+            group_letters[gid] = chr(ord("A") + idx)
+
     # Parse matches
     matches: List[Dict] = []
     for item in data.get("included", []):
@@ -376,7 +464,18 @@ def parse_challonge_json(json_path: str) -> Dict:
         matchday = int(attr.get("round", 0))
         state = attr.get("state", "unknown")
 
-        fixture_id = make_fixture_id(bey_a, bey_b, season_id, tier)
+        match_tier = tier
+        if cl_mode:
+            group_a = participant_group.get(p1_id)
+            group_b = participant_group.get(p2_id)
+            if group_a and group_a == group_b and matchday <= group_rounds:
+                match_tier = group_letters[group_a]
+            else:
+                match_tier = "final"
+                if matchday > group_rounds:
+                    matchday -= group_rounds
+
+        fixture_id = make_fixture_id(bey_a, bey_b, season_id, match_tier)
 
         matches.append({
             "fixture_id": fixture_id,
@@ -388,7 +487,8 @@ def parse_challonge_json(json_path: str) -> Dict:
             "matchday": matchday,
             "state": state,
             "season_id": season_id,
-            "tier": tier,
+            "tier": match_tier,
+            "match_type": match_type_for_tier(match_tier),
         })
 
     return {
@@ -447,8 +547,9 @@ def load_season_api_jsons(
 
     paths = []
     if tier is not None:
+        suffix = "cl" if str(tier).upper() == "CL" else f"t{tier}"
         candidate = os.path.join(
-            season_dir, f"{season_id.lower()}_t{tier}.json"
+            season_dir, f"{season_id.lower()}_{suffix}.json"
         )
         if os.path.exists(candidate):
             paths.append(candidate)
@@ -494,15 +595,23 @@ def load_played_matches(
         canonical_by_norm = build_canonical_bey_map(matches_csv)
     with open(matches_csv, "r", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
+        is_cl = str(tier).upper() == "CL"
         for row in reader:
-            if row.get("MatchType", "").lower() != "season":
+            match_type = row.get("MatchType", "").lower()
+            if is_cl:
+                # One Challenge League tournament covers group and final stage matches
+                if not match_type.startswith("challenge"):
+                    continue
+            elif match_type != "season":
                 continue
             if row.get("SeasonID", "").strip().upper() != season_id.upper():
                 continue
             row_tier = row.get("Tier", "")
-            if tier is not None and str(row_tier) != str(tier):
+            if tier is not None and not is_cl and str(row_tier) != str(tier):
                 continue
-            if tier is None:
+            if is_cl:
+                tier_value = "final" if str(row_tier).strip().lower() == "final" else str(row_tier).strip().upper()
+            elif tier is None:
                 if not str(row_tier).isdigit():
                     continue
                 tier_value = int(row_tier)
@@ -518,7 +627,9 @@ def load_played_matches(
             bey_b = resolve_bey_name(row.get("BeyB", ""), canonical_by_norm)
             if bey_a and bey_b:
                 played.add(make_fixture_id(bey_a, bey_b, season_id, tier_value))
-                played.add(frozenset([bey_a, bey_b]))
+                if not is_cl:
+                    # The pair fallback would also hide a group rematch in the final stage.
+                    played.add(frozenset([bey_a, bey_b]))
 
     return played
 
@@ -589,7 +700,7 @@ def write_fixtures_csv(
                 "Date": fix.get("date", ""),
                 "BeyA": fix["bey_a"],
                 "BeyB": fix["bey_b"],
-                "MatchType": MATCH_TYPE,
+                "MatchType": _fixture_match_type(fix),
                 "SeasonID": fix["season_id"],
                 "Tier": fix["tier"],
                 "Matchday": fix.get("matchday", ""),
@@ -632,7 +743,7 @@ def write_remaining_plan_csv(
                 "BeyB": fix["bey_b"],
                 "ScoreA": "",
                 "ScoreB": "",
-                "MatchType": MATCH_TYPE,
+                "MatchType": _fixture_match_type(fix),
                 "SeasonID": fix["season_id"],
                 "Tier": fix["tier"],
                 "Matchday": fix.get("matchday", ""),
@@ -660,7 +771,7 @@ def write_remaining_plan_json(
             "fixture_id": fix.get("fixture_id", ""),
             "bey_a": fix["bey_a"],
             "bey_b": fix["bey_b"],
-            "match_type": MATCH_TYPE,
+            "match_type": _fixture_match_type(fix),
             "season_id": fix["season_id"],
             "tier": fix["tier"],
             "matchday": fix.get("matchday", None),
@@ -717,7 +828,7 @@ def update_fixtures_for_season(
     all_fixtures.sort(
         key=lambda f: (
             f.get("matchday", 0),
-            -int(f.get("tier", 0)) if f.get("tier") is not None else 0,
+            -_tier_sort_value(f.get("tier")),
         )
     )
 
@@ -789,7 +900,7 @@ def generate_remaining_plan(
         if not fixtures:
             continue
 
-        t = fixtures[0]["tier"]
+        t = _file_tier(fixtures)
         played_set = load_played_matches(
             matches_csv, season_id, t, canonical_by_norm
         )
@@ -808,7 +919,7 @@ def generate_remaining_plan(
     all_remaining.sort(
         key=lambda f: (
             f.get("matchday", 0),
-            -int(f.get("tier", 0)) if f.get("tier") is not None else 0,
+            -_tier_sort_value(f.get("tier")),
         )
     )
 
@@ -868,7 +979,7 @@ def preview_season(
         if not fixtures:
             continue
 
-        t = fixtures[0]["tier"]
+        t = _file_tier(fixtures)
         played_set = load_played_matches(
             matches_csv, season_id, t, canonical_by_norm
         )
@@ -905,7 +1016,7 @@ def _print_summary(summary: Dict, season_id: str, verbose: bool = True) -> None:
 
     if verbose and summary.get("by_tier"):
         print("\n  By Tier:")
-        for t in sorted(summary["by_tier"]):
+        for t in sorted(summary["by_tier"], key=_tier_display_key):
             info = summary["by_tier"][t]
             print(
                 f"    Tier {t}: {info['played']}/{info['total']} played, "
@@ -950,9 +1061,9 @@ Examples:
     )
     parser.add_argument(
         "--tier",
-        type=int,
+        type=lambda v: "CL" if str(v).upper() == "CL" else int(v),
         default=None,
-        help="Restrict to a single tier (1–4). Default: all tiers.",
+        help="Restrict to a single tier (1–4) or CL (Challenge League). Default: all tiers.",
     )
     parser.add_argument(
         "--preview",
@@ -1017,7 +1128,7 @@ Examples:
         print(
             f"  Written {summary['total']} fixtures to {summary['output_path']}"
         )
-        for t, count in sorted(summary["by_tier"].items()):
+        for t, count in sorted(summary["by_tier"].items(), key=lambda kv: _tier_display_key(kv[0])):
             print(f"    Tier {t}: {count} fixtures")
 
     if args.generate_remaining:

@@ -170,7 +170,8 @@ def load_fixtures(fixtures_file: str = DEFAULT_FIXTURES_FILE) -> List[Dict]:
                 "bey_b": row.get("BeyB", ""),
                 "match_type": row.get("MatchType", "season").lower(),
                 "season_id": row.get("SeasonID", ""),
-                "tier": int(row["Tier"]) if row.get("Tier") else None,
+                "tier": (int(row["Tier"]) if str(row.get("Tier", "")).strip().isdigit()
+                         else (row.get("Tier") or None)),
                 "matchday": int(row["Matchday"]) if row.get("Matchday") else None,
                 "status": "scheduled"  # Mark as scheduled
             }
