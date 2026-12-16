@@ -210,6 +210,7 @@ def filter_unplayed_fixtures(fixtures: List[Dict], matches: List[Dict],
             return 0
 
     played_fixture_ids = set()
+    meetings: Dict[tuple, int] = {}
     for match in matches:
         score_a = parse_score(match.get("score_a"))
         score_b = parse_score(match.get("score_b"))
@@ -223,8 +224,11 @@ def filter_unplayed_fixtures(fixtures: List[Dict], matches: List[Dict],
         if not bey_a or not bey_b or not tier:
             continue
 
+        # Swiss rematches: the n-th played meeting of a pair consumes the n-th fixture ID
+        key = (str(tier), tuple(sorted([bey_a, bey_b])))
+        meetings[key] = meetings.get(key, 0) + 1
         played_fixture_ids.add(
-            make_fixture_id(bey_a, bey_b, season_id, int(tier))
+            make_fixture_id(bey_a, bey_b, season_id, int(tier), occurrence=meetings[key])
         )
 
     if not played_fixture_ids:

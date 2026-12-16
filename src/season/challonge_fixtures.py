@@ -294,6 +294,7 @@ def make_fixture_id(
     season_id: str,
     tier: Union[int, str],
     matchday: Optional[int] = None,
+    occurrence: int = 1,
 ) -> str:
     """
     Generate a deterministic, order-independent FixtureID.
@@ -313,14 +314,36 @@ def make_fixture_id(
         season_id: Season identifier (e.g. "S2").
         tier: Tier number (1–4) or group identifier ("A", "FINAL").
         matchday: Optional matchday integer.
+        occurrence: Which meeting of this pair in the tier this is (Swiss rematches).
+            The first meeting keeps the plain ID, later ones get a _R<n> suffix.
 
     Returns:
         A stable string identifier.
     """
     sorted_beys = sorted([bey_a, bey_b])
+    suffix = f"_R{occurrence}" if occurrence and occurrence > 1 else ""
     if matchday is not None:
-        return f"{season_id}_T{tier}_MD{matchday}_{sorted_beys[0]}_{sorted_beys[1]}"
-    return f"{season_id}_T{tier}_{sorted_beys[0]}_{sorted_beys[1]}"
+        return f"{season_id}_T{tier}_MD{matchday}_{sorted_beys[0]}_{sorted_beys[1]}{suffix}"
+    return f"{season_id}_T{tier}_{sorted_beys[0]}_{sorted_beys[1]}{suffix}"
+
+
+def assign_fixture_ids(fixtures: List[Dict]) -> None:
+    """
+    Set fixture_id and occurrence on every fixture.
+
+    Pairs that meet again in the same tier (Swiss rematches after the round robin) get
+    a distinct ID: the earliest matchday keeps the plain ID, later meetings get _R2,
+    _R3, ...
+    """
+    seen: Dict[Tuple, int] = {}
+    for fix in sorted(fixtures, key=lambda f: (f.get("matchday") or 0)):
+        key = (fix["season_id"], str(fix["tier"]), tuple(sorted([fix["bey_a"], fix["bey_b"]])))
+        seen[key] = seen.get(key, 0) + 1
+        fix["occurrence"] = seen[key]
+        fix["fixture_id"] = make_fixture_id(
+            fix["bey_a"], fix["bey_b"], fix["season_id"], fix["tier"],
+            occurrence=seen[key],
+        )
 
 
 def build_canonical_bey_map(matches_csv: str) -> Dict[str, str]:
@@ -365,7 +388,7 @@ def apply_canonical_names(fixtures: List[Dict], canonical_by_norm: Dict[str, str
         bey_b = resolve_bey_name(fix["bey_b"], canonical_by_norm)
         fix["bey_a"] = bey_a
         fix["bey_b"] = bey_b
-        fix["fixture_id"] = make_fixture_id(bey_a, bey_b, fix["season_id"], fix["tier"])
+    assign_fixture_ids(fixtures)
 
 
 # ---------------------------------------------------------------------------
@@ -475,10 +498,8 @@ def parse_challonge_json(json_path: str) -> Dict:
                 if matchday > group_rounds:
                     matchday -= group_rounds
 
-        fixture_id = make_fixture_id(bey_a, bey_b, season_id, match_tier)
-
         matches.append({
-            "fixture_id": fixture_id,
+            "fixture_id": "",
             "challonge_match_id": str(item["id"]),
             "bey_a": bey_a,
             "bey_b": bey_b,
@@ -490,6 +511,8 @@ def parse_challonge_json(json_path: str) -> Dict:
             "tier": match_tier,
             "match_type": match_type_for_tier(match_tier),
         })
+
+    assign_fixture_ids(matches)
 
     return {
         "season_id": season_id,
@@ -588,6 +611,7 @@ def load_played_matches(
         Set of FixtureIDs for each played match.
     """
     played: Set[str] = set()
+    meetings: Dict[Tuple, int] = {}
     if not os.path.exists(matches_csv):
         return played
 
@@ -626,9 +650,13 @@ def load_played_matches(
             bey_a = resolve_bey_name(row.get("BeyA", ""), canonical_by_norm)
             bey_b = resolve_bey_name(row.get("BeyB", ""), canonical_by_norm)
             if bey_a and bey_b:
-                played.add(make_fixture_id(bey_a, bey_b, season_id, tier_value))
-                if not is_cl:
-                    # The pair fallback would also hide a group rematch in the final stage.
+                key = (str(tier_value), tuple(sorted([bey_a, bey_b])))
+                meetings[key] = meetings.get(key, 0) + 1
+                played.add(make_fixture_id(
+                    bey_a, bey_b, season_id, tier_value, occurrence=meetings[key]
+                ))
+                if not is_cl and meetings[key] == 1:
+                    # Pair fallback for the first meeting only; rematches need their own ID.
                     played.add(frozenset([bey_a, bey_b]))
 
     return played
@@ -655,7 +683,8 @@ def compute_remaining_fixtures(
     for fix in fixtures:
         fixture_id = fix.get("fixture_id", "")
         pair = frozenset([fix.get("bey_a", ""), fix.get("bey_b", "")])
-        if fixture_id not in played_set and pair not in played_set:
+        pair_played = pair in played_set and fix.get("occurrence", 1) == 1
+        if fixture_id not in played_set and not pair_played:
             remaining.append(fix)
     return remaining
 

@@ -55,3 +55,15 @@ def test_filter_unplayed_fixtures_keeps_zero_score():
         ("A", "B"),
         ("C", "D"),
     ]
+
+
+def test_filter_unplayed_fixtures_keeps_swiss_rematch():
+    fixtures = [
+        {**_make_fixture("A", "B"), "fixture_id": "S1_T1_A_B"},
+        {**_make_fixture("A", "B"), "fixture_id": "S1_T1_A_B_R2"},
+    ]
+    one_played = filter_unplayed_fixtures(fixtures, [_make_match("B", "A", 4, 2)], "S1")
+    assert [f["fixture_id"] for f in one_played] == ["S1_T1_A_B_R2"]
+    both_played = filter_unplayed_fixtures(
+        fixtures, [_make_match("B", "A", 4, 2), _make_match("A", "B", 4, 3)], "S1")
+    assert both_played == []

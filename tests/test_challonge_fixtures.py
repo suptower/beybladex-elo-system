@@ -766,3 +766,33 @@ class TestChallengeLeagueTier:
             "a,,A,B,season,S4,1,1\nb,,C,D,challenge,S4,CL,1\n", encoding="utf-8")
         loaded = load_fixtures(str(out))
         assert [f["tier"] for f in loaded] == [1, "CL"]
+
+
+class TestSwissRematchFixtureIds:
+    @staticmethod
+    def _fixture(a, b, matchday, tier=1):
+        return {"bey_a": a, "bey_b": b, "season_id": "S4", "tier": tier, "matchday": matchday}
+
+    def test_assign_fixture_ids_numbers_rematches(self):
+        from src.season.challonge_fixtures import assign_fixture_ids
+        fixtures = [self._fixture("B", "A", 8), self._fixture("A", "B", 2), self._fixture("A", "C", 3)]
+        assign_fixture_ids(fixtures)
+        ids = {(f["matchday"], f["bey_a"]): f["fixture_id"] for f in fixtures}
+        assert ids[(2, "A")] == "S4_T1_A_B"
+        assert ids[(8, "B")] == "S4_T1_A_B_R2"
+        assert ids[(3, "A")] == "S4_T1_A_C"
+
+    def test_rematch_stays_remaining_after_first_meeting(self, tmp_path):
+        from src.season.challonge_fixtures import assign_fixture_ids
+        fixtures = [self._fixture("A", "B", 2), self._fixture("A", "B", 8)]
+        assign_fixture_ids(fixtures)
+        matches = tmp_path / "matches.csv"
+        header = "MatchID,Date,BeyA,BeyB,ScoreA,ScoreB,MatchType,SeasonID,Tier,Matchday\n"
+        matches.write_text(header + "M1,2026-12-20,A,B,4,2,season,S4,1,2\n", encoding="utf-8")
+        played = load_played_matches(str(matches), "S4", 1)
+        remaining = compute_remaining_fixtures(fixtures, played)
+        assert [f["matchday"] for f in remaining] == [8]
+
+        matches.write_text(header + "M1,2026-12-20,A,B,4,2,season,S4,1,2\nM2,2026-12-27,B,A,4,1,season,S4,1,8\n", encoding="utf-8")
+        played = load_played_matches(str(matches), "S4", 1)
+        assert compute_remaining_fixtures(fixtures, played) == []
