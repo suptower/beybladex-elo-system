@@ -363,8 +363,8 @@ async function displaySeason(seasonId, season) {
     }
     
     // Display Season Cup
-    if (seasonData.season_cup) {
-        displaySeasonCup(seasonData.season_cup);
+    if (seasonData.season_cup || seasonData.season_cup_qualifiers) {
+        displaySeasonCup(seasonData.season_cup, seasonData.season_cup_qualifiers);
     }
     
     // Hide matchdays section - matches are now displayed per tier

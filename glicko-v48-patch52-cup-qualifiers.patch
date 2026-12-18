@@ -1,0 +1,178 @@
+--- a/src/season/season_processing.py
++++ b/src/season/season_processing.py
+@@ -28,6 +28,8 @@
+ sys.path.insert(0, os.path.dirname(__file__))
+ 
+ from season_cup import (   # noqa: E402
++    get_challenge_league_winner,
++    get_qualified_beys,
+     load_season_cup_data,
+     export_bracket_for_display
+ )
+@@ -606,6 +608,12 @@
+     if cup_display:
+         archive["season_cup"] = cup_display
+ 
++    # Season Cup qualification (formats that define the cup slots, Season 4+)
++    cup_qualifiers = build_cup_qualifiers(season_id, league_tables, challenge_league_result)
++    if cup_qualifiers:
++        archive["season_cup_qualifiers"] = cup_qualifiers
++        print(f"  Season Cup qualifiers: {len(cup_qualifiers['qualified'])}/{cup_qualifiers['participants']}")
++
+     # Add fixtures data
+     if season_fixtures:
+         archive["fixtures"] = {
+@@ -624,6 +632,46 @@
+     return archive
+ 
+ 
++def build_cup_qualifiers(
++    season_id: str,
++    league_tables: Dict[int, List[Dict]],
++    challenge_league_result: Optional[Dict],
++) -> Optional[Dict]:
++    """
++    Season Cup qualifiers from the current standings (Season 4+ formats only).
++
++    The list follows the seeding order. provisional is True until all slots are
++    filled, i.e. while the Challenge League winner is not known yet. Standings can
++    still change before the end of the season, so the data always reflects the
++    current tables.
++
++    Returns:
++        None for seasons whose format does not define Season Cup slots.
++    """
++    cup_format = get_season_format(season_id).get("season_cup")
++    if not cup_format:
++        return None
++
++    winner = get_challenge_league_winner(challenge_league_result)
++    qualified = get_qualified_beys(league_tables, season_id, winner)
++    participants = cup_format["participants"]
++    # Slot counts are the same for every season of this format, so a table that has
++    # not been played yet still lists its (zero-point) leaders. Treat those as provisional.
++    played = any(
++        entry.get("matches", 0) > 0
++        for table in league_tables.values() for entry in table
++    )
++    return {
++        "participants": participants,
++        "slots": {
++            **{str(tier): slots for tier, slots in cup_format["tier_slots"].items()},
++            "challenge_league": cup_format.get("challenge_league_slots", 0),
++        },
++        "qualified": qualified,
++        "provisional": not (winner and len(qualified) == participants) or not played,
++    }
++
++
+ def get_all_seasons(matches: List[Dict], data_dir: str) -> List[str]:
+     """
+     Get list of all season IDs from both matches and seasons.json.
+--- a/docs/season-leagues.js
++++ b/docs/season-leagues.js
+@@ -363,17 +363,50 @@
+ }
+ 
+ /**
++ * Season Cup qualifiers (seed order) with their source: tier position or Challenge League winner.
++ */
++function renderCupQualifiers(qualifiers) {
++    const roman = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
++    const rows = qualifiers.qualified.map(entry => {
++        const source = entry.source === 'challenge_league'
++            ? 'Challenge League winner'
++            : `Tier ${roman[entry.tier] || entry.tier} #${entry.position}`;
++        const link = `<a href="bey.html?name=${encodeURIComponent(entry.bey)}" class="bey-link">${addSoftHyphens(entry.bey)}</a>`;
++        return `<tr><td>${entry.seed}</td><td>${link}</td><td>${source}</td></tr>`;
++    }).join('');
++    const total = qualifiers.participants || qualifiers.qualified.length;
++    const open = total - qualifiers.qualified.length;
++    const note = qualifiers.provisional
++        ? `<p class="cup-qualifier-note"><em>Provisional, based on the current standings${open > 0 ? `; ${open} slot${open === 1 ? '' : 's'} still open` : ''}.</em></p>`
++        : '';
++    return `
++        <div class="cup-qualifiers">
++            <h3>Qualified for the Season Cup</h3>
++            <table class="league-table cup-qualifier-table">
++                <thead><tr><th>Seed</th><th>Bey</th><th>Qualified as</th></tr></thead>
++                <tbody>${rows}</tbody>
++            </table>
++            ${note}
++        </div>
++    `;
++}
++
++/**
+  * Display Season Cup bracket
+  */
+-function displaySeasonCup(cupData) {
++function displaySeasonCup(cupData, qualifiers) {
+     const container = document.getElementById('season-cup-bracket');
+     const sectionContainer = document.getElementById('season-cup-container');
+     
+     sectionContainer.style.display = 'block';
+     
+-    const winner = cupData.cup_winner;
++    const winner = cupData?.cup_winner;
+     
+     let html = '';
++
++    if (qualifiers && Array.isArray(qualifiers.qualified) && qualifiers.qualified.length > 0) {
++        html += renderCupQualifiers(qualifiers);
++    }
+     
+     if (winner) {
+         const winnerLink = `<a href="bey.html?name=${encodeURIComponent(winner)}" class="bey-link">${addSoftHyphens(winner)}</a>`;
+--- a/docs/season.js
++++ b/docs/season.js
+@@ -363,8 +363,8 @@
+     }
+     
+     // Display Season Cup
+-    if (seasonData.season_cup) {
+-        displaySeasonCup(seasonData.season_cup);
++    if (seasonData.season_cup || seasonData.season_cup_qualifiers) {
++        displaySeasonCup(seasonData.season_cup, seasonData.season_cup_qualifiers);
+     }
+     
+     // Hide matchdays section - matches are now displayed per tier
+--- a/tests/test_season_processing.py
++++ b/tests/test_season_processing.py
+@@ -147,3 +147,36 @@
+         assert "NewA" in pool_beys
+         assert "NewB" in pool_beys
+         assert "NewC" in pool_beys
++
++
++class TestCupQualifiers:
++    @staticmethod
++    def _tables(matches=3):
++        return {
++            tier: [{"bey": f"T{tier}-{k}", "matches": matches, "elo": 1000} for k in range(1, 9)]
++            for tier in (1, 2, 3)
++        }
++
++    def test_season_4_waits_for_challenge_league_winner(self):
++        from src.season.season_processing import build_cup_qualifiers
++        result = build_cup_qualifiers("S4", self._tables(), None)
++        assert len(result["qualified"]) == 7
++        assert result["participants"] == 8
++        assert result["provisional"] is True
++
++    def test_season_4_complete_with_winner(self):
++        from src.season.season_processing import build_cup_qualifiers
++        cl = {"final_swiss": [{"bey": "CL-Winner", "matches": 3}]}
++        result = build_cup_qualifiers("S4", self._tables(), cl)
++        assert [q["bey"] for q in result["qualified"]][-1] == "CL-Winner"
++        assert result["provisional"] is False
++        assert result["slots"] == {"1": 4, "2": 2, "3": 1, "challenge_league": 1}
++
++    def test_unplayed_tables_stay_provisional(self):
++        from src.season.season_processing import build_cup_qualifiers
++        cl = {"final_swiss": [{"bey": "CL-Winner", "matches": 3}]}
++        assert build_cup_qualifiers("S4", self._tables(matches=0), cl)["provisional"] is True
++
++    def test_earlier_seasons_have_no_qualifier_block(self):
++        from src.season.season_processing import build_cup_qualifiers
++        assert build_cup_qualifiers("S3", self._tables(), None) is None

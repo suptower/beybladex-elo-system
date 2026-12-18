@@ -28,6 +28,8 @@ from typing import Dict, List, Optional, Union
 sys.path.insert(0, os.path.dirname(__file__))
 
 from season_cup import (   # noqa: E402
+    get_challenge_league_winner,
+    get_qualified_beys,
     load_season_cup_data,
     export_bracket_for_display
 )
@@ -606,6 +608,12 @@ def process_season(season_id: str, matches: List[Dict], fixtures: List[Dict],
     if cup_display:
         archive["season_cup"] = cup_display
 
+    # Season Cup qualification (formats that define the cup slots, Season 4+)
+    cup_qualifiers = build_cup_qualifiers(season_id, league_tables, challenge_league_result)
+    if cup_qualifiers:
+        archive["season_cup_qualifiers"] = cup_qualifiers
+        print(f"  Season Cup qualifiers: {len(cup_qualifiers['qualified'])}/{cup_qualifiers['participants']}")
+
     # Add fixtures data
     if season_fixtures:
         archive["fixtures"] = {
@@ -622,6 +630,46 @@ def process_season(season_id: str, matches: List[Dict], fixtures: List[Dict],
         print(f"  Qualification Pool: {len(season_data['qualification_pool'])} Beys")
 
     return archive
+
+
+def build_cup_qualifiers(
+    season_id: str,
+    league_tables: Dict[int, List[Dict]],
+    challenge_league_result: Optional[Dict],
+) -> Optional[Dict]:
+    """
+    Season Cup qualifiers from the current standings (Season 4+ formats only).
+
+    The list follows the seeding order. provisional is True until all slots are
+    filled, i.e. while the Challenge League winner is not known yet. Standings can
+    still change before the end of the season, so the data always reflects the
+    current tables.
+
+    Returns:
+        None for seasons whose format does not define Season Cup slots.
+    """
+    cup_format = get_season_format(season_id).get("season_cup")
+    if not cup_format:
+        return None
+
+    winner = get_challenge_league_winner(challenge_league_result)
+    qualified = get_qualified_beys(league_tables, season_id, winner)
+    participants = cup_format["participants"]
+    # Slot counts are the same for every season of this format, so a table that has
+    # not been played yet still lists its (zero-point) leaders. Treat those as provisional.
+    played = any(
+        entry.get("matches", 0) > 0
+        for table in league_tables.values() for entry in table
+    )
+    return {
+        "participants": participants,
+        "slots": {
+            **{str(tier): slots for tier, slots in cup_format["tier_slots"].items()},
+            "challenge_league": cup_format.get("challenge_league_slots", 0),
+        },
+        "qualified": qualified,
+        "provisional": not (winner and len(qualified) == participants) or not played,
+    }
 
 
 def get_all_seasons(matches: List[Dict], data_dir: str) -> List[str]:

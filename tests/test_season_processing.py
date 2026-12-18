@@ -147,3 +147,36 @@ class TestRefreshQualificationPool:
         assert "NewA" in pool_beys
         assert "NewB" in pool_beys
         assert "NewC" in pool_beys
+
+
+class TestCupQualifiers:
+    @staticmethod
+    def _tables(matches=3):
+        return {
+            tier: [{"bey": f"T{tier}-{k}", "matches": matches, "elo": 1000} for k in range(1, 9)]
+            for tier in (1, 2, 3)
+        }
+
+    def test_season_4_waits_for_challenge_league_winner(self):
+        from src.season.season_processing import build_cup_qualifiers
+        result = build_cup_qualifiers("S4", self._tables(), None)
+        assert len(result["qualified"]) == 7
+        assert result["participants"] == 8
+        assert result["provisional"] is True
+
+    def test_season_4_complete_with_winner(self):
+        from src.season.season_processing import build_cup_qualifiers
+        cl = {"final_swiss": [{"bey": "CL-Winner", "matches": 3}]}
+        result = build_cup_qualifiers("S4", self._tables(), cl)
+        assert [q["bey"] for q in result["qualified"]][-1] == "CL-Winner"
+        assert result["provisional"] is False
+        assert result["slots"] == {"1": 4, "2": 2, "3": 1, "challenge_league": 1}
+
+    def test_unplayed_tables_stay_provisional(self):
+        from src.season.season_processing import build_cup_qualifiers
+        cl = {"final_swiss": [{"bey": "CL-Winner", "matches": 3}]}
+        assert build_cup_qualifiers("S4", self._tables(matches=0), cl)["provisional"] is True
+
+    def test_earlier_seasons_have_no_qualifier_block(self):
+        from src.season.season_processing import build_cup_qualifiers
+        assert build_cup_qualifiers("S3", self._tables(), None) is None

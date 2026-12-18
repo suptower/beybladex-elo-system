@@ -363,17 +363,50 @@ function displayQualificationPool(qualificationPool) {
 }
 
 /**
+ * Season Cup qualifiers (seed order) with their source: tier position or Challenge League winner.
+ */
+function renderCupQualifiers(qualifiers) {
+    const roman = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
+    const rows = qualifiers.qualified.map(entry => {
+        const source = entry.source === 'challenge_league'
+            ? 'Challenge League winner'
+            : `Tier ${roman[entry.tier] || entry.tier} #${entry.position}`;
+        const link = `<a href="bey.html?name=${encodeURIComponent(entry.bey)}" class="bey-link">${addSoftHyphens(entry.bey)}</a>`;
+        return `<tr><td>${entry.seed}</td><td>${link}</td><td>${source}</td></tr>`;
+    }).join('');
+    const total = qualifiers.participants || qualifiers.qualified.length;
+    const open = total - qualifiers.qualified.length;
+    const note = qualifiers.provisional
+        ? `<p class="cup-qualifier-note"><em>Provisional, based on the current standings${open > 0 ? `; ${open} slot${open === 1 ? '' : 's'} still open` : ''}.</em></p>`
+        : '';
+    return `
+        <div class="cup-qualifiers">
+            <h3>Qualified for the Season Cup</h3>
+            <table class="league-table cup-qualifier-table">
+                <thead><tr><th>Seed</th><th>Bey</th><th>Qualified as</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+            ${note}
+        </div>
+    `;
+}
+
+/**
  * Display Season Cup bracket
  */
-function displaySeasonCup(cupData) {
+function displaySeasonCup(cupData, qualifiers) {
     const container = document.getElementById('season-cup-bracket');
     const sectionContainer = document.getElementById('season-cup-container');
     
     sectionContainer.style.display = 'block';
     
-    const winner = cupData.cup_winner;
+    const winner = cupData?.cup_winner;
     
     let html = '';
+
+    if (qualifiers && Array.isArray(qualifiers.qualified) && qualifiers.qualified.length > 0) {
+        html += renderCupQualifiers(qualifiers);
+    }
     
     if (winner) {
         const winnerLink = `<a href="bey.html?name=${encodeURIComponent(winner)}" class="bey-link">${addSoftHyphens(winner)}</a>`;
