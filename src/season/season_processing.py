@@ -28,6 +28,8 @@ from typing import Dict, List, Optional, Union
 sys.path.insert(0, os.path.dirname(__file__))
 
 from season_cup import (   # noqa: E402
+    get_challenge_league_winner,
+    get_qualified_beys,
     load_season_cup_data,
     export_bracket_for_display
 )
@@ -54,6 +56,7 @@ if _root not in sys.path:
 del _os, _root
 from src.config.paths import MATCHES_CSV, ROUNDS_CSV, SEASON_DATA_JSON, SEASON_DIR, LEADERBOARD_CSV, FIXTURES_CSV   # noqa: E402 E501
 from src.season.challonge_fixtures import make_fixture_id  # noqa: E402
+from src.season.tier_utils import parse_tier  # noqa: E402
 
 # Default paths
 DEFAULT_DATA_DIR = SEASON_DIR
@@ -107,7 +110,7 @@ def load_matches_with_elo(matches_file: str = DEFAULT_MATCHES_FILE,
                 "score_b": int(row.get("ScoreB", 0)),
                 "match_type": row.get("MatchType", "exhibition"),
                 "season_id": row.get("SeasonID", ""),
-                "tier": int(row.get("Tier", 0)) if row.get("Tier") else None,
+                "tier": parse_tier(row.get("Tier")),
                 "matchday": int(row.get("Matchday", 0)) if row.get("Matchday") else None,
                 "elo_a": elo_ratings.get(row.get("BeyA", ""), 1000),
                 "elo_b": elo_ratings.get(row.get("BeyB", ""), 1000)
@@ -170,7 +173,8 @@ def load_fixtures(fixtures_file: str = DEFAULT_FIXTURES_FILE) -> List[Dict]:
                 "bey_b": row.get("BeyB", ""),
                 "match_type": row.get("MatchType", "season").lower(),
                 "season_id": row.get("SeasonID", ""),
-                "tier": int(row["Tier"]) if row.get("Tier") else None,
+                "tier": (int(row["Tier"]) if str(row.get("Tier", "")).strip().isdigit()
+                         else (row.get("Tier") or None)),
                 "matchday": int(row["Matchday"]) if row.get("Matchday") else None,
                 "status": "scheduled"  # Mark as scheduled
             }
@@ -209,6 +213,7 @@ def filter_unplayed_fixtures(fixtures: List[Dict], matches: List[Dict],
             return 0
 
     played_fixture_ids = set()
+    meetings: Dict[tuple, int] = {}
     for match in matches:
         score_a = parse_score(match.get("score_a"))
         score_b = parse_score(match.get("score_b"))
@@ -222,8 +227,11 @@ def filter_unplayed_fixtures(fixtures: List[Dict], matches: List[Dict],
         if not bey_a or not bey_b or not tier:
             continue
 
+        # Swiss rematches: the n-th played meeting of a pair consumes the n-th fixture ID
+        key = (str(tier), tuple(sorted([bey_a, bey_b])))
+        meetings[key] = meetings.get(key, 0) + 1
         played_fixture_ids.add(
-            make_fixture_id(bey_a, bey_b, season_id, int(tier))
+            make_fixture_id(bey_a, bey_b, season_id, int(tier), occurrence=meetings[key])
         )
 
     if not played_fixture_ids:
@@ -601,6 +609,12 @@ def process_season(season_id: str, matches: List[Dict], fixtures: List[Dict],
     if cup_display:
         archive["season_cup"] = cup_display
 
+    # Season Cup qualification (formats that define the cup slots, Season 4+)
+    cup_qualifiers = build_cup_qualifiers(season_id, league_tables, challenge_league_result)
+    if cup_qualifiers:
+        archive["season_cup_qualifiers"] = cup_qualifiers
+        print(f"  Season Cup qualifiers: {len(cup_qualifiers['qualified'])}/{cup_qualifiers['participants']}")
+
     # Add fixtures data
     if season_fixtures:
         archive["fixtures"] = {
@@ -617,6 +631,46 @@ def process_season(season_id: str, matches: List[Dict], fixtures: List[Dict],
         print(f"  Qualification Pool: {len(season_data['qualification_pool'])} Beys")
 
     return archive
+
+
+def build_cup_qualifiers(
+    season_id: str,
+    league_tables: Dict[int, List[Dict]],
+    challenge_league_result: Optional[Dict],
+) -> Optional[Dict]:
+    """
+    Season Cup qualifiers from the current standings (Season 4+ formats only).
+
+    The list follows the seeding order. provisional is True until all slots are
+    filled, i.e. while the Challenge League winner is not known yet. Standings can
+    still change before the end of the season, so the data always reflects the
+    current tables.
+
+    Returns:
+        None for seasons whose format does not define Season Cup slots.
+    """
+    cup_format = get_season_format(season_id).get("season_cup")
+    if not cup_format:
+        return None
+
+    winner = get_challenge_league_winner(challenge_league_result)
+    qualified = get_qualified_beys(league_tables, season_id, winner)
+    participants = cup_format["participants"]
+    # Slot counts are the same for every season of this format, so a table that has
+    # not been played yet still lists its (zero-point) leaders. Treat those as provisional.
+    played = any(
+        entry.get("matches", 0) > 0
+        for table in league_tables.values() for entry in table
+    )
+    return {
+        "participants": participants,
+        "slots": {
+            **{str(tier): slots for tier, slots in cup_format["tier_slots"].items()},
+            "challenge_league": cup_format.get("challenge_league_slots", 0),
+        },
+        "qualified": qualified,
+        "provisional": not (winner and len(qualified) == participants) or not played,
+    }
 
 
 def get_all_seasons(matches: List[Dict], data_dir: str) -> List[str]:

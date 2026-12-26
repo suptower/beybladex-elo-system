@@ -11,10 +11,11 @@ function getFixtureKey(fixture) {
     return `${seasonId}_T${tier}_${fixture.bey_a}_${fixture.bey_b}_${matchday}`;
 }
 
-function makeFixtureId(beyA, beyB, seasonId, tier) {
+function makeFixtureId(beyA, beyB, seasonId, tier, occurrence = 1) {
     if (!beyA || !beyB || !seasonId || !tier) return null;
     const sorted = [beyA.trim(), beyB.trim()].sort((a, b) => a.localeCompare(b));
-    return `${seasonId}_T${tier}_${sorted[0]}_${sorted[1]}`;
+    const suffix = occurrence > 1 ? `_R${occurrence}` : '';
+    return `${seasonId}_T${tier}_${sorted[0]}_${sorted[1]}${suffix}`;
 }
 
 function buildFixturesByMatchday(fixtures) {
@@ -42,6 +43,7 @@ function buildFixturesByTier(fixtures) {
 
 function collectPlayedFixtureIds(matchdays, seasonId) {
     const playedFixtureIds = new Set();
+    const meetings = new Map(); // pair in a tier -> number of played meetings (Swiss rematches)
     Object.values(matchdays || {}).forEach(matches => {
         if (!Array.isArray(matches)) return;
         matches.forEach(match => {
@@ -54,7 +56,11 @@ function collectPlayedFixtureIds(matchdays, seasonId) {
             const tierValue = Number(match.tier ?? match.Tier);
             if (!beyA || !beyB || Number.isNaN(tierValue)) return;
 
-            const fixtureId = makeFixtureId(beyA, beyB, seasonId, tierValue);
+            const pairKey = `${tierValue}|${[beyA, beyB].sort().join('|')}`;
+            const occurrence = (meetings.get(pairKey) || 0) + 1;
+            meetings.set(pairKey, occurrence);
+
+            const fixtureId = makeFixtureId(beyA, beyB, seasonId, tierValue, occurrence);
             if (fixtureId) {
                 playedFixtureIds.add(fixtureId);
             }

@@ -118,13 +118,7 @@ For live bracket tracking on Challonge, create tournaments following the standar
 - **Tier I:** `S{N}_T1` (e.g., `S4_T1`)
 - **Tier II:** `S{N}_T2` (e.g., `S4_T2`)
 - **Tier III:** `S{N}_T3` (e.g., `S4_T3`)
-- **Challenge League Phase 1:**
-  - Group A: `S{N}_CL_GA`
-  - Group B: `S{N}_CL_GB`
-  - Group C: `S{N}_CL_GC`
-  - Group D: `S{N}_CL_GD`
-- **Challenge League Phase 2 (created once Phase 1 finishes):**
-  - Finals: `S{N}_CL_FINALS`
+- **Challenge League:** one tournament for the whole Challenge League (groups and final stage): `S{N}_CL` (e.g., `S4_CL`). The name parser (`extract_season_tier`) also accepts `SEASON 4 CL` and `SEASON 4 CHALLENGE LEAGUE`; the tier label is `CL`. The fixture sync splits it by the Challonge groups: groups in ascending group id become A to D (`challenge_group`, Tier A to D, matchday = round 1 to 3); matches between different groups, or after round 3, are the final stage (`challenge_final`, Tier `final`, matchday = round minus 3 after round 3). Check this split when the first final-stage JSON is available.
 
 Add the exact Bey names matching `docs/data/beys/beys.csv` and `seasons.json`.
 
@@ -192,7 +186,7 @@ After completing a matchday or session:
 
 #### Challenge League:
 - When all 4 groups complete their 3 Swiss rounds, the system identifies the top 2 Beys from each group.
-- The 8 qualifiers are seeded into `S{N}_CL_FINALS`.
+- The 8 qualifiers play the final stage (the final Swiss) in the same `S{N}_CL` tournament.
 - **Reset points to 0** for the final stage.
 - Play 3 Swiss rounds among the 8 finalists.
 

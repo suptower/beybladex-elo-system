@@ -443,6 +443,7 @@ function createMatchCard(match, md) {
                 <span class="card-date">${date}</span>
                 <span class="arena-badge arena-${arena.toLowerCase().replace(/\s+/g, '-')}" title="${arenaTitle}">${arenaBadge}</span>
                 <span class="match-elo-diff" title="ELO Difference">Δ${eloDiff}</span>
+                ${hasRounds ? `<button type="button" class="card-rounds-pill ${isExpanded ? 'expanded' : ''}" onclick="toggleMatchRounds('${match.match_id}', ${matchData.rounds.length})" aria-label="Show round details" title="Show round details"><span class="toggle-icon">${isExpanded ? '▲' : '▼'}</span><span class="toggle-text">${matchData.rounds.length} ${matchData.rounds.length === 1 ? 'round' : 'rounds'}</span></button>` : ''}
             </div>
             <div class="season-card-match-compact">
                 <div class="season-compact-bey season-compact-bey-left ${beyAClass}">
@@ -457,19 +458,30 @@ function createMatchCard(match, md) {
                     <span class="compact-bey-score">${match.score_b}</span>
                 </div>
             </div>
-            ${hasRounds ? `
-            <div class="card-rounds-section">
-                <button class="card-rounds-toggle ${isExpanded ? 'expanded' : ''}" onclick="toggleMatchRounds('${match.match_id}', ${matchData.rounds.length})">
-                    <span class="toggle-icon">${isExpanded ? '▲' : '▼'}</span>
-                    Show Rounds (${matchData.rounds.length})
-                </button>
-                <div class="card-rounds-content ${isExpanded ? 'expanded' : ''}" id="rounds-${match.match_id}">
-                    ${roundsHtml}
-                </div>
-            </div>
-            ` : ''}
+            ${hasRounds ? createFinishStrip(match, matchData.rounds) : ''}
+            ${hasRounds ? `<div class="card-rounds-content ${isExpanded ? 'expanded' : ''}" id="rounds-${match.match_id}">${roundsHtml}</div>` : ''}
         </div>
     `;
+}
+
+/**
+ * Finish chips shown directly on a match card: every round is a small chip
+ * (finish icon + points) under the Bey that won it, so the finishes are
+ * visible without opening the round list.
+ */
+function createFinishStrip(match, rounds) {
+    if (!rounds || rounds.length === 0) return '';
+    const chipsFor = beyName => rounds
+        .filter(r => r.winner === beyName)
+        .map(r => {
+            const st = FINISH_TYPE_STYLES[r.finish_type] || FINISH_TYPE_STYLES.spin;
+            return `<span class="fin-chip" style="background:${st.bgColor};color:${st.color};" title="Round ${r.round_number}: ${st.label} (+${r.points_awarded})">${st.icon}<b>+${r.points_awarded}</b></span>`;
+        }).join('');
+    return `
+        <div class="season-card-finishes" aria-label="Round finishes">
+            <div class="fin-side fin-left">${chipsFor(match.bey_a)}</div>
+            <div class="fin-side fin-right">${chipsFor(match.bey_b)}</div>
+        </div>`;
 }
 
 /**

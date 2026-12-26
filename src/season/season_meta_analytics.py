@@ -42,6 +42,7 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 del _os, _root
 from src.config.paths import DATA_DIR, SEASON_DIR  # noqa: E402
+from src.season.tier_utils import parse_tier  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -930,7 +931,7 @@ def _load_matches_csv(matches_file: str) -> List[Dict]:
                 "score_b": int(row.get("ScoreB", 0) or 0),
                 "match_type": row.get("MatchType", ""),
                 "season_id": row.get("SeasonID", ""),
-                "tier": int(row["Tier"]) if row.get("Tier") else None,
+                "tier": parse_tier(row.get("Tier")),
                 "matchday": int(row["Matchday"]) if row.get("Matchday") else None,
             })
     return rows
