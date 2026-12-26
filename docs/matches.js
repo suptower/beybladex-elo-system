@@ -34,9 +34,9 @@ const COLUMN_DESCRIPTIONS = {
     'ID': { short: 'Match ID', long: 'Unique identifier for the match, used for referencing and debugging' },
     'Date': { short: 'Match Date', long: 'The date when the match was played' },
     'Arena': { short: 'Arena', long: 'The arena where the match was played (Xtreme or Drop Attack)' },
-    'Type': { short: 'Match Type', long: 'Type of match: Exhibition, Season, Relegation, Qualification, Season Cup (group / quarter / semi / final), or Tournament (group stage / Round of 16 / quarter / semi / final)' },
+    'Type': { short: 'Match Type', long: 'Type of match: Exhibition, Season, Relegation, Qualification, Challenge League (group / final), Season Cup (group / quarter / semi / final), or Tournament (group stage / Round of 16 / quarter / semi / final)' },
     'Season': { short: 'Season', long: 'Season identifier (e.g., S1) - only for season-related matches' },
-    'Tier': { short: 'Tier', long: 'Tier number (I-IV) - only for season and relegation matches' },
+    'Tier': { short: 'Tier', long: 'Tier number (I-IV), or group (A-D) / final for Challenge League matches - only for season-related matches' },
     'MD': { short: 'Matchday', long: 'Matchday number - groups matches into logical rounds within a season' },
     'Bey A': { short: 'Beyblade A', long: 'Name of the first Beyblade in the match (with ELO change shown inline)' },
     'Score A': { short: 'Score A', long: 'Points scored by Bey A in the match' },
@@ -45,7 +45,7 @@ const COLUMN_DESCRIPTIONS = {
     'Winner': { short: 'Match Winner', long: 'The Beyblade that won the match' },
 };
 
-const ROUND_AWARE_MATCH_TYPES = new Set(['season_cup', 'tournament']);
+const ROUND_AWARE_MATCH_TYPES = new Set(['season_cup', 'tournament', 'challenge']);
 
 // Create ELO delta badge HTML string
 // Used for both desktop table and mobile card views
@@ -135,6 +135,8 @@ const MATCH_TYPE_STYLES = {
     season_cup_quarter: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Quarter-Final', icon: '' },
     season_cup_semi: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Semi-Final', icon: '' },
     season_cup_final: { color: '#8b5cf6', bgColor: 'rgba(139, 92, 246, 0.15)', label: 'Cup Final', icon: '' },
+    challenge_group: { color: '#06b6d4', bgColor: 'rgba(6, 182, 212, 0.15)', label: 'Challenge League', icon: '' },
+    challenge_final: { color: '#2dd4bf', bgColor: 'rgba(45, 212, 191, 0.15)', label: 'Challenge Final', icon: '' },
     qualification: { color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)', label: 'Qualification', icon: '' },
     tournament: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Tournament', icon: '' },
     tournament_ro16: { color: '#f97316', bgColor: 'rgba(249, 115, 22, 0.15)', label: 'Round of 16', icon: '' },
@@ -158,6 +160,10 @@ function createMatchTypeBadge(matchType) {
 // Helper function to format tier
 function formatTier(tier) {
     if (!tier) return '—';
+    if (typeof tier === 'string') {
+        // Challenge League rows: group letter (A-D) or 'final'
+        return tier.toLowerCase() === 'final' ? 'Final' : `Group ${tier.toUpperCase()}`;
+    }
     const tierNames = ['', 'I', 'II', 'III', 'IV'];
     return `${tierNames[tier] || tier}`;
 }
@@ -226,7 +232,8 @@ async function loadMatches() {
             // New metadata fields (columns 12-15)
             const matchType = (values[12] || 'exhibition').trim();
             const seasonId = (values[13] || '').trim();
-            const tier = values[14] ? parseInt(values[14]) : null;
+            const tierRaw = (values[14] || '').trim();
+            const tier = tierRaw ? (/^\d+$/.test(tierRaw) ? parseInt(tierRaw) : tierRaw) : null;
             const matchday = values[15] ? parseInt(values[15]) : null;
             // ELO calculation breakdown fields (columns 16-23)
             const kBaseA = values[16] ? parseFloat(values[16]) : null;
@@ -528,7 +535,7 @@ function applyFilters() {
         }
         
         // Tier filter
-        if (filters.tier !== 'all' && match.tier !== parseInt(filters.tier)) {
+        if (filters.tier !== 'all' && String(match.tier) !== String(filters.tier)) {
             return false;
         }
         
@@ -574,6 +581,13 @@ function sortMatches() {
             return currentSort.asc ? valA - valB : valB - valA;
         }
         
+        // Tiers: numbers first, then Challenge League groups, then the final stage
+        if (key === 'tier') {
+            const rank = t => t === null || t === undefined ? 99 : (typeof t === 'number' ? t : (String(t).toLowerCase() === 'final' ? 20 : 10));
+            const diff = rank(valA) - rank(valB) || String(valA ?? '').localeCompare(String(valB ?? ''));
+            return currentSort.asc ? diff : -diff;
+        }
+
         // Handle numeric sorting
         if (typeof valA === 'number' && typeof valB === 'number') {
             return currentSort.asc ? valA - valB : valB - valA;
@@ -855,7 +869,7 @@ function displayMatches() {
         if (match.seasonId || match.tier || match.matchday) {
             const metaParts = [];
             if (match.seasonId) metaParts.push(`<span class="meta-item">${match.seasonId}</span>`);
-            if (match.tier) metaParts.push(`<span class="meta-item">Tier ${formatTier(match.tier)}</span>`);
+            if (match.tier) metaParts.push(`<span class="meta-item">${typeof match.tier === 'string' ? '' : 'Tier '}${formatTier(match.tier)}</span>`);
             if (match.matchday) metaParts.push(`<span class="meta-item">Matchday ${formatMatchday(match.matchday)}</span>`);
             metadataHtml = `<div class="card-metadata">${metaParts.join(' ')}</div>`;
         }

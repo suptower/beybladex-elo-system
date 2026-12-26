@@ -56,6 +56,7 @@ if _root not in sys.path:
 del _os, _root
 from src.config.paths import MATCHES_CSV, ROUNDS_CSV, SEASON_DATA_JSON, SEASON_DIR, LEADERBOARD_CSV, FIXTURES_CSV   # noqa: E402 E501
 from src.season.challonge_fixtures import make_fixture_id  # noqa: E402
+from src.season.tier_utils import parse_tier  # noqa: E402
 
 # Default paths
 DEFAULT_DATA_DIR = SEASON_DIR
@@ -109,7 +110,7 @@ def load_matches_with_elo(matches_file: str = DEFAULT_MATCHES_FILE,
                 "score_b": int(row.get("ScoreB", 0)),
                 "match_type": row.get("MatchType", "exhibition"),
                 "season_id": row.get("SeasonID", ""),
-                "tier": int(row.get("Tier", 0)) if row.get("Tier") else None,
+                "tier": parse_tier(row.get("Tier")),
                 "matchday": int(row.get("Matchday", 0)) if row.get("Matchday") else None,
                 "elo_a": elo_ratings.get(row.get("BeyA", ""), 1000),
                 "elo_b": elo_ratings.get(row.get("BeyB", ""), 1000)

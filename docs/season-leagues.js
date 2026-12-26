@@ -129,7 +129,12 @@ function displayChallengeLeague(challengeLeague) {
     const groups = challengeLeague.groups || {};
     const groupTables = challengeLeague.group_tables || {};
     const finalStage = challengeLeague.final_stage || {};
-    const finalStandings = finalStage.standings || [];
+    // seasons.json only holds an empty placeholder (final_stage); the processed
+    // standings of the Final Swiss come from final_swiss once matches exist.
+    const processedFinal = (challengeLeague.final_swiss || []).filter(e => (e.matches || 0) > 0).length > 0
+        ? challengeLeague.final_swiss : [];
+    const finalStandings = (finalStage.standings && finalStage.standings.length > 0)
+        ? finalStage.standings : processedFinal;
     
     let html = `
         <div class="challenge-league-section">
@@ -142,7 +147,7 @@ function displayChallengeLeague(challengeLeague) {
             </div>
 
             <h3 style="margin: 1.5rem 0 1rem 0; color: var(--text);">Phase 1: Group Stage (4 Groups of 6)</h3>
-            <div class="cl-groups-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="cl-groups-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
     `;
     
     const groupNames = ['A', 'B', 'C', 'D'];
@@ -282,7 +287,7 @@ function displayChallengeLeague(challengeLeague) {
             </div>
         `;
     } else {
-        const finalParts = finalStage.participants || challengeLeague.final_qualifiers || [];
+        const finalParts = (finalStage.participants && finalStage.participants.length ? finalStage.participants : null) || challengeLeague.group_qualifiers || challengeLeague.final_qualifiers || [];
         html += `
             <div class="cl-final-stage-pending" style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; box-shadow: var(--shadow);">
                 ${finalParts.length > 0 ? `

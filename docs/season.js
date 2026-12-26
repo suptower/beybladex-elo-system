@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 async function loadRoundsData() {
     try {
-        const response = await fetch(DATA_PATHS.MATCHES_WITH_ROUNDS_JSON);
+        const response = await fetch(DATA_PATHS.MATCHES_WITH_ROUNDS_JSON, { cache: 'no-cache' });
         const data = await response.json();
         
         // Create a mapping of match_id to rounds and ELO values
@@ -98,7 +98,7 @@ async function loadRoundsData() {
  */
 async function loadXtremeEloData() {
     try {
-        const response = await fetch(DATA_PATHS.LEADERBOARD_XTREME_CSV);
+        const response = await fetch(DATA_PATHS.LEADERBOARD_XTREME_CSV, { cache: 'no-cache' });
         if (!response.ok) {
             throw new Error('Failed to load Xtreme leaderboard');
         }
@@ -134,7 +134,7 @@ async function loadXtremeEloData() {
  */
 async function loadTableSnapshots(seasonId, tier) {
     try {
-        const response = await fetch(DATA_PATHS.tableSnapshots(seasonId, tier));
+        const response = await fetch(DATA_PATHS.tableSnapshots(seasonId, tier), { cache: 'no-cache' });
         if (!response.ok) {
             console.log(`No table snapshots found for ${seasonId} Tier ${tier}`);
             return [];
@@ -207,7 +207,7 @@ async function loadTableSnapshots(seasonId, tier) {
  */
 async function loadSeason(seasonId) {
     try {
-        const response = await fetch(DATA_PATHS.SEASON_DATA_JSON);
+        const response = await fetch(DATA_PATHS.SEASON_DATA_JSON, { cache: 'no-cache' });
         if (!response.ok) {
             throw new Error('Failed to load season data');
         }
@@ -545,7 +545,7 @@ function createRoundsHtml(match, rounds) {
  */
 function toggleMatchRounds(matchId, roundCount) {
     const content = document.getElementById(`rounds-${matchId}`);
-    const toggle = document.querySelector(`[data-match-id="${matchId}"] .rounds-toggle`);
+    const toggle = document.querySelector(`[data-match-id="${matchId}"] .card-rounds-pill, [data-match-id="${matchId}"] .card-rounds-toggle, [data-match-id="${matchId}"] .rounds-toggle`);
     const icon = toggle?.querySelector('.toggle-icon');
     const text = toggle?.querySelector('.toggle-text');
     
