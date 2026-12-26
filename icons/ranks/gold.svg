@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gold tier">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe58a"/>
+      <stop offset="55%" stop-color="#e0a800"/>
+      <stop offset="100%" stop-color="#8a6200"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0a800"/>
+      <stop offset="100%" stop-color="#8a6200"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 L57 11 V32 C57 47 46 57 32 62 C18 57 7 47 7 32 V11 Z" fill="url(#body)" stroke="#8a6200" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 9 L51 15 V32 C51 43 43 51 32 55 C21 51 13 43 13 32 V15 Z" fill="url(#face)" stroke="#ffe58a" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>
+  <path d="M21 32 L32 24 L43 32 L43 27 L32 19 L21 27 Z" fill="#fff6cf"/><path d="M21 42 L32 34 L43 42 L43 37 L32 29 L21 37 Z" fill="#fff6cf"/><path d="M21 52 L32 44 L43 52 L43 47 L32 39 L21 47 Z" fill="#fff6cf"/>
+  <path d="M32 3 L57 11 V20 C46 15 38 13 32 13 C26 13 18 15 7 20 V11 Z" fill="#fff" opacity="0.18"/>
+</svg>

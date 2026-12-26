@@ -1,0 +1,181 @@
+/* Glicko-2 leaderboard: additions on top of styles.css (table, cards, time travel come from there). */
+
+.glicko-intro {
+    max-width: 900px;
+    margin: 0 auto 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-light);
+    text-align: center;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ---------- Tier ladder ---------- */
+.tier-ladder {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 auto 1.5rem;
+    max-width: 900px;
+}
+
+.tier-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 5.5rem;
+    padding: 0.6rem 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    font: inherit;
+    color: var(--text);
+}
+
+.tier-step:hover,
+.tier-step.active {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.tier-step img {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.tier-step-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.tier-step-range {
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+
+.tier-step-count {
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+
+/* ---------- Table ---------- */
+#glickoTable td.cell-rank {
+    font-weight: 800;
+}
+
+.rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+.rank-pill.rank-gold { background: rgba(212, 175, 55, 0.18); color: #b8921f; }
+.rank-pill.rank-silver { background: rgba(160, 170, 180, 0.2); color: #7d8892; }
+.rank-pill.rank-bronze { background: rgba(205, 127, 50, 0.18); color: #b06a25; }
+body.dark .rank-pill.rank-gold { color: #e6c35a; }
+body.dark .rank-pill.rank-silver { color: #cfd6dc; }
+body.dark .rank-pill.rank-bronze { color: #e29a55; }
+
+.tier-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.tier-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+}
+
+.status-Provisional { opacity: 0.75; font-style: italic; }
+.status-Unranked { opacity: 0.6; }
+
+.rd-cell,
+.range-cell {
+    color: var(--text-light);
+}
+
+.form-win { color: #10b981; font-weight: 800; }
+.form-loss { color: #ef4444; font-weight: 800; }
+.form-draw { color: var(--text-light); font-weight: 800; }
+.form-cell span + span { margin-left: 0.1rem; }
+
+.sparkline { display: block; }
+.sparkline polyline { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sparkline.up polyline { stroke: #10b981; }
+.sparkline.down polyline { stroke: #ef4444; }
+.sparkline.flat polyline { stroke: var(--text-light); }
+.sparkline .spark-base { stroke: var(--border-dark); stroke-width: 1; stroke-dasharray: 2 3; }
+
+/* ---------- Mobile cards ---------- */
+.glicko-cards {
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.glicko-mobile-sort {
+    display: none;
+    margin: 1rem 0;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.glicko-card-tier {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.glicko-card-tier img { width: 2rem; height: 2rem; }
+
+.glicko-card .lb-card-rank.rank-silver { color: #8b95a0; }
+
+.glicko-card .lb-card-stats {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+    #glickoTableWrapper { display: none; }
+    .glicko-cards { display: grid; }
+    .glicko-mobile-sort { display: flex; }
+    .tier-step { min-width: 4.5rem; }
+    .tier-step img { width: 2.25rem; height: 2.25rem; }
+}
+
+.glicko-note {
+    max-width: 900px;
+    margin: 1rem auto;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    text-align: center;
+}
+
+.glicko-legend { margin-top: 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tier-step { transition: none; }
+}

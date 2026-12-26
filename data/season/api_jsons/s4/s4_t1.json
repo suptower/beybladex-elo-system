@@ -1,0 +1,2276 @@
+{
+    "data": {
+        "id": "18843155",
+        "type": "tournament",
+        "attributes": {
+            "tournament_type": "swiss",
+            "url": "qum6gtlr",
+            "name": "S4_T1",
+            "state": "group_stages_underway",
+            "private": false,
+            "description": "",
+            "game_name": "Beyblade X",
+            "oauth_application_id": 56390,
+            "full_challonge_url": "https://challonge.com/qum6gtlr",
+            "live_image_url": "https://challonge.com/qum6gtlr/bracket.svg",
+            "sign_up_url": null,
+            "participants_count": 8,
+            "teams": false,
+            "min_team_size": null,
+            "max_team_size": null,
+            "progress_meter": 0,
+            "decorated_tournament_type": "Groups (8 → 8) then Swiss",
+            "starts_at": "2026-12-11T15:45:00.000+01:00",
+            "notifications": {
+                "upon_matches_open": true,
+                "upon_tournament_ends": true
+            },
+            "match_options": {
+                "consolation_matches_target_rank": null,
+                "accept_attachments": false
+            },
+            "registration_options": {
+                "open_signup": false,
+                "signup_cap": null,
+                "check_in_duration": null
+            },
+            "seeding_options": {
+                "hide_seeds": false,
+                "sequential_pairings": false
+            },
+            "swiss_options": {
+                "rounds": 0,
+                "pts_for_match_win": 1.0,
+                "pts_for_match_tie": 0.5,
+                "pts_for_game_win": 0.0,
+                "pts_for_game_tie": 0.0
+            },
+            "tie_breaks": [
+                "match wins vs tied",
+                "median buchholz",
+                "match wins vs tied",
+                "manual tie break"
+            ],
+            "station_options": {
+                "auto_assign": false,
+                "only_start_matches_with_assigned_stations": false
+            },
+            "group_stage_enabled": true,
+            "group_stage_options": {
+                "stage_type": "round robin",
+                "group_size": 8,
+                "participant_count_to_advance_per_group": 8,
+                "rr_iterations": 1,
+                "rr_pts_for_match_win": "1.0",
+                "rr_pts_for_match_tie": "0.5",
+                "rr_pts_for_game_win": "0.0",
+                "rr_pts_for_game_tie": "0.0",
+                "ranked_by": "match wins",
+                "split_participants": false,
+                "swiss_rounds": 3,
+                "pts_for_bye": 1.0,
+                "pts_for_game_win": 0.0,
+                "pts_for_game_tie": 0.0,
+                "pts_for_match_win": 1.0,
+                "pts_for_match_tie": 0.5,
+                "tie_breaks": [
+                    "match wins vs tied",
+                    "points difference",
+                    "points scored",
+                    "manual tie break"
+                ]
+            },
+            "timestamps": {
+                "starts_at": "2026-12-11T14:45:00.000Z",
+                "started_at": null,
+                "created_at": "2026-12-11T14:46:36.868Z",
+                "updated_at": "2026-12-16T10:35:20.292Z",
+                "completed_at": null
+            },
+            "miles_from_zip": null,
+            "kilometers_from_zip": null
+        },
+        "relationships": {
+            "organizer": {
+                "data": {
+                    "id": "2443528",
+                    "type": "user"
+                }
+            },
+            "community": {
+                "data": {
+                    "id": "188065",
+                    "type": "community"
+                }
+            },
+            "matches": {
+                "data": [
+                    {
+                        "id": "482811890",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811891",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811892",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811893",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811894",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811895",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811896",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811897",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811898",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811899",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811900",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811901",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811902",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811903",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811904",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811905",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811906",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811907",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811908",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811909",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811910",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811911",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811912",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811913",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811914",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811915",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811916",
+                        "type": "match"
+                    },
+                    {
+                        "id": "482811917",
+                        "type": "match"
+                    }
+                ],
+                "links": {
+                    "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches.json",
+                    "meta": {
+                        "count": 28
+                    }
+                }
+            },
+            "participants": {
+                "data": [
+                    {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    {
+                        "id": "311087983",
+                        "type": "participant"
+                    }
+                ],
+                "links": {
+                    "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants.json",
+                    "meta": {
+                        "count": 8
+                    }
+                }
+            },
+            "stations": {
+                "data": [],
+                "links": {
+                    "related": "https://api.challonge.com/v2.1/tournaments/18843155/stations.json",
+                    "meta": {
+                        "count": 0
+                    }
+                }
+            },
+            "series": {},
+            "game": {
+                "data": {
+                    "id": "337197",
+                    "type": "game"
+                }
+            },
+            "petition": {},
+            "localized_contents": {
+                "data": []
+            }
+        },
+        "links": {
+            "self": "https://api.challonge.com/v2.1/tournaments/18843155.json"
+        }
+    },
+    "included": [
+        {
+            "id": "188065",
+            "type": "community",
+            "attributes": {
+                "permalink": "0b8d106eb5629c444577382c",
+                "name": "KEH BEYBLADE X",
+                "description": "",
+                "identifier": "31ce72b93f470a075dda17ae",
+                "online": true,
+                "address": {},
+                "followers_count": 0,
+                "social_media": {
+                    "reddit_url": "",
+                    "tiktok_url": "",
+                    "twitch_url": "",
+                    "discord_url": "",
+                    "twitter_url": "",
+                    "youtube_url": "",
+                    "facebook_url": "",
+                    "instagram_url": ""
+                },
+                "organized_play": null,
+                "hide_tournaments": null,
+                "hide_events": null,
+                "subdomain": null,
+                "timestamps": {
+                    "created_at": "2025-09-07T19:48:05.568Z",
+                    "updated_at": "2025-11-04T14:42:50.299Z"
+                },
+                "full_challonge_url": "https://challonge.com/communities/0b8d106eb5629c444577382c",
+                "pro": false,
+                "logo_url": "//user-assets.challonge.com/organizations/images/000/188/065/hdpi/thumnail-metadata.png?1762267359",
+                "banner_url": "//user-assets.challonge.com/organizations/banners/000/188/065/cropped/thumnail-metadata.png?1762267369"
+            },
+            "relationships": {
+                "collaborators": {},
+                "claimed_games": {},
+                "associated_games": {},
+                "form_fields": {},
+                "ad_overrides": {}
+            }
+        },
+        {
+            "id": "337197",
+            "type": "game",
+            "attributes": {
+                "permalink": "beyblade-x",
+                "name": "Beyblade X",
+                "aliases": [
+                    "beyblade",
+                    "bbx"
+                ],
+                "verified": true,
+                "cover_art_url": "//user-assets.challonge.com/games/custom_cover_arts/000/337/197/original/5bcd4b406d7d9ac549fe79f811bbd55bd5263f32r1-2048-627v2_uhq.jpg?1714053541"
+            },
+            "relationships": {
+                "competitions": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments.json?game_id=337197"
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811890",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 1,
+                "identifier": "A",
+                "scores": "0 - 0",
+                "suggested_play_order": 1,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.859Z",
+                    "created_at": "2026-12-16T10:35:19.654Z",
+                    "updated_at": "2026-12-16T10:35:19.859Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811890/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811891",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 1,
+                "identifier": "B",
+                "scores": "0 - 0",
+                "suggested_play_order": 2,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.882Z",
+                    "created_at": "2026-12-16T10:35:19.664Z",
+                    "updated_at": "2026-12-16T10:35:19.883Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811891/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811892",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 1,
+                "identifier": "C",
+                "scores": "0 - 0",
+                "suggested_play_order": 3,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.906Z",
+                    "created_at": "2026-12-16T10:35:19.669Z",
+                    "updated_at": "2026-12-16T10:35:19.906Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811892/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811893",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 1,
+                "identifier": "D",
+                "scores": "0 - 0",
+                "suggested_play_order": 4,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.923Z",
+                    "created_at": "2026-12-16T10:35:19.673Z",
+                    "updated_at": "2026-12-16T10:35:19.923Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811893/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811894",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 2,
+                "identifier": "E",
+                "scores": "0 - 0",
+                "suggested_play_order": 5,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.939Z",
+                    "created_at": "2026-12-16T10:35:19.678Z",
+                    "updated_at": "2026-12-16T10:35:19.940Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811894/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811895",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 2,
+                "identifier": "F",
+                "scores": "0 - 0",
+                "suggested_play_order": 6,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.958Z",
+                    "created_at": "2026-12-16T10:35:19.682Z",
+                    "updated_at": "2026-12-16T10:35:19.958Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811895/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811896",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 2,
+                "identifier": "G",
+                "scores": "0 - 0",
+                "suggested_play_order": 7,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.976Z",
+                    "created_at": "2026-12-16T10:35:19.687Z",
+                    "updated_at": "2026-12-16T10:35:19.976Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811896/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811897",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 2,
+                "identifier": "H",
+                "scores": "0 - 0",
+                "suggested_play_order": 8,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:19.993Z",
+                    "created_at": "2026-12-16T10:35:19.691Z",
+                    "updated_at": "2026-12-16T10:35:19.994Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811897/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811898",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 3,
+                "identifier": "I",
+                "scores": "0 - 0",
+                "suggested_play_order": 9,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.016Z",
+                    "created_at": "2026-12-16T10:35:19.695Z",
+                    "updated_at": "2026-12-16T10:35:20.016Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811898/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811899",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 3,
+                "identifier": "J",
+                "scores": "0 - 0",
+                "suggested_play_order": 10,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.033Z",
+                    "created_at": "2026-12-16T10:35:19.699Z",
+                    "updated_at": "2026-12-16T10:35:20.033Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811899/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811900",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 3,
+                "identifier": "K",
+                "scores": "0 - 0",
+                "suggested_play_order": 11,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.051Z",
+                    "created_at": "2026-12-16T10:35:19.704Z",
+                    "updated_at": "2026-12-16T10:35:20.051Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811900/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811901",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 3,
+                "identifier": "L",
+                "scores": "0 - 0",
+                "suggested_play_order": 12,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.064Z",
+                    "created_at": "2026-12-16T10:35:19.708Z",
+                    "updated_at": "2026-12-16T10:35:20.065Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811901/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811902",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 4,
+                "identifier": "M",
+                "scores": "0 - 0",
+                "suggested_play_order": 13,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.077Z",
+                    "created_at": "2026-12-16T10:35:19.712Z",
+                    "updated_at": "2026-12-16T10:35:20.077Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811902/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811903",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 4,
+                "identifier": "N",
+                "scores": "0 - 0",
+                "suggested_play_order": 14,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.089Z",
+                    "created_at": "2026-12-16T10:35:19.717Z",
+                    "updated_at": "2026-12-16T10:35:20.089Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811903/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811904",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 4,
+                "identifier": "O",
+                "scores": "0 - 0",
+                "suggested_play_order": 15,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.102Z",
+                    "created_at": "2026-12-16T10:35:19.725Z",
+                    "updated_at": "2026-12-16T10:35:20.102Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811904/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811905",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 4,
+                "identifier": "P",
+                "scores": "0 - 0",
+                "suggested_play_order": 16,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.115Z",
+                    "created_at": "2026-12-16T10:35:19.729Z",
+                    "updated_at": "2026-12-16T10:35:20.115Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811905/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811906",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 5,
+                "identifier": "Q",
+                "scores": "0 - 0",
+                "suggested_play_order": 17,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.127Z",
+                    "created_at": "2026-12-16T10:35:19.734Z",
+                    "updated_at": "2026-12-16T10:35:20.128Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811906/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811907",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 5,
+                "identifier": "R",
+                "scores": "0 - 0",
+                "suggested_play_order": 18,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.139Z",
+                    "created_at": "2026-12-16T10:35:19.738Z",
+                    "updated_at": "2026-12-16T10:35:20.140Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811907/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811908",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 5,
+                "identifier": "S",
+                "scores": "0 - 0",
+                "suggested_play_order": 19,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.152Z",
+                    "created_at": "2026-12-16T10:35:19.743Z",
+                    "updated_at": "2026-12-16T10:35:20.152Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811908/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811909",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 5,
+                "identifier": "T",
+                "scores": "0 - 0",
+                "suggested_play_order": 20,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.164Z",
+                    "created_at": "2026-12-16T10:35:19.747Z",
+                    "updated_at": "2026-12-16T10:35:20.164Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811909/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811910",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 6,
+                "identifier": "U",
+                "scores": "0 - 0",
+                "suggested_play_order": 21,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.176Z",
+                    "created_at": "2026-12-16T10:35:19.752Z",
+                    "updated_at": "2026-12-16T10:35:20.176Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811910/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811911",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 6,
+                "identifier": "V",
+                "scores": "0 - 0",
+                "suggested_play_order": 22,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.187Z",
+                    "created_at": "2026-12-16T10:35:19.756Z",
+                    "updated_at": "2026-12-16T10:35:20.188Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811911/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811912",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 6,
+                "identifier": "W",
+                "scores": "0 - 0",
+                "suggested_play_order": 23,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.198Z",
+                    "created_at": "2026-12-16T10:35:19.761Z",
+                    "updated_at": "2026-12-16T10:35:20.199Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811912/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811913",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 6,
+                "identifier": "X",
+                "scores": "0 - 0",
+                "suggested_play_order": 24,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.209Z",
+                    "created_at": "2026-12-16T10:35:19.765Z",
+                    "updated_at": "2026-12-16T10:35:20.209Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811913/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811914",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 7,
+                "identifier": "Y",
+                "scores": "0 - 0",
+                "suggested_play_order": 25,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087980,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087978,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.221Z",
+                    "created_at": "2026-12-16T10:35:19.769Z",
+                    "updated_at": "2026-12-16T10:35:20.222Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087980",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087980.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087978",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087978.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811914/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811915",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 7,
+                "identifier": "Z",
+                "scores": "0 - 0",
+                "suggested_play_order": 26,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087983,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087979,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.233Z",
+                    "created_at": "2026-12-16T10:35:19.774Z",
+                    "updated_at": "2026-12-16T10:35:20.233Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087983",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087983.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087979",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087979.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811915/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811916",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 7,
+                "identifier": "AA",
+                "scores": "0 - 0",
+                "suggested_play_order": 27,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087981,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087977,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.244Z",
+                    "created_at": "2026-12-16T10:35:19.779Z",
+                    "updated_at": "2026-12-16T10:35:20.244Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087981",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087981.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087977",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087977.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811916/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "482811917",
+            "type": "match",
+            "attributes": {
+                "state": "open",
+                "round": 7,
+                "identifier": "AB",
+                "scores": "0 - 0",
+                "suggested_play_order": 28,
+                "location": null,
+                "consolation": false,
+                "score_in_sets": [],
+                "points_by_participant": [
+                    {
+                        "participant_id": 311087982,
+                        "scores": []
+                    },
+                    {
+                        "participant_id": 311087976,
+                        "scores": []
+                    }
+                ],
+                "timestamps": {
+                    "started_at": "2026-12-16T10:35:20.255Z",
+                    "created_at": "2026-12-16T10:35:19.783Z",
+                    "updated_at": "2026-12-16T10:35:20.255Z",
+                    "underway_at": null
+                },
+                "winner_id": null,
+                "tie": false,
+                "scheduled_time": null
+            },
+            "relationships": {
+                "player1": {
+                    "data": {
+                        "id": "311087982",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087982.json"
+                    }
+                },
+                "player2": {
+                    "data": {
+                        "id": "311087976",
+                        "type": "participant"
+                    },
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/participants/311087976.json"
+                    }
+                },
+                "attachments": {
+                    "links": {
+                        "related": "https://api.challonge.com/v2.1/tournaments/18843155/matches/482811917/attachments.json",
+                        "meta": {
+                            "count": 0
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "2443528",
+            "type": "user",
+            "attributes": {
+                "username": "supFX",
+                "image_url": "https://user-assets.challonge.com/users/images/002/443/528/hdpi/4soup.png"
+            }
+        },
+        {
+            "id": "311087976",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 1,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "ImpactDrake",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:01.883Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087977",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 2,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "DranSword",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:01.918Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087978",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 3,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "FoxBrush",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:01.950Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087979",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 4,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "SilverWolf",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:02.018Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087980",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 5,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "TuskMammoth",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:02.100Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087981",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 6,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "SharkScale",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:02.158Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087982",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 7,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "ValkyrieVolt",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:02.243Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        },
+        {
+            "id": "311087983",
+            "type": "participant",
+            "attributes": {
+                "icon": null,
+                "seed": 8,
+                "misc": null,
+                "username": null,
+                "final_rank": null,
+                "tie_break_points": null,
+                "group_id": 9194855,
+                "tournament_id": 18843155,
+                "name": "WeissTiger",
+                "timestamps": {
+                    "created_at": "2026-12-11T14:47:02.294Z",
+                    "updated_at": "2026-12-11T14:47:07.135Z"
+                },
+                "states": {
+                    "active": true
+                }
+            },
+            "relationships": {
+                "invitation": {}
+            }
+        }
+    ]
+}
