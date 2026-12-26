@@ -716,10 +716,11 @@ class TestChallengeLeagueTier:
             output_dir=str(tmp_path), output_format="csv")
         assert summary["by_tier"] == {"CL": {"total": 2, "played": 1, "remaining": 1}}
         rows = list(csv.DictReader(open(summary["output_files"][0], encoding="utf-8")))
-        assert [(r["BeyA"], r["MatchType"], r["Tier"], r["Matchday"]) for r in rows] == [("Gamma", "challenge_group", "B", "1")]
+        assert [(r["BeyA"], r["MatchType"], r["Tier"], r["Matchday"]) for r in rows] == [("Gamma", "challenge_group", "B", "1")]    # noqa: E501
 
     def test_remaining_plan_sorts_mixed_tier_labels(self, tmp_path):
         import json as _json
+
         def tournament(name):
             return {
                 "data": {"attributes": {"name": name}},
@@ -793,6 +794,6 @@ class TestSwissRematchFixtureIds:
         remaining = compute_remaining_fixtures(fixtures, played)
         assert [f["matchday"] for f in remaining] == [8]
 
-        matches.write_text(header + "M1,2026-12-20,A,B,4,2,season,S4,1,2\nM2,2026-12-27,B,A,4,1,season,S4,1,8\n", encoding="utf-8")
+        matches.write_text(header + "M1,2026-12-20,A,B,4,2,season,S4,1,2\nM2,2026-12-27,B,A,4,1,season,S4,1,8\n", encoding="utf-8")  # noqa: E501
         played = load_played_matches(str(matches), "S4", 1)
         assert compute_remaining_fixtures(fixtures, played) == []

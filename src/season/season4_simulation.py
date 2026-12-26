@@ -30,7 +30,7 @@ from typing import Dict, List, Optional, Tuple
 
 from src.season.challenge_league import process_challenge_league
 from src.season.season_manager import get_league_table, get_promotion_relegation
-from src.season.season_processing import build_cup_qualifiers, load_matches_with_elo
+from src.season.season_processing import build_cup_qualifiers
 
 FIELDS = ["MatchID", "Date", "BeyA", "BeyB", "ScoreA", "ScoreB",
           "MatchType", "SeasonID", "Tier", "Matchday", "arena"]
@@ -93,7 +93,7 @@ def _play_swiss(sim: _Sim, order: List[str], rounds: int, ratings: Dict[str, flo
     for r in range(rounds):
         pairs = _swiss_pairs(order, r == 0, wins, diff)
         for a, b in pairs:
-            w, l = sim.play(a, b, ratings, match_type, tier, str(first_matchday + r - matchday_offset))
+            w, l = sim.play(a, b, ratings, match_type, tier, str(first_matchday + r - matchday_offset))     # noqa: E741
             wins[w] += 1
             row = sim.rows[-1]
             margin = abs(int(row["ScoreA"]) - int(row["ScoreB"]))
@@ -119,7 +119,7 @@ def _play_group_swiss(sim: _Sim, beys: List[str], rounds: int, ratings: Dict[str
             pairs.append((a, partner))
         for a, b in pairs:
             met.add(frozenset((a, b)))
-            w, l = sim.play(a, b, ratings, "challenge_group", tier, str(r + 1))
+            w, l = sim.play(a, b, ratings, "challenge_group", tier, str(r + 1))     # noqa: E741
             margin = abs(int(sim.rows[-1]["ScoreA"]) - int(sim.rows[-1]["ScoreB"]))
             wins[w] += 1
             diff[w] += margin
@@ -152,7 +152,7 @@ def simulate_season4(data_dir: str, seed: int = 4, start: date = date(2027, 1, 1
         diff = {b: 0 for b in beys}
         for md, pairs in enumerate(_round_robin_rounds(beys), start=1):
             for a, b in pairs:
-                w, l = sim.play(a, b, ratings, "season", str(t), str(md))
+                w, l = sim.play(a, b, ratings, "season", str(t), str(md))       # noqa: E741
                 m = abs(int(sim.rows[-1]["ScoreA"]) - int(sim.rows[-1]["ScoreB"]))
                 wins[w] += 1
                 diff[w] += m
@@ -162,7 +162,7 @@ def simulate_season4(data_dir: str, seed: int = 4, start: date = date(2027, 1, 1
         for r in range(3):
             pairs = _swiss_pairs(order, r == 0, wins, diff)
             for a, b in pairs:
-                w, l = sim.play(a, b, ratings, "season", str(t), str(8 + r))
+                w, l = sim.play(a, b, ratings, "season", str(t), str(8 + r))        # noqa: E741
                 m = abs(int(sim.rows[-1]["ScoreA"]) - int(sim.rows[-1]["ScoreB"]))
                 wins[w] += 1
                 diff[w] += m
